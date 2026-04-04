@@ -8,7 +8,7 @@ import counter.CounterHomePage;
 import customer.CustomerHomePage;
 import java.io.*;
 import javax.swing.*;
-import manager.ManagerDashboard;
+import manager.ManagerMainPage;
 import technician.TechnicianHomePage;
 
 
@@ -82,16 +82,16 @@ public class LogIn extends javax.swing.JFrame {
         String email = jTextField2.getText().trim();
         switch (role) {
             case "MANAGER":
-                new ManagerDashboard().setVisible(true);
+                new ManagerMainPage(email).setVisible(true);
                 break;
             case "COUNTER":
-                new CounterHomePage().setVisible(true);
+                new CounterHomePage(email).setVisible(true);
                 break;
             case "TECHNICIAN":
-                new TechnicianHomePage().setVisible(true);
+                new TechnicianHomePage(email).setVisible(true);
                 break;
             case "CUSTOMER":
-                new CustomerHomePage().setVisible(true);
+                new CustomerHomePage(email).setVisible(true);
                 break;
             default:
                 JOptionPane.showMessageDialog(this, "Unknown role selected!");
@@ -286,6 +286,7 @@ public class LogIn extends javax.swing.JFrame {
             
             if (response == JOptionPane.YES_OPTION) {
                 resendVerificationEmail(email);
+                this.dispose();
             }
         }
     }
@@ -719,7 +720,6 @@ public class LogIn extends javax.swing.JFrame {
     }//GEN-LAST:event_jLabel9MouseClicked
 
     private void jPasswordField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jPasswordField1ActionPerformed
-        handleLogin();
     }//GEN-LAST:event_jPasswordField1ActionPerformed
 
     private void jLabel10MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel10MouseClicked
