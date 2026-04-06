@@ -5,6 +5,7 @@ import java.util.UUID;
 import javax.mail.*;
 import javax.mail.internet.*;
 
+
 /**
  * EmailService handles sending verification emails
  */
