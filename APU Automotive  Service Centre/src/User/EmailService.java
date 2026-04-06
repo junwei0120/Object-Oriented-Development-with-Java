@@ -92,10 +92,6 @@ public class EmailService {
             "Please verify your email address to activate your account.</p>" +
             "<p>Your verification code is:</p>" +
             "<div class='code'>%s</div>" +
-            "<p>Click the button below to activate your account:</p>" +
-            "<div style='text-align: center;'>" +
-            "<a href='http://localhost:8080/activate?code=%s' class='button'>Activate Account</a>" +
-            "</div>" +
             "<p><strong>Note:</strong> This verification link will expire in 24 hours.</p>" +
             "<p>If you didn't create an account with us, please ignore this email.</p>" +
             "</div>" +
