@@ -1,8 +1,9 @@
 package Notification;
 
 public class Notification {
-    
-    //Fields
+    // =======
+    // Fields
+    // =======
     private String notificationId;
     private String userId;
     private String appointmentId;
@@ -11,7 +12,9 @@ public class Notification {
     private String dateTime;
     private String type;       // Appointment / Payment / etc
     
-    //Contructors
+    // ============
+    // Contructors
+    // ============
     public Notification() {
     }
     
@@ -27,7 +30,9 @@ public class Notification {
         this.type = type;
     }
     
+    // ====================
     // Getters and Setters
+    // ====================
     // notificationId
     public String getNotificationId() {
         return notificationId;
@@ -91,19 +96,32 @@ public class Notification {
         this.type = type;
     }
     
+    // ===============
     // String to File
+    // ===============
     public String toFileString() {
         return notificationId + "|" + userId + "|" + appointmentId + "|" +
                message + "|" + status + "|" + dateTime + "|" + type;
     }
     
     public static Notification fromFileString(String line) {
-    String[] parts = line.split("\\|");
-    
-    if (parts.length != 7) {
-        return null; // invalid line
+
+    if (line == null || line.trim().isEmpty()) {
+        return null;
     }
+
+    String[] parts = line.split("\\|");
+
+    if (parts.length != 7) {
+        return null; // invalid format
+    }
+
+    // Trim all parts to remove unwanted spaces
     
+    for (int i = 0; i < parts.length; i++) {
+        parts[i] = parts[i].trim();
+    }
+
     return new Notification(
         parts[0],
         parts[1],
@@ -113,8 +131,5 @@ public class Notification {
         parts[5],
         parts[6]
     );
-
-
-
-    }
+}
 }
