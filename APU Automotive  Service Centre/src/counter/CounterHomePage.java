@@ -5,6 +5,7 @@ public class CounterHomePage extends javax.swing.JFrame implements Notification.
     public void onNotificationUpdated() {
         updateNotificationCount();
     }
+    
     private String userEmail;
     private Notification.NotificationService service;
 
@@ -45,6 +46,12 @@ public class CounterHomePage extends javax.swing.JFrame implements Notification.
     private void initComponents() {
 
         notificationButton = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        manageCustomerButton = new javax.swing.JButton();
+        appointmentButton = new javax.swing.JButton();
+        paymentButton = new javax.swing.JButton();
+        profileButton = new javax.swing.JButton();
+        logoutButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -55,19 +62,94 @@ public class CounterHomePage extends javax.swing.JFrame implements Notification.
             }
         });
 
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel1.setText("Counter Staff Home Page");
+
+        manageCustomerButton.setText("Manage Customer");
+        manageCustomerButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                manageCustomerButtonActionPerformed(evt);
+            }
+        });
+
+        appointmentButton.setText("Appointment Management");
+        appointmentButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                appointmentButtonActionPerformed(evt);
+            }
+        });
+
+        paymentButton.setText("Payment Management");
+        paymentButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                paymentButtonActionPerformed(evt);
+            }
+        });
+
+        profileButton.setText("Profile");
+        profileButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                profileButtonActionPerformed(evt);
+            }
+        });
+
+        logoutButton.setText("Logout");
+        logoutButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                logoutButtonActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 269, Short.MAX_VALUE)
-                .addComponent(notificationButton))
+                .addGap(0, 62, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(notificationButton, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 329, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(46, 46, 46))))
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(134, 134, 134)
+                        .addComponent(paymentButton))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(142, 142, 142)
+                        .addComponent(manageCustomerButton)))
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(122, 122, 122)
+                        .addComponent(appointmentButton))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(168, 168, 168)
+                        .addComponent(profileButton))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(168, 168, 168)
+                        .addComponent(logoutButton)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(notificationButton)
-                .addGap(0, 277, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(profileButton)
+                .addGap(12, 12, 12)
+                .addComponent(manageCustomerButton)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(paymentButton)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(appointmentButton)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(logoutButton)
+                .addGap(0, 37, Short.MAX_VALUE))
         );
 
         pack();
@@ -76,6 +158,40 @@ public class CounterHomePage extends javax.swing.JFrame implements Notification.
     private void notificationButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_notificationButtonActionPerformed
     new Notification.NotificationFrame(userEmail, "COUNTER", this).setVisible(true);
     }//GEN-LAST:event_notificationButtonActionPerformed
+
+    private void appointmentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_appointmentButtonActionPerformed
+    new AppointmentManagement(userEmail).setVisible(true);
+    this.dispose();
+    }//GEN-LAST:event_appointmentButtonActionPerformed
+
+    private void manageCustomerButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_manageCustomerButtonActionPerformed
+        new ManageCustomer(userEmail).setVisible(true);
+    this.dispose();
+    }//GEN-LAST:event_manageCustomerButtonActionPerformed
+
+    private void paymentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_paymentButtonActionPerformed
+    new PaymentManagement(userEmail).setVisible(true);
+    this.dispose();
+    }//GEN-LAST:event_paymentButtonActionPerformed
+
+    private void profileButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_profileButtonActionPerformed
+    new CounterProfile(userEmail).setVisible(true);
+    this.dispose();
+    }//GEN-LAST:event_profileButtonActionPerformed
+
+    private void logoutButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logoutButtonActionPerformed
+    int confirm = javax.swing.JOptionPane.showConfirmDialog(
+            this,
+            "Are you sure you want to logout?",
+            "Logout",
+            javax.swing.JOptionPane.YES_NO_OPTION
+    );
+
+    if (confirm == javax.swing.JOptionPane.YES_OPTION) {
+        new User.LogIn().setVisible(true);
+        this.dispose();
+    }
+    }//GEN-LAST:event_logoutButtonActionPerformed
     // =========================
     // TEST MAIN
     // =========================
@@ -86,6 +202,12 @@ public class CounterHomePage extends javax.swing.JFrame implements Notification.
 }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton appointmentButton;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JButton logoutButton;
+    private javax.swing.JButton manageCustomerButton;
     private javax.swing.JButton notificationButton;
+    private javax.swing.JButton paymentButton;
+    private javax.swing.JButton profileButton;
     // End of variables declaration//GEN-END:variables
 }

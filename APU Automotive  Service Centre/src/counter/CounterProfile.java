@@ -11,11 +11,9 @@ package counter;
 public class CounterProfile extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CounterProfile.class.getName());
-
-    /**
-     * Creates new form CounterProfile
-     */
-    public CounterProfile() {
+    private String userEmail;
+    public CounterProfile(String email) {
+        this.userEmail = email;
         initComponents();
     }
 
@@ -66,7 +64,7 @@ public class CounterProfile extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new CounterProfile().setVisible(true));
+        
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

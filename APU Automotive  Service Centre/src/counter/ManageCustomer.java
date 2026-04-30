@@ -9,16 +9,14 @@ package counter;
  * @author User
  */
 public class ManageCustomer extends javax.swing.JFrame {
-    
+    private String userEmail;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ManageCustomer.class.getName());
 
-    /**
-     * Creates new form ManageCustomer
-     */
-    public ManageCustomer() {
+    public ManageCustomer(String email) {
+        this.userEmail = email;
         initComponents();
     }
-
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -66,7 +64,7 @@ public class ManageCustomer extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new ManageCustomer().setVisible(true));
+       
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

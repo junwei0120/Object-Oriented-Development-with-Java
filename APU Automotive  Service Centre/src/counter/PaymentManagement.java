@@ -9,13 +9,14 @@ package counter;
  * @author User
  */
 public class PaymentManagement extends javax.swing.JFrame {
-    
+    private String userEmail;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PaymentManagement.class.getName());
 
     /**
      * Creates new form PaymentManagement
      */
-    public PaymentManagement() {
+    public PaymentManagement(String email) {
+        this.userEmail = email;
         initComponents();
     }
 
@@ -66,7 +67,7 @@ public class PaymentManagement extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new PaymentManagement().setVisible(true));
+       
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
