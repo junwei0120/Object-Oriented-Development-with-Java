@@ -262,7 +262,7 @@ public class ServiceManagement extends JFrame {
         formPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         
         JTextField nameField = new JTextField();
-        JComboBox<String> typeCombo = new JComboBox<>(new String[]{"Basic Maintenance", "Repair", "Performance", "Comfort", "Diagnostic", "Electrical"});
+        JComboBox<String> typeCombo = new JComboBox<>(new String[]{"Major Service", "Normal Service"});
         JTextField durationField = new JTextField();
         JTextField priceField = new JTextField();
         JComboBox<String> statusCombo = new JComboBox<>(new String[]{"ACTIVE", "INACTIVE"});
@@ -320,7 +320,7 @@ public class ServiceManagement extends JFrame {
         formPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         
         JTextField nameField = new JTextField(serviceData[1]);
-        JComboBox<String> typeCombo = new JComboBox<>(new String[]{"Basic Maintenance", "Repair", "Performance", "Comfort", "Diagnostic", "Electrical"});
+        JComboBox<String> typeCombo = new JComboBox<>(new String[]{"Major Service", "Normal Service"});
         typeCombo.setSelectedItem(serviceData[2]);
         JTextField durationField = new JTextField(serviceData[3]);
         JTextField priceField = new JTextField(serviceData[4]);

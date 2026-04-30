@@ -1,5 +1,5 @@
 SERVICE_ID,SERVICE_NAME,SERVICE_TYPE,DURATION,PRICE,STATUS
-S001,Oil Change,Basic Maintenance,30,80.00,ACTIVE
-S002,Engine Tuning,Performance,60,150.00,ACTIVE
-S003,Car Maintenance,Basic Maintenance,120,120.10,ACTIVE
-S004,Car Maintenance,Performance,30,130.00,INACTIVE
+S001,Oil Change,Major Service,30,80.00,ACTIVE
+S002,Engine Tuning,Normal Service,60,150.00,ACTIVE
+S003,Car Maintenance,Major Service,120,120.10,ACTIVE
+S004,Car Maintenance,Normal Service,30,130.00,INACTIVE
