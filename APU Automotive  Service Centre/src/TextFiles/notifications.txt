@@ -6,3 +6,8 @@ N005|technician5@gmail.com|TECHNICIAN|A002|You have been assigned to appointment
 N006|cust@gmail.com|CUSTOMER|A001|Your service has been completed|Unread|2026-05-01T13:00|SERVICE
 N007|cust@gmail.com|CUSTOMER|A002|Payment successful|Read|2026-05-01T14:00|PAYMENT
 N008|mysteriousnks@gmail.com|CUSTOMER|A003|Your appointment is confirmed|Unread|2026-05-01T15:00|APPOINTMENT
+N009|test1@gmail.com|TECHNICIAN||You have been assigned to appointment A006|Unread|2026-05-01T05:47:54.152547100|ASSIGNMENT
+N010|technician4@gmail.com|TECHNICIAN|A006|You have been assigned to appointment A006|Unread|2026-05-01T06:13:42.922120900|ASSIGNMENT
+N011|technician4@gmail.com|TECHNICIAN|A004|You have been assigned to appointment A004|Unread|2026-05-01T06:13:53.285274|ASSIGNMENT
+N012|technician4@gmail.com|TECHNICIAN|A001|You have been assigned to appointment A001|Unread|2026-05-01T06:13:57.530097600|ASSIGNMENT
+N013|technician4@gmail.com|TECHNICIAN|A006|You have been assigned to appointment A006|Unread|2026-05-01T06:14:02.052371300|ASSIGNMENT

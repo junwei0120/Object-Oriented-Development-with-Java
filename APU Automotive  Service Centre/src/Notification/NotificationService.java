@@ -21,10 +21,17 @@ public class NotificationService implements NotificationSender {
 
     // Personal (customer / technician)
     @Override
-    public void sendToUser(String email, String role, String message) {
-        Notification n = createNotification(email, role, "", message, "GENERAL");
+    public void sendToUser(String email, String role, String message, String type) {
+        Notification n = createNotification(email, role, "", message, type);
         saveNotification(n);
     }
+    
+    public void sendToUser(String email, String role,
+                       String appointmentId, String message, String type) {
+
+    Notification n = createNotification(email, role, appointmentId, message, type);
+    saveNotification(n);
+}
 
     // =====================
     // CORE LOGIC
