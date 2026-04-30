@@ -1,0 +1,8 @@
+N001|null|COUNTER|A001|New appointment created by customer|Read|2026-05-01T10:00|APPOINTMENT
+N002|null|COUNTER|A002|New appointment created by customer|Read|2026-05-01T10:30|APPOINTMENT
+N003|null|COUNTER|A003|New appointment created by customer|Read|2026-05-01T11:00|APPOINTMENT
+N004|technician5@gmail.com|TECHNICIAN|A001|You have been assigned to appointment A001|Unread|2026-05-01T11:30|ASSIGNMENT
+N005|technician5@gmail.com|TECHNICIAN|A002|You have been assigned to appointment A002|Read|2026-05-01T12:00|ASSIGNMENT
+N006|cust@gmail.com|CUSTOMER|A001|Your service has been completed|Unread|2026-05-01T13:00|SERVICE
+N007|cust@gmail.com|CUSTOMER|A002|Payment successful|Read|2026-05-01T14:00|PAYMENT
+N008|mysteriousnks@gmail.com|CUSTOMER|A003|Your appointment is confirmed|Unread|2026-05-01T15:00|APPOINTMENT

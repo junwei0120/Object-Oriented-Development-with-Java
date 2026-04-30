@@ -1,9 +1,9 @@
 package Notification;
 
 public interface NotificationSender {
-    
-    void sendNotification(String userId, String message);
 
-    void sendNotification(String userId, String appointmentId, String message);
-    
+    void sendToRole(String role, String message);
+
+    void sendToUser(String email, String role, String message);
+
 }
