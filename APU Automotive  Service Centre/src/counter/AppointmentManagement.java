@@ -235,14 +235,14 @@ public class AppointmentManagement extends javax.swing.JFrame {
     String currentTechnician = appointmentTable.getValueAt(row, 3).toString();
     String technicianEmail = technicianComboBox.getSelectedItem().toString();
 
-    // ❌ Rule 1: Cannot assign completed
+    // Cannot assign completed
     if (currentStatus.equalsIgnoreCase("Completed")) {
         javax.swing.JOptionPane.showMessageDialog(this,
                 "Cannot assign. Appointment is already completed.");
         return;
     }
 
-    // ⚠️ Rule 2: Already assigned → confirm change
+    // Already assigned to confirm change
     if (currentStatus.equalsIgnoreCase("Assigned")) {
 
         int confirm = javax.swing.JOptionPane.showConfirmDialog(
@@ -297,7 +297,7 @@ public class AppointmentManagement extends javax.swing.JFrame {
         System.out.println("Error saving appointment.");
     }
 
-    // 🔥 Notification with TYPE = ASSIGNMENT
+
     Notification.NotificationService service = new Notification.NotificationService();
 
     service.sendToUser(
@@ -305,7 +305,7 @@ public class AppointmentManagement extends javax.swing.JFrame {
             "TECHNICIAN",
             appointmentId,
             "You have been assigned to appointment " + appointmentId,
-            "ASSIGNMENT" // 🔥 correct type
+            "ASSIGNMENT" // 
     );
 
     javax.swing.JOptionPane.showMessageDialog(this, "Technician assigned.");
