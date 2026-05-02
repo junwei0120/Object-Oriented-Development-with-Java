@@ -57,6 +57,12 @@ public class CustomerHomePage extends javax.swing.JFrame implements Notification
     private void initComponents() {
 
         notificationButton = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        HistoryButton = new javax.swing.JButton();
+        CommentButton = new javax.swing.JButton();
+        ServiceFeedbackButton = new javax.swing.JButton();
+        profileButton = new javax.swing.JButton();
+        logoutButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -67,6 +73,44 @@ public class CustomerHomePage extends javax.swing.JFrame implements Notification
             }
         });
 
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel1.setText("Customer Home Page");
+
+        HistoryButton.setText("History");
+        HistoryButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                HistoryButtonActionPerformed(evt);
+            }
+        });
+
+        CommentButton.setText("Comment");
+        CommentButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CommentButtonActionPerformed(evt);
+            }
+        });
+
+        ServiceFeedbackButton.setText("Service Feedback");
+        ServiceFeedbackButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ServiceFeedbackButtonActionPerformed(evt);
+            }
+        });
+
+        profileButton.setText("Profile");
+        profileButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                profileButtonActionPerformed(evt);
+            }
+        });
+
+        logoutButton.setText("Logout");
+        logoutButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                logoutButtonActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -74,12 +118,51 @@ public class CustomerHomePage extends javax.swing.JFrame implements Notification
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addGap(0, 269, Short.MAX_VALUE)
                 .addComponent(notificationButton))
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(66, 66, 66)
+                        .addComponent(jLabel1))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(131, 131, 131)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(CommentButton)
+                            .addComponent(HistoryButton)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(118, 118, 118)
+                        .addComponent(ServiceFeedbackButton)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createSequentialGroup()
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(141, 141, 141)
+                            .addComponent(profileButton))
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(141, 141, 141)
+                            .addComponent(logoutButton)))
+                    .addContainerGap(187, Short.MAX_VALUE)))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(notificationButton)
-                .addGap(0, 277, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(51, 51, 51)
+                .addComponent(HistoryButton)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(ServiceFeedbackButton)
+                .addGap(12, 12, 12)
+                .addComponent(CommentButton)
+                .addGap(0, 74, Short.MAX_VALUE))
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createSequentialGroup()
+                    .addGap(98, 98, 98)
+                    .addComponent(profileButton)
+                    .addGap(117, 117, 117)
+                    .addComponent(logoutButton)
+                    .addContainerGap(39, Short.MAX_VALUE)))
         );
 
         pack();
@@ -89,6 +172,40 @@ public class CustomerHomePage extends javax.swing.JFrame implements Notification
     private void notificationButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_notificationButtonActionPerformed
     new Notification.NotificationFrame(userEmail, "CUSTOMER", null).setVisible(true);
     }//GEN-LAST:event_notificationButtonActionPerformed
+
+    private void HistoryButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HistoryButtonActionPerformed
+        new ServicePaymentRecord().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_HistoryButtonActionPerformed
+
+    private void CommentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CommentButtonActionPerformed
+        new CustomerComment().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_CommentButtonActionPerformed
+
+    private void ServiceFeedbackButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ServiceFeedbackButtonActionPerformed
+       new CustomerFeedback().setVisible(true);
+       this.dispose();
+    }//GEN-LAST:event_ServiceFeedbackButtonActionPerformed
+
+    private void profileButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_profileButtonActionPerformed
+       new EditProfile().setVisible(true);
+       this.dispose();
+    }//GEN-LAST:event_profileButtonActionPerformed
+
+    private void logoutButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logoutButtonActionPerformed
+        int confirm = javax.swing.JOptionPane.showConfirmDialog(
+            this,
+            "Are you sure you want to logout?",
+            "Logout",
+            javax.swing.JOptionPane.YES_NO_OPTION
+        );
+
+        if (confirm == javax.swing.JOptionPane.YES_OPTION) {
+            new User.LogIn().setVisible(true);
+            this.dispose();
+        }
+    }//GEN-LAST:event_logoutButtonActionPerformed
 public static void main(String args[]) {
     java.awt.EventQueue.invokeLater(() -> {
         new CustomerHomePage("mysteriousnks@gmail.com").setVisible(true);
@@ -96,6 +213,12 @@ public static void main(String args[]) {
 }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton CommentButton;
+    private javax.swing.JButton HistoryButton;
+    private javax.swing.JButton ServiceFeedbackButton;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JButton logoutButton;
     private javax.swing.JButton notificationButton;
+    private javax.swing.JButton profileButton;
     // End of variables declaration//GEN-END:variables
 }
