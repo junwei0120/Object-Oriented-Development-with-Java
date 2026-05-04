@@ -5,6 +5,7 @@
 package technician;
 
 import User.LogIn;
+import counter.CounterProfile;
 import java.io.*;
 import javax.swing.JOptionPane;
 
@@ -140,7 +141,9 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
     }//GEN-LAST:event_notificationButtonActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here
+        new TechnicianProfile(userEmail).setVisible(true);
+    this.dispose();
+         
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
@@ -170,13 +173,13 @@ private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {
     }                                        
 
 
-//    public static void main(String args[]) {
-//        java.awt.EventQueue.invokeLater(new Runnable() {
-//            public void run() {
-//                new TechnicianHomePage("test1@gmail.com").setVisible(true);
-//            }
-//        });
-//    }
+    public static void main(String args[]) {
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                new TechnicianHomePage("test1@gmail.com").setVisible(true);
+            }
+        });
+    }
 
      
 
