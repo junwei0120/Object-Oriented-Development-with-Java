@@ -4,49 +4,136 @@
  */
 package technician;
 
+//import javax.swing.*;
+//import java.awt.*;
+//import java.awt.event.ActionEvent;
+//import java.awt.event.ActionListener;
+
+import User.LogIn;
+import javax.swing.JOptionPane;
 /**
  *
  * @author LIMJUNWEI
  */
+
 public class TechnicianHomePage extends javax.swing.JFrame implements Notification.NotificationListener{
-    @Override
-    public void onNotificationUpdated() {
-        updateNotificationCount();
-    }
+    
     private String userEmail;
+    private String technicianId;
+    private String technicianName;
     private Notification.NotificationService service;
+    
     /**
-     * Creates new form Technician
+     * Creates new form TechnicianHomePage
      */
     public TechnicianHomePage(String email) {
         this.userEmail = email;
         this.service = new Notification.NotificationService();
         initComponents();
+        loadTechnicianInfo();
+        customizeUI();
         updateNotificationCount();
     }
     
-        private int getUnreadCount() {
-
+    private void loadTechnicianInfo() {
+        // Simple fallback - replace with DB query later
+        technicianId = "T001";
+        technicianName = "Technician Name";
+        // TODO: Query tb_user WHERE email_address = userEmail
+    }
+    
+    @Override
+    public void onNotificationUpdated() {
+        updateNotificationCount();
+    }
+    
+    private int getUnreadCount() {
         java.util.List<Notification.Notification> list =
-                service.getNotifications(userEmail, "CUSTOMER");
-
+                service.getNotifications(userEmail, "TECHNICIAN");
         int count = 0;
-
         for (Notification.Notification n : list) {
             if ("Unread".equalsIgnoreCase(n.getStatus())) {
                 count++;
             }
         }
-
         return count;
     }
     
-        private void updateNotificationCount() {
-
+    private void updateNotificationCount() {
         int count = getUnreadCount();
-
         notificationButton.setText("🔔 Notifications (" + count + ")");
+        if (count > 0) {
+            notificationButton.setBackground(new java.awt.Color(231, 76, 60));
+        } else {
+            notificationButton.setBackground(new java.awt.Color(52, 152, 219));
+        }
     }
+    
+    private void customizeUI() {
+        jLabel1.setText("Technician Functions");
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24));
+        jLabel1.setForeground(new java.awt.Color(34, 139, 34));
+        
+        jButton1.setText("✏️ Edit Profile");
+        jButton2.setText("📅 Check Appointments");
+        jButton3.setText("⭐ View Feedbacks");
+        jButton4.setText("🚪 Logout");
+        
+        // Style buttons like ManagerMainPage
+        styleButton(jButton1, new java.awt.Color(52, 152, 219));
+        styleButton(jButton2, new java.awt.Color(231, 76, 60));
+        styleButton(jButton3, new java.awt.Color(241, 196, 15));
+        styleButton(jButton4, new java.awt.Color(149, 165, 166));
+        styleButton(notificationButton, new java.awt.Color(52, 152, 219));
+    }
+    
+    private void styleButton(javax.swing.JButton button, java.awt.Color color) {
+        button.setFont(new java.awt.Font("Segoe UI", 1, 14));
+        button.setBackground(color);
+        button.setForeground(java.awt.Color.WHITE);
+        button.setFocusPainted(false);
+        button.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+    }
+    
+//public class TechnicianHomePage extends javax.swing.JFrame implements Notification.NotificationListener{
+//    @Override
+//    public void onNotificationUpdated() {
+//        updateNotificationCount();
+//    }
+//    private String userEmail;
+//    private Notification.NotificationService service;
+//    /**
+//     * Creates new form Technician
+//     */
+//    public TechnicianHomePage(String email) {
+//        this.userEmail = email;
+//        this.service = new Notification.NotificationService();
+//        initComponents();
+//        updateNotificationCount();
+//    }
+//    
+//        private int getUnreadCount() {
+//
+//        java.util.List<Notification.Notification> list =
+//                service.getNotifications(userEmail, "CUSTOMER");
+//
+//        int count = 0;
+//
+//        for (Notification.Notification n : list) {
+//            if ("Unread".equalsIgnoreCase(n.getStatus())) {
+//                count++;
+//            }
+//        }
+//
+//        return count;
+//    }
+//    
+//        private void updateNotificationCount() {
+//
+//        int count = getUnreadCount();
+//
+//        notificationButton.setText("🔔 Notifications (" + count + ")");
+//    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -57,6 +144,11 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
     private void initComponents() {
 
         notificationButton = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+        jButton4 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -67,19 +159,64 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
             }
         });
 
+        jLabel1.setText("Technician Home Page");
+
+        jButton1.setText("Edit Profile");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+
+        jButton2.setText("Check Appointments");
+
+        jButton3.setText("View Feedbacks");
+
+        jButton4.setText("Logout");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 269, Short.MAX_VALUE)
-                .addComponent(notificationButton))
+                .addGap(0, 123, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(notificationButton, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jButton2)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                .addGap(10, 10, 10)
+                                .addComponent(jButton3)))
+                        .addGap(137, 137, 137))))
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(136, 136, 136)
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(144, 144, 144)
+                        .addComponent(jButton1))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(153, 153, 153)
+                        .addComponent(jButton4)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(notificationButton)
-                .addGap(0, 277, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jButton1)
+                .addGap(18, 18, 18)
+                .addComponent(jButton2)
+                .addGap(18, 18, 18)
+                .addComponent(jButton3)
+                .addGap(18, 18, 18)
+                .addComponent(jButton4)
+                .addGap(0, 65, Short.MAX_VALUE))
         );
 
         pack();
@@ -89,8 +226,17 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
         new Notification.NotificationFrame(userEmail, "TECHNICIAN", null).setVisible(true);
     }//GEN-LAST:event_notificationButtonActionPerformed
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here
+    }//GEN-LAST:event_jButton1ActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JButton notificationButton;
     // End of variables declaration//GEN-END:variables
 }
