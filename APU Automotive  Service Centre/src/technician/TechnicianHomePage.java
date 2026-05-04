@@ -4,17 +4,10 @@
  */
 package technician;
 
-//import javax.swing.*;
-//import java.awt.*;
-//import java.awt.event.ActionEvent;
-//import java.awt.event.ActionListener;
-
 import User.LogIn;
+import java.io.*;
 import javax.swing.JOptionPane;
-/**
- *
- * @author LIMJUNWEI
- */
+
 
 public class TechnicianHomePage extends javax.swing.JFrame implements Notification.NotificationListener{
     
@@ -74,10 +67,10 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24));
         jLabel1.setForeground(new java.awt.Color(34, 139, 34));
         
-        jButton1.setText("✏️ Edit Profile");
-        jButton2.setText("📅 Check Appointments");
-        jButton3.setText("⭐ View Feedbacks");
-        jButton4.setText("🚪 Logout");
+        jButton1.setText("Edit Profile");
+        jButton2.setText("Check Appointments");
+        jButton3.setText("View Feedbacks");
+        jButton4.setText("Logout");
         
         // Style buttons like ManagerMainPage
         styleButton(jButton1, new java.awt.Color(52, 152, 219));
