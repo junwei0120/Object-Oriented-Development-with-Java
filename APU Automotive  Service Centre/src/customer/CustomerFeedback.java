@@ -109,7 +109,7 @@ public class CustomerFeedback extends javax.swing.JFrame {
     private String[] getFeedbackByAppointment(String appointmentId) {
 
         try (BufferedReader reader
-                = new BufferedReader(new FileReader("src/TextFiles/ServiceFeedback.txt"))) {
+                = new BufferedReader(new FileReader("src/TextFiles/service_feedback.txt"))) {
 
             String line;
 
