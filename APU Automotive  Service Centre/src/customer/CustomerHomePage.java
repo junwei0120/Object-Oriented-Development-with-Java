@@ -64,6 +64,7 @@ public class CustomerHomePage extends javax.swing.JFrame implements Notification
         FeedbackButton = new javax.swing.JButton();
         profileButton = new javax.swing.JButton();
         logoutButton = new javax.swing.JButton();
+        AppointmentButton = new javax.swing.JButton();
 
         javax.swing.GroupLayout jFrame1Layout = new javax.swing.GroupLayout(jFrame1.getContentPane());
         jFrame1.getContentPane().setLayout(jFrame1Layout);
@@ -123,6 +124,13 @@ public class CustomerHomePage extends javax.swing.JFrame implements Notification
             }
         });
 
+        AppointmentButton.setText("Appointment");
+        AppointmentButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                AppointmentButtonActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -136,19 +144,15 @@ public class CustomerHomePage extends javax.swing.JFrame implements Notification
                         .addGap(66, 66, 66)
                         .addComponent(jLabel1))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(131, 131, 131)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(CommentButton)
-                            .addComponent(HistoryButton)
-                            .addComponent(FeedbackButton))))
+                        .addGap(141, 141, 141)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(profileButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(CommentButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(FeedbackButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(HistoryButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(AppointmentButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(logoutButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
-                    .addGap(141, 141, 141)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(profileButton)
-                        .addComponent(logoutButton))
-                    .addContainerGap(187, Short.MAX_VALUE)))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -156,20 +160,19 @@ public class CustomerHomePage extends javax.swing.JFrame implements Notification
                 .addComponent(notificationButton)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(51, 51, 51)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(profileButton)
+                .addGap(18, 18, 18)
+                .addComponent(AppointmentButton)
+                .addGap(18, 18, 18)
                 .addComponent(HistoryButton)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(18, 18, 18)
                 .addComponent(FeedbackButton)
-                .addGap(12, 12, 12)
+                .addGap(18, 18, 18)
                 .addComponent(CommentButton)
-                .addGap(0, 74, Short.MAX_VALUE))
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
-                    .addGap(98, 98, 98)
-                    .addComponent(profileButton)
-                    .addGap(117, 117, 117)
-                    .addComponent(logoutButton)
-                    .addContainerGap(39, Short.MAX_VALUE)))
+                .addGap(18, 18, 18)
+                .addComponent(logoutButton)
+                .addContainerGap(40, Short.MAX_VALUE))
         );
 
         pack();
@@ -186,7 +189,7 @@ public class CustomerHomePage extends javax.swing.JFrame implements Notification
     }//GEN-LAST:event_HistoryButtonActionPerformed
 
     private void CommentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CommentButtonActionPerformed
-        new CustomerComment().setVisible(true);
+        new CustomerComment(userEmail).setVisible(true);
         this.dispose();
     }//GEN-LAST:event_CommentButtonActionPerformed
 
@@ -213,6 +216,11 @@ public class CustomerHomePage extends javax.swing.JFrame implements Notification
             this.dispose();
         }
     }//GEN-LAST:event_logoutButtonActionPerformed
+
+    private void AppointmentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AppointmentButtonActionPerformed
+       new CustomerBookAppointment(userEmail).setVisible(true);
+       this.dispose();
+    }//GEN-LAST:event_AppointmentButtonActionPerformed
 public static void main(String args[]) {
     java.awt.EventQueue.invokeLater(() -> {
         new CustomerHomePage("mysteriousnks@gmail.com").setVisible(true);
@@ -220,6 +228,7 @@ public static void main(String args[]) {
 }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton AppointmentButton;
     private javax.swing.JButton CommentButton;
     private javax.swing.JButton FeedbackButton;
     private javax.swing.JButton HistoryButton;

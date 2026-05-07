@@ -14,3 +14,5 @@ N013|technician4@gmail.com|TECHNICIAN|A006|You have been assigned to appointment
 N014|junweilim0120@gmail.com|CUSTOMER|A001|Your payment for appointment A001 has been completed.|Unread|2026-05-01T06:32:30.285455200|PAYMENT
 N015|test1@gmail.com|TECHNICIAN|A001|You have been assigned to appointment A001|Unread|2026-05-06T14:18:27.834793|ASSIGNMENT
 N016|technician6@gmail.com|TECHNICIAN|A001|You have been assigned to appointment A001|Unread|2026-05-06T14:18:34.520798700|ASSIGNMENT
+N017|technician2@gmail.com|TECHNICIAN|A008|You have been assigned to appointment A008|Unread|2026-05-08T05:11:53.294454800|ASSIGNMENT
+N018|technician3@gmail.com|TECHNICIAN|A009|You have been assigned to appointment A009|Unread|2026-05-08T05:23:24.681061300|ASSIGNMENT
