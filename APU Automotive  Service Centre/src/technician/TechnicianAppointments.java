@@ -133,6 +133,7 @@ public class TechnicianAppointments extends javax.swing.JFrame {
         refreshButton.addActionListener(this::refreshButtonActionPerformed);
 
         backButton.setText("Back");
+        backButton.addActionListener(this::backButtonActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -140,27 +141,27 @@ public class TechnicianAppointments extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 661, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
-                .addGap(263, 263, 263)
-                .addComponent(titleLabel)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(refreshButton)
                 .addGap(40, 40, 40)
                 .addComponent(backButton)
-                .addGap(77, 77, 77))
+                .addGap(78, 78, 78))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(264, 264, 264)
+                .addComponent(titleLabel)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap()
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap(12, Short.MAX_VALUE)
                 .addComponent(titleLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 314, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(4, 4, 4)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 299, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(13, 13, 13)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(refreshButton)
-                    .addComponent(backButton)))
+                    .addComponent(backButton)
+                    .addComponent(refreshButton)))
         );
 
         refreshButton.getAccessibleContext().setAccessibleName("refreshButton");
@@ -170,95 +171,15 @@ public class TechnicianAppointments extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void refreshButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_refreshButtonActionPerformed
-        // TODO add your handling code here:
+        loadTable();
     }//GEN-LAST:event_refreshButtonActionPerformed
-// private void initComponents() {
-//
-//        jScrollPane1 = new javax.swing.JScrollPane();
-//        appointmentTable = new javax.swing.JTable();
-//        refreshButton = new javax.swing.JButton();
-//        backButton = new javax.swing.JButton();
-//        titleLabel = new javax.swing.JLabel();
-//
-//        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-//
-//        appointmentTable.setModel(new javax.swing.table.DefaultTableModel(
-//            new Object [][] {
-//                {null, null, null, null, null}
-//            },
-//            new String [] {
-//                "Appointment ID", "Customer ID", "Service ID", "Date", "Status"
-//            }
-//        ) {
-//            boolean[] canEdit = new boolean [] {
-//                false, false, false, false, false
-//            };
-//
-//            @Override
-//            public boolean isCellEditable(int rowIndex, int columnIndex) {
-//                return canEdit[columnIndex];
-//            }
-//        });
-//        jScrollPane1.setViewportView(appointmentTable);
-//
-//        refreshButton.setText("Refresh");
-//        refreshButton.addActionListener(new java.awt.event.ActionListener() {
-//            public void actionPerformed(java.awt.event.ActionEvent evt) {
-//                refreshButtonActionPerformed(evt);
-//            }
-//        });
-//
-//        backButton.setText("Back");
-//        backButton.addActionListener(new java.awt.event.ActionListener() {
-//            public void actionPerformed(java.awt.event.ActionEvent evt) {
-//                backButtonActionPerformed(evt);
-//            }
-//        });
-//
-//        titleLabel.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-//        titleLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-//        titleLabel.setText("Assigned Appointments");
-//
-//        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-//        getContentPane().setLayout(layout);
-//        layout.setHorizontalGroup(
-//            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-//            .addGroup(layout.createSequentialGroup()
-//                .addContainerGap()
-//                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-//                    .addComponent(jScrollPane1)
-//                    .addGroup(layout.createSequentialGroup()
-//                        .addComponent(backButton)
-//                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 254, Short.MAX_VALUE)
-//                        .addComponent(refreshButton))
-//                    .addComponent(titleLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-//                .addContainerGap())
-//        );
-//        layout.setVerticalGroup(
-//            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-//            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-//                .addContainerGap()
-//                .addComponent(titleLabel)
-//                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-//                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
-//                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 18, Short.MAX_VALUE)
-//                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-//                    .addComponent(backButton)
-//                    .addComponent(refreshButton))
-//                .addContainerGap())
-//        );
-//
-//        pack();
-//    }// </editor-fold>//GEN-END:initComponents
-
-//    private void refreshButtonActionPerformed(java.awt.event.ActionEvent evt) {
-//        loadTable();
-//    }
 
     private void backButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backButtonActionPerformed
+
         new TechnicianHomePage(userEmail).setVisible(true);
         this.dispose();
     }//GEN-LAST:event_backButtonActionPerformed
+
 
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(new Runnable() {
