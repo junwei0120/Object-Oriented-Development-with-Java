@@ -147,7 +147,9 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
+          new TechnicianAppointments(userEmail).setVisible(true);
+    this.dispose(); 
+
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void logoutButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logoutButtonActionPerformed
