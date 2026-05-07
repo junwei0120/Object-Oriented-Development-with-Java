@@ -56,13 +56,25 @@ public class CustomerHomePage extends javax.swing.JFrame implements Notification
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jFrame1 = new javax.swing.JFrame();
         notificationButton = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         HistoryButton = new javax.swing.JButton();
         CommentButton = new javax.swing.JButton();
-        ServiceFeedbackButton = new javax.swing.JButton();
+        FeedbackButton = new javax.swing.JButton();
         profileButton = new javax.swing.JButton();
         logoutButton = new javax.swing.JButton();
+
+        javax.swing.GroupLayout jFrame1Layout = new javax.swing.GroupLayout(jFrame1.getContentPane());
+        jFrame1.getContentPane().setLayout(jFrame1Layout);
+        jFrame1Layout.setHorizontalGroup(
+            jFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 400, Short.MAX_VALUE)
+        );
+        jFrame1Layout.setVerticalGroup(
+            jFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 300, Short.MAX_VALUE)
+        );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -90,10 +102,10 @@ public class CustomerHomePage extends javax.swing.JFrame implements Notification
             }
         });
 
-        ServiceFeedbackButton.setText("Service Feedback");
-        ServiceFeedbackButton.addActionListener(new java.awt.event.ActionListener() {
+        FeedbackButton.setText("Feedback");
+        FeedbackButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                ServiceFeedbackButtonActionPerformed(evt);
+                FeedbackButtonActionPerformed(evt);
             }
         });
 
@@ -127,20 +139,15 @@ public class CustomerHomePage extends javax.swing.JFrame implements Notification
                         .addGap(131, 131, 131)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(CommentButton)
-                            .addComponent(HistoryButton)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(118, 118, 118)
-                        .addComponent(ServiceFeedbackButton)))
+                            .addComponent(HistoryButton)
+                            .addComponent(FeedbackButton))))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(layout.createSequentialGroup()
+                    .addGap(141, 141, 141)
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(layout.createSequentialGroup()
-                            .addGap(141, 141, 141)
-                            .addComponent(profileButton))
-                        .addGroup(layout.createSequentialGroup()
-                            .addGap(141, 141, 141)
-                            .addComponent(logoutButton)))
+                        .addComponent(profileButton)
+                        .addComponent(logoutButton))
                     .addContainerGap(187, Short.MAX_VALUE)))
         );
         layout.setVerticalGroup(
@@ -152,7 +159,7 @@ public class CustomerHomePage extends javax.swing.JFrame implements Notification
                 .addGap(51, 51, 51)
                 .addComponent(HistoryButton)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(ServiceFeedbackButton)
+                .addComponent(FeedbackButton)
                 .addGap(12, 12, 12)
                 .addComponent(CommentButton)
                 .addGap(0, 74, Short.MAX_VALUE))
@@ -174,7 +181,7 @@ public class CustomerHomePage extends javax.swing.JFrame implements Notification
     }//GEN-LAST:event_notificationButtonActionPerformed
 
     private void HistoryButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HistoryButtonActionPerformed
-        new ServicePaymentRecord().setVisible(true);
+        new CustomerHistory(userEmail).setVisible(true);
         this.dispose();
     }//GEN-LAST:event_HistoryButtonActionPerformed
 
@@ -183,13 +190,13 @@ public class CustomerHomePage extends javax.swing.JFrame implements Notification
         this.dispose();
     }//GEN-LAST:event_CommentButtonActionPerformed
 
-    private void ServiceFeedbackButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ServiceFeedbackButtonActionPerformed
-       new CustomerFeedback().setVisible(true);
+    private void FeedbackButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FeedbackButtonActionPerformed
+       new CustomerFeedback(userEmail).setVisible(true);
        this.dispose();
-    }//GEN-LAST:event_ServiceFeedbackButtonActionPerformed
+    }//GEN-LAST:event_FeedbackButtonActionPerformed
 
     private void profileButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_profileButtonActionPerformed
-       new EditProfile().setVisible(true);
+       new CustomerProfile(userEmail).setVisible(true);
        this.dispose();
     }//GEN-LAST:event_profileButtonActionPerformed
 
@@ -214,8 +221,9 @@ public static void main(String args[]) {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton CommentButton;
+    private javax.swing.JButton FeedbackButton;
     private javax.swing.JButton HistoryButton;
-    private javax.swing.JButton ServiceFeedbackButton;
+    private javax.swing.JFrame jFrame1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JButton logoutButton;
     private javax.swing.JButton notificationButton;
