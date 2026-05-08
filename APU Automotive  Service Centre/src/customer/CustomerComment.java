@@ -180,6 +180,30 @@ public class CustomerComment extends javax.swing.JFrame {
 
         jTable1.setModel(model);
     }
+    
+    private String getEmailByUserId(String userId) {
+
+        try (BufferedReader reader
+                = new BufferedReader(new FileReader("src/TextFiles/users.txt"))) {
+
+            String line;
+            reader.readLine();
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] parts = line.split(",");
+
+                if (parts[0].equals(userId)) {
+                    return parts[3];
+                }
+            }
+
+        } catch (Exception e) {
+            System.out.println("Error getting email");
+        }
+
+        return null;
+    }
 
 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -379,6 +403,19 @@ public class CustomerComment extends javax.swing.JFrame {
             jTextField1.setText("");
             jTextArea1.setText("");
         }
+        
+        Notification.NotificationService service = new Notification.NotificationService();
+        
+        String targetEmail = getEmailByUserId(targetId);
+        
+        service.sendToUser(
+                targetEmail,
+                targetRole.toUpperCase(),
+                appointmentId,
+                "You received new customer feedback.",
+                "FEEDBACK"
+        );
+        
     }//GEN-LAST:event_addButton1ActionPerformed
 
     private void clearButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearButton2ActionPerformed

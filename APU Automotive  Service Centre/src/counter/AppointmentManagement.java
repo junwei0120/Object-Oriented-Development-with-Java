@@ -119,6 +119,34 @@ public class AppointmentManagement extends javax.swing.JFrame {
             System.out.println("Error loading technicians.");
         }
     }
+    
+    private String getEmailByUserId(String userId) {
+
+        try (java.io.BufferedReader reader
+                = new java.io.BufferedReader(
+                        new java.io.FileReader("src/TextFiles/users.txt"))) {
+
+            String line;
+
+            reader.readLine();
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] parts = line.split(",");
+
+                if (parts[0].equals(userId)) {
+
+                    return parts[3];
+                }
+            }
+
+        } catch (Exception e) {
+
+            System.out.println("Error finding email.");
+        }
+
+        return null;
+    }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -230,10 +258,15 @@ public class AppointmentManagement extends javax.swing.JFrame {
     int row = getSelectedRow();
     if (row == -1) return;
 
-    String appointmentId = appointmentTable.getValueAt(row, 0).toString();
-    String currentStatus = appointmentTable.getValueAt(row, 5).toString();
-    String currentTechnician = appointmentTable.getValueAt(row, 3).toString();
-    String technicianEmail = technicianComboBox.getSelectedItem().toString();
+        String appointmentId = appointmentTable.getValueAt(row, 0).toString();
+
+        String customerId = appointmentTable.getValueAt(row, 1).toString();
+
+        String currentStatus = appointmentTable.getValueAt(row, 5).toString();
+
+        String currentTechnician = appointmentTable.getValueAt(row, 3).toString();
+
+        String technicianEmail = technicianComboBox.getSelectedItem().toString();
 
     // Cannot assign completed
     if (currentStatus.equalsIgnoreCase("Completed")) {
@@ -307,6 +340,19 @@ public class AppointmentManagement extends javax.swing.JFrame {
             "You have been assigned to appointment " + appointmentId,
             "ASSIGNMENT" // 
     );
+    
+        String customerEmail
+                = getEmailByUserId(customerId);
+
+        service.sendToUser(
+                customerEmail,
+                "CUSTOMER",
+                appointmentId,
+                "Your appointment "
+                + appointmentId
+                + " has been assigned to a technician.",
+                "ASSIGNMENT"
+        );
 
     javax.swing.JOptionPane.showMessageDialog(this, "Technician assigned.");
 

@@ -16,3 +16,8 @@ N015|test1@gmail.com|TECHNICIAN|A001|You have been assigned to appointment A001|
 N016|technician6@gmail.com|TECHNICIAN|A001|You have been assigned to appointment A001|Unread|2026-05-06T14:18:34.520798700|ASSIGNMENT
 N017|technician2@gmail.com|TECHNICIAN|A008|You have been assigned to appointment A008|Unread|2026-05-08T05:11:53.294454800|ASSIGNMENT
 N018|technician3@gmail.com|TECHNICIAN|A009|You have been assigned to appointment A009|Unread|2026-05-08T05:23:24.681061300|ASSIGNMENT
+N019|null|COUNTER||New appointment booking created: A010|Read|2026-05-08T10:22:08.672772|GENERAL
+N020|techinician7@gmail.com|TECHNICIAN|A010|You have been assigned to appointment A010|Unread|2026-05-08T10:31:45.763358900|ASSIGNMENT
+N021|technician6@gmail.com|TECHNICIAN|A009|You have been assigned to appointment A009|Unread|2026-05-08T10:31:53.151498500|ASSIGNMENT
+N022|technician2@gmail.com|TECHNICIAN|A009|You have been assigned to appointment A009|Unread|2026-05-08T10:36:25.224384600|ASSIGNMENT
+N023|mysteriousnks@gmail.com|CUSTOMER|A009|Your appointment A009 has been assigned to a technician.|Unread|2026-05-08T10:36:25.239565300|ASSIGNMENT

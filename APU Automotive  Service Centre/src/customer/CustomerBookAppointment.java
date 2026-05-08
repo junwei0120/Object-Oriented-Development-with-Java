@@ -4,6 +4,7 @@
  */
 package customer;
 
+import Notification.NotificationService;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -128,10 +129,9 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
         return String.format("A%03d", max + 1);
     }
     
-    private boolean saveAppointment(
+    private String saveAppointment(
             String serviceId,
-            String date,
-            String time) {
+            String dateTime) {
 
         try (PrintWriter out
                 = new PrintWriter(
@@ -142,10 +142,6 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
             String appointmentId
                     = generateAppointmentId();
 
-            String dateTime = date + " " + time;
-
-            String currentTime = java.time.LocalDateTime.now().toString();
-
             out.println(
                     appointmentId + ","
                     + currentUserId + ","
@@ -153,18 +149,17 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
                     + "EMPTY" + ","
                     + dateTime + ","
                     + "Pending" + ","
-                    + currentTime + ","
-                    + currentTime
+                    + java.time.LocalDateTime.now()
             );
 
-            return true;
+            return appointmentId;
 
         } catch (Exception e) {
 
             JOptionPane.showMessageDialog(this,
                     "Save failed.");
 
-            return false;
+            return null;
         }
     }
     
@@ -452,7 +447,6 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
 
     private void addButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addButton1ActionPerformed
 
-      
     }//GEN-LAST:event_addButton1ActionPerformed
 
     private void clearButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearButton2ActionPerformed
@@ -466,24 +460,57 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
 
     private void addButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addButton2ActionPerformed
 
-        String serviceId = jComboBox3.getSelectedItem().toString().split(" - ")[0];
-        String date = jComboBox4.getSelectedItem().toString();
-        String time = jComboBox5.getSelectedItem().toString();
+        String serviceId
+                = jComboBox3.getSelectedItem()
+                        .toString()
+                        .split(" - ")[0];
 
-        String dateTime = date + " " + time;
+        String date
+                = jComboBox4.getSelectedItem()
+                        .toString();
 
-        if (isDuplicateBooking(currentUserId, serviceId, dateTime)) {
+        String time
+                = jComboBox5.getSelectedItem()
+                        .toString();
+
+        String dateTime
+                = date + " " + time;
+
+        // duplicate checking
+        if (isDuplicateBooking(
+                currentUserId,
+                serviceId,
+                dateTime)) {
+
             JOptionPane.showMessageDialog(this,
                     "Duplicate booking detected!");
+
             return;
         }
 
-        if (saveAppointment(serviceId, date, time)) {
+        // save appointment
+        String appointmentId
+                = saveAppointment(serviceId, dateTime);
+
+        if (appointmentId != null) {
+
+            // =========================
+            // Send notification
+            // =========================
+            NotificationService notificationService
+                    = new NotificationService();
+
+            notificationService.sendToRole(
+                    "COUNTER",
+                    "New appointment booking created: "
+                    + appointmentId
+            );
+
             JOptionPane.showMessageDialog(this,
                     "Appointment booked successfully!");
+
             loadAppointments();
-        }
-        
+        }       
     }//GEN-LAST:event_addButton2ActionPerformed
 
     /**
