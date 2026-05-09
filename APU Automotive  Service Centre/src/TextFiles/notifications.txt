@@ -12,3 +12,9 @@ N011|test1@gmail.com|TECHNICIAN|A008|You have been assigned to appointment A008|
 N012|mysteriousnks@gmail.com|CUSTOMER|A008|Your appointment A008 has been assigned to a technician.|Read|2026-05-09T00:34:06.695929900|APPOINTMENT
 N013|null|COUNTER||New appointment booking created: A010|Read|2026-05-09T00:36:44.150976|APPOINTMENT
 N014|null|STAFF|A009|You received new customer feedback.|Unread|2026-05-09T10:51:22.586253900|FEEDBACK
+N015|null|COUNTER||New appointment booking request created: A011|Unread|2026-05-09T11:05:13.762997300|APPOINTMENT
+N016|null|COUNTER||New appointment booking request created: A012|Unread|2026-05-09T11:05:20.050242200|APPOINTMENT
+N017|null|COUNTER||New appointment booking request created: A013|Unread|2026-05-09T11:05:26.676411200|APPOINTMENT
+N018|test1@gmail.com|TECHNICIAN|A011|You have been assigned to appointment A011|Unread|2026-05-09T11:07:07.874084400|ASSIGNMENT
+N019|test1@gmail.com|TECHNICIAN|A010|You have been assigned to appointment A010|Read|2026-05-09T11:07:27.280927100|ASSIGNMENT
+N020|mysteriousnks@gmail.com|CUSTOMER|A008|Your appointment A008 has been completed.|Unread|2026-05-09T12:22:50.033216100|Appointment
