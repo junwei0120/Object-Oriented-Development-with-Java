@@ -111,6 +111,7 @@ public class TechnicianAppointments extends javax.swing.JFrame {
         titleLabel = new javax.swing.JLabel();
         refreshButton = new javax.swing.JButton();
         backButton = new javax.swing.JButton();
+        updateStatusButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -135,6 +136,9 @@ public class TechnicianAppointments extends javax.swing.JFrame {
         backButton.setText("Back");
         backButton.addActionListener(this::backButtonActionPerformed);
 
+        updateStatusButton.setText("Update Status");
+        updateStatusButton.addActionListener(this::updateStatusButtonActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -142,10 +146,12 @@ public class TechnicianAppointments extends javax.swing.JFrame {
             .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 661, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(updateStatusButton)
+                .addGap(38, 38, 38)
                 .addComponent(refreshButton)
-                .addGap(40, 40, 40)
+                .addGap(42, 42, 42)
                 .addComponent(backButton)
-                .addGap(78, 78, 78))
+                .addGap(79, 79, 79))
             .addGroup(layout.createSequentialGroup()
                 .addGap(264, 264, 264)
                 .addComponent(titleLabel)
@@ -155,13 +161,19 @@ public class TechnicianAppointments extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap(12, Short.MAX_VALUE)
-                .addComponent(titleLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 299, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(13, 13, 13)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(backButton)
-                    .addComponent(refreshButton)))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(titleLabel)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 299, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(updateStatusButton)
+                        .addGap(7, 7, 7))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(refreshButton)
+                            .addComponent(backButton))
+                        .addContainerGap())))
         );
 
         refreshButton.getAccessibleContext().setAccessibleName("refreshButton");
@@ -180,7 +192,100 @@ public class TechnicianAppointments extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_backButtonActionPerformed
 
+    private void updateStatusButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateStatusButtonActionPerformed
+        int selectedRow = appointmentTable.getSelectedRow();
 
+    if (selectedRow == -1) {
+
+        JOptionPane.showMessageDialog(this,
+                "Please select an appointment.");
+
+        return;
+    }
+
+    String appointmentId =
+            appointmentTable.getValueAt(selectedRow, 0).toString();
+
+    String currentStatus =
+            appointmentTable.getValueAt(selectedRow, 4).toString();
+
+    if (currentStatus.equalsIgnoreCase("Completed")) {
+
+        JOptionPane.showMessageDialog(this,
+                "Appointment already completed.");
+
+        return;
+    }
+
+    int confirm = JOptionPane.showConfirmDialog(
+            this,
+            "Mark this appointment as completed?",
+            "Confirm",
+            JOptionPane.YES_NO_OPTION
+    );
+
+    if (confirm == JOptionPane.YES_OPTION) {
+
+        updateAppointmentStatus(appointmentId);
+
+        JOptionPane.showMessageDialog(this,
+                "Appointment updated successfully.");
+
+        loadTable();
+    }
+
+    }//GEN-LAST:event_updateStatusButtonActionPerformed
+
+private void updateAppointmentStatus(String appointmentId) {
+
+    java.io.File inputFile =
+            new java.io.File(APPOINTMENTS_FILE);
+
+    java.io.File tempFile =
+            new java.io.File("src/TextFiles/temp.txt");
+
+    try (
+        java.io.BufferedReader reader =
+                new java.io.BufferedReader(
+                        new java.io.FileReader(inputFile));
+
+        java.io.BufferedWriter writer =
+                new java.io.BufferedWriter(
+                        new java.io.FileWriter(tempFile))
+    ) {
+
+        String line;
+
+        while ((line = reader.readLine()) != null) {
+
+            String[] parts = line.split(",");
+
+            if (parts.length < 6) {
+                continue;
+            }
+
+            if (parts[0].equals(appointmentId)) {
+
+                parts[5] = "Completed";
+
+                line = String.join(",", parts);
+            }
+
+            writer.write(line);
+            writer.newLine();
+        }
+
+    } catch (Exception e) {
+
+        JOptionPane.showMessageDialog(this,
+                "Error updating appointment.");
+    }
+
+    inputFile.delete();
+    tempFile.renameTo(inputFile);
+}
+    
+    
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
@@ -195,5 +300,6 @@ public class TechnicianAppointments extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JButton refreshButton;
     private javax.swing.JLabel titleLabel;
+    private javax.swing.JButton updateStatusButton;
     // End of variables declaration//GEN-END:variables
 }
