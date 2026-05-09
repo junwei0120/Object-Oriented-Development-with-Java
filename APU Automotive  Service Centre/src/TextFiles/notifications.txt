@@ -19,3 +19,12 @@ N018|test1@gmail.com|TECHNICIAN|A011|You have been assigned to appointment A011|
 N019|test1@gmail.com|TECHNICIAN|A010|You have been assigned to appointment A010|Read|2026-05-09T11:07:27.280927100|ASSIGNMENT
 N020|mysteriousnks@gmail.com|CUSTOMER|A008|Your appointment A008 has been completed.|Unread|2026-05-09T12:22:50.033216100|Appointment
 N021|shyean123456789@gmail.com|CUSTOMER|A002|Your appointment A002 has been completed.|Unread|2026-05-09T12:54:51.221170200|Appointment
+N022|null|COUNTER||New appointment booking request created: A010|Unread|2026-05-09T16:28:25.027102200|APPOINTMENT
+N023|null|COUNTER||New appointment booking request created: A011|Unread|2026-05-09T16:28:32.099200300|APPOINTMENT
+N024|null|COUNTER||New appointment booking request created: A012|Unread|2026-05-09T16:28:36.743038200|APPOINTMENT
+N025|null|COUNTER||New appointment booking request created: A013|Unread|2026-05-09T16:28:40.562599900|APPOINTMENT
+N026|null|COUNTER||New appointment booking request created: A014|Unread|2026-05-09T16:28:55.721996900|APPOINTMENT
+N027|test1@gmail.com|TECHNICIAN|A010|You have been assigned to appointment A010|Unread|2026-05-09T16:51:14.800274700|ASSIGNMENT
+N028|null|COUNTER||New appointment booking request created: A010|Unread|2026-05-09T16:54:35.964215100|APPOINTMENT
+N029|null|COUNTER||New appointment booking request created: A011|Unread|2026-05-09T16:54:40.064492700|APPOINTMENT
+N030|test1@gmail.com|TECHNICIAN|A010|You have been assigned to appointment A010|Unread|2026-05-09T16:55:12.874070600|ASSIGNMENT
