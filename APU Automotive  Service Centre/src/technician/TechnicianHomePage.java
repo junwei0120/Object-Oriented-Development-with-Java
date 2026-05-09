@@ -30,7 +30,7 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
         private int getUnreadCount() {
 
         java.util.List<Notification.Notification> list =
-                service.getNotifications(userEmail, "CUSTOMER");
+                service.getNotifications(userEmail, "TECHNICIAN");
 
         int count = 0;
 

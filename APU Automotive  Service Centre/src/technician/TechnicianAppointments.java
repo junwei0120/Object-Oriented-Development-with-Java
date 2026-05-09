@@ -95,6 +95,32 @@ public class TechnicianAppointments extends javax.swing.JFrame {
 
         return "null";
     }
+    
+    private String getUserEmailById(String userId) {
+
+    try (BufferedReader reader =
+            new BufferedReader(new FileReader(USERS_FILE))) {
+
+        String line = reader.readLine();
+
+        while ((line = reader.readLine()) != null) {
+
+            String[] parts = line.split(",");
+
+            if (parts[0].equals(userId)) {
+
+                return parts[3];
+            }
+        }
+
+    } catch (Exception e) {
+
+        System.out.println("Error finding email: "
+                + e.getMessage());
+    }
+
+    return null;
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -147,11 +173,11 @@ public class TechnicianAppointments extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(updateStatusButton)
-                .addGap(38, 38, 38)
+                .addGap(30, 30, 30)
                 .addComponent(refreshButton)
-                .addGap(42, 42, 42)
+                .addGap(41, 41, 41)
                 .addComponent(backButton)
-                .addGap(79, 79, 79))
+                .addGap(73, 73, 73))
             .addGroup(layout.createSequentialGroup()
                 .addGap(264, 264, 264)
                 .addComponent(titleLabel)
@@ -166,13 +192,12 @@ public class TechnicianAppointments extends javax.swing.JFrame {
                         .addComponent(titleLabel)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 299, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(updateStatusButton)
-                        .addGap(7, 7, 7))
+                        .addGap(36, 36, 36))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(refreshButton)
-                            .addComponent(backButton))
+                            .addComponent(backButton)
+                            .addComponent(updateStatusButton))
                         .addContainerGap())))
         );
 
@@ -266,10 +291,29 @@ private void updateAppointmentStatus(String appointmentId) {
 
             if (parts[0].equals(appointmentId)) {
 
-                parts[5] = "Completed";
+    parts[5] = "Completed";
 
-                line = String.join(",", parts);
-            }
+    line = String.join(",", parts);
+
+    String customerId = parts[1];
+
+    String customerEmail =
+            getUserEmailById(customerId);
+
+        Notification.NotificationService notificationService =
+            new Notification.NotificationService();
+
+    notificationService.sendToUser(
+            customerEmail,
+            "CUSTOMER",
+            appointmentId,
+            "Your appointment "
+                    + appointmentId
+                    + " has been completed.",
+            "Appointment"
+    );
+   
+}
 
             writer.write(line);
             writer.newLine();
