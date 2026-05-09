@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
+
 package technician;
 
 import User.LogIn;
@@ -13,7 +10,7 @@ import javax.swing.JOptionPane;
 public class TechnicianHomePage extends javax.swing.JFrame implements Notification.NotificationListener{
     @Override
     public void onNotificationUpdated() {
-        updateNotificationCount();
+        updateNotificationCount(); 
     }
     private String userEmail;
     private Notification.NotificationService service;

@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import java.io.FileNotFoundException;
 
 public class TechnicianFeedback extends javax.swing.JFrame {
     
@@ -107,9 +108,11 @@ public class TechnicianFeedback extends javax.swing.JFrame {
                 }
             }
 
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this,
-                    "Error loading feedback.");
+        }  catch (Exception e) {
+
+            System.out.println("Error loading feedback: "
+                    + e.getMessage());
+
         }
         
         feedbackTable.setModel(model);
@@ -181,34 +184,115 @@ public class TechnicianFeedback extends javax.swing.JFrame {
 
     private String getReplyByFeedbackId(String feedbackId) {
 
-        try (BufferedReader reader =
-                new BufferedReader(
-                        new FileReader(REPLY_FILE))) {
+    try (BufferedReader reader =
+            new BufferedReader(
+                    new FileReader(REPLY_FILE))) {
 
-            String line;
+        String line;
 
-            while ((line = reader.readLine()) != null) {
+        while ((line = reader.readLine()) != null) {
 
-                String[] parts = line.split(",");
+            String[] parts = line.split(",");
 
-                if (parts.length < 3) {
-                    continue;
-                }
-
-                if (parts[1].equals(feedbackId)) {
-
-                    return parts[2];
-                }
+            if (parts.length < 3) {
+                continue;
             }
 
-        } catch (Exception e) {
+            if (parts[1].equals(feedbackId)) {
 
-            System.out.println("Error reading replies.");
+                return parts[2];
+            }
         }
 
+    } catch (FileNotFoundException e) {
+
         return "-";
+
+    } catch (Exception e) {
+
+        System.out.println("Error reading replies.");
     }
 
+    return "-";
+}
+
+    private String getAppointmentIdByFeedbackId(String feedbackId) {
+
+    try (BufferedReader reader =
+            new BufferedReader(
+                    new FileReader(FEEDBACK_FILE))) {
+
+        String line;
+
+        while ((line = reader.readLine()) != null) {
+
+            String[] parts = line.split(",");
+
+            if (parts[0].equals(feedbackId)) {
+
+                return parts[1];
+            }
+        }
+
+    } catch (Exception e) {
+
+        System.out.println("Error finding appointment.");
+    }
+
+    return null;
+}
+    
+    private String getCustomerIdByAppointmentId(String appointmentId) {
+
+    try (BufferedReader reader =
+            new BufferedReader(
+                    new FileReader(APPOINTMENT_FILE))) {
+
+        String line;
+
+        while ((line = reader.readLine()) != null) {
+
+            String[] parts = line.split(",");
+
+            if (parts[0].equals(appointmentId)) {
+
+                return parts[1];
+            }
+        }
+
+    } catch (Exception e) {
+
+        System.out.println("Error finding customer.");
+    }
+
+    return null;
+}
+    
+    private String getEmailByUserId(String userId) {
+
+    try (BufferedReader reader =
+            new BufferedReader(
+                    new FileReader(USERS_FILE))) {
+
+        String line = reader.readLine();
+
+        while ((line = reader.readLine()) != null) {
+
+            String[] parts = line.split(",");
+
+            if (parts[0].equals(userId)) {
+
+                return parts[3];
+            }
+        }
+
+    } catch (Exception e) {
+
+        System.out.println("Error finding email.");
+    }
+
+    return null;
+}
     // GENERATE REPLY ID
 
     private String generateReplyId() {
@@ -251,6 +335,8 @@ public class TechnicianFeedback extends javax.swing.JFrame {
                 new BufferedWriter(
                         new FileWriter(REPLY_FILE, true))) {
 
+            replyMessage = replyMessage.replace(",", ";");
+            
             String replyId = generateReplyId();
 
             writer.write(replyId + ","
@@ -400,6 +486,27 @@ public class TechnicianFeedback extends javax.swing.JFrame {
         }
 
         saveReply(feedbackId, reply);
+
+                String appointmentId =
+                getAppointmentIdByFeedbackId(feedbackId);
+
+        String customerId =
+                getCustomerIdByAppointmentId(appointmentId);
+
+        String customerEmail =
+                getEmailByUserId(customerId);
+
+        Notification.NotificationService service =
+                new Notification.NotificationService();
+
+        service.sendToUser(
+                customerEmail,
+                "CUSTOMER",
+                appointmentId,
+                "Technician replied to your feedback for appointment "
+                        + appointmentId,
+                "FEEDBACK_REPLY"
+        );
 
         JOptionPane.showMessageDialog(this,
                 "Reply saved successfully.");
