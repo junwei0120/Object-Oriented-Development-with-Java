@@ -15,7 +15,7 @@ public class NotificationService implements NotificationSender {
     // Broadcast (e.g. all counters)
     @Override
     public void sendToRole(String role, String message) {
-        Notification n = createNotification(null, role, "", message, "GENERAL");
+        Notification n = createNotification(null, role, "", message, "APPOINTMENT");
         saveNotification(n);
     }
 

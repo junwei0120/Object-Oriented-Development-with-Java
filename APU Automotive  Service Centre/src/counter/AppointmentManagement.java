@@ -341,17 +341,14 @@ public class AppointmentManagement extends javax.swing.JFrame {
             "ASSIGNMENT" // 
     );
     
-        String customerEmail
-                = getEmailByUserId(customerId);
+    String customerEmail = getEmailByUserId(customerId);
 
-        service.sendToUser(
-                customerEmail,
-                "CUSTOMER",
-                appointmentId,
-                "Your appointment "
-                + appointmentId
-                + " has been assigned to a technician.",
-                "ASSIGNMENT"
+    service.sendToUser(
+            customerEmail,
+            "CUSTOMER",
+            appointmentId,
+            "Your appointment " + appointmentId + " has been assigned to a technician.",
+            "APPOINTMENT"
         );
 
     javax.swing.JOptionPane.showMessageDialog(this, "Technician assigned.");

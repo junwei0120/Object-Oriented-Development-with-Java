@@ -460,21 +460,10 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
 
     private void addButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addButton2ActionPerformed
 
-        String serviceId
-                = jComboBox3.getSelectedItem()
-                        .toString()
-                        .split(" - ")[0];
-
-        String date
-                = jComboBox4.getSelectedItem()
-                        .toString();
-
-        String time
-                = jComboBox5.getSelectedItem()
-                        .toString();
-
-        String dateTime
-                = date + " " + time;
+        String serviceId = jComboBox3.getSelectedItem().toString().split(" - ")[0];
+        String date = jComboBox4.getSelectedItem().toString();
+        String time = jComboBox5.getSelectedItem().toString();
+        String dateTime = date + " " + time;
 
         // duplicate checking
         if (isDuplicateBooking(
@@ -489,28 +478,24 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
         }
 
         // save appointment
-        String appointmentId
-                = saveAppointment(serviceId, dateTime);
+        String appointmentId = saveAppointment(serviceId, dateTime);
 
         if (appointmentId != null) {
-
             // =========================
             // Send notification
             // =========================
-            NotificationService notificationService
-                    = new NotificationService();
+            NotificationService notificationService = new NotificationService();
 
             notificationService.sendToRole(
                     "COUNTER",
-                    "New appointment booking created: "
+                    "New appointment booking request created: "
                     + appointmentId
             );
-
             JOptionPane.showMessageDialog(this,
                     "Appointment booked successfully!");
-
             loadAppointments();
         }       
+        
     }//GEN-LAST:event_addButton2ActionPerformed
 
     /**

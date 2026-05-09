@@ -172,7 +172,7 @@ public class CustomerHomePage extends javax.swing.JFrame implements Notification
                 .addComponent(CommentButton)
                 .addGap(18, 18, 18)
                 .addComponent(logoutButton)
-                .addContainerGap(40, Short.MAX_VALUE))
+                .addContainerGap(31, Short.MAX_VALUE))
         );
 
         pack();
@@ -180,7 +180,7 @@ public class CustomerHomePage extends javax.swing.JFrame implements Notification
     }// </editor-fold>//GEN-END:initComponents
 
     private void notificationButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_notificationButtonActionPerformed
-    new Notification.NotificationFrame(userEmail, "CUSTOMER", null).setVisible(true);
+    new Notification.NotificationFrame(userEmail, "CUSTOMER", this).setVisible(true);
     }//GEN-LAST:event_notificationButtonActionPerformed
 
     private void HistoryButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HistoryButtonActionPerformed

@@ -4,6 +4,8 @@
  */
 package customer;
 
+import java.awt.Color;
+
 /**
  *
  * @author User
@@ -18,8 +20,10 @@ public class CustomerProfile extends javax.swing.JFrame {
         initComponents();
         loadUserData();
         //Lock fields
-        emailField.setEditable(false);
-        roleField.setEditable(false);
+        emailField.setFocusable(false);
+        emailField.setBackground(Color.LIGHT_GRAY);
+        roleField.setFocusable(false);
+        roleField.setBackground(Color.LIGHT_GRAY);
     }
     
     private boolean validateInputs() {
@@ -142,6 +146,7 @@ public class CustomerProfile extends javax.swing.JFrame {
 
         jLabel1.setText("Full Name:");
 
+        roleField.setEditable(false);
         roleField.setText("jTextField5");
         roleField.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -321,14 +326,14 @@ public class CustomerProfile extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_phoneFieldActionPerformed
 
-    private void roleFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_roleFieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_roleFieldActionPerformed
-
     private void backButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backButtonActionPerformed
         new CustomerHomePage(userEmail).setVisible(true);
         this.dispose();
     }//GEN-LAST:event_backButtonActionPerformed
+
+    private void roleFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_roleFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_roleFieldActionPerformed
 
     /**
      * @param args the command line arguments
