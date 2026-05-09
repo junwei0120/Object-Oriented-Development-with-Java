@@ -117,59 +117,6 @@ public class CustomerComment extends javax.swing.JFrame {
         return null;
     }
     
-    private String getServiceNameById(String serviceId) {
-
-        try (BufferedReader reader
-                = new BufferedReader(new FileReader("src/TextFiles/services.txt"))) {
-
-            String line;
-            reader.readLine(); // skip header
-
-            while ((line = reader.readLine()) != null) {
-
-                String[] parts = line.split(",");
-
-                if (parts[0].equals(serviceId)) {
-                    return parts[1]; // service name
-                }
-            }
-
-        } catch (Exception e) {
-            System.out.println("Error finding service name.");
-        }
-
-        return serviceId; // fallback
-    }
-    
-    private String getUsernameByUserId(String userId) {
-
-        if (userId == null || userId.equals("null") || userId.equals("EMPTY")) {
-            return "-";
-        }
-
-        try (BufferedReader reader
-                = new BufferedReader(new FileReader("src/TextFiles/users.txt"))) {
-
-            String line;
-            reader.readLine(); // skip header
-
-            while ((line = reader.readLine()) != null) {
-
-                String[] parts = line.split(",");
-
-                if (parts[0].equals(userId)) {
-                    return parts[2]; // username
-                }
-            }
-
-        } catch (Exception e) {
-            System.out.println("Error finding username.");
-        }
-
-        return "Unknown";
-    }
-
-
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
