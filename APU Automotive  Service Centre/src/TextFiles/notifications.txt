@@ -34,3 +34,16 @@ N033|null|COUNTER||New appointment booking request created: A012|Unread|2026-05-
 N034|test1@gmail.com|TECHNICIAN|A010|You have been assigned to appointment A010|Unread|2026-05-09T17:26:40.203989200|ASSIGNMENT
 N035|null|COUNTER||New appointment booking request created: A010|Unread|2026-05-09T17:29:00.569368|APPOINTMENT
 N036|null|COUNTER||New appointment booking request created: A011|Unread|2026-05-09T17:29:06.079735100|APPOINTMENT
+N037|null|COUNTER||New appointment booking request created: A012|Unread|2026-05-10T01:22:55.458214100|APPOINTMENT
+N038|test1@gmail.com|TECHNICIAN|A012|You have been assigned to appointment A012|Unread|2026-05-10T01:23:30.625268800|ASSIGNMENT
+N039|mysteriousnks@gmail.com|CUSTOMER|A012|Your appointment A012 has been assigned to a technician.|Unread|2026-05-10T01:23:30.637802900|APPOINTMENT
+N040|test1@gmail.com|TECHNICIAN|A011|You have been assigned to appointment A011|Unread|2026-05-10T01:23:32.871284600|ASSIGNMENT
+N041|calisehuanqing@hotmail.com|CUSTOMER|A011|Your appointment A011 has been assigned to a technician.|Unread|2026-05-10T01:23:32.881366500|APPOINTMENT
+N042|test1@gmail.com|TECHNICIAN|A010|You have been assigned to appointment A010|Unread|2026-05-10T01:23:34.496305900|ASSIGNMENT
+N043|calisehuanqing@hotmail.com|CUSTOMER|A010|Your appointment A010 has been assigned to a technician.|Unread|2026-05-10T01:23:34.505304900|APPOINTMENT
+N044|null|COUNTER||New appointment booking request created: A010|Unread|2026-05-10T01:35:26.844030300|APPOINTMENT
+N045|null|COUNTER||New appointment booking request created: A011|Unread|2026-05-10T01:35:31.663062100|APPOINTMENT
+N046|technician2@gmail.com|TECHNICIAN|A010|You have been assigned to appointment A010|Unread|2026-05-10T01:36:08.739073100|ASSIGNMENT
+N047|mysteriousnks@gmail.com|CUSTOMER|A010|Your appointment A010 has been assigned to a technician.|Unread|2026-05-10T01:36:08.750077600|APPOINTMENT
+N048|techinician7@gmail.com|TECHNICIAN|A011|You have been assigned to appointment A011|Unread|2026-05-10T01:36:29.155522600|ASSIGNMENT
+N049|mysteriousnks@gmail.com|CUSTOMER|A011|Your appointment A011 has been assigned to a technician.|Unread|2026-05-10T01:36:29.165522200|APPOINTMENT

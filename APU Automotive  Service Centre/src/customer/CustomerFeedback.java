@@ -28,7 +28,7 @@ public class CustomerFeedback extends javax.swing.JFrame {
         try (BufferedReader reader
                 = new BufferedReader(new FileReader("src/TextFiles/appointments.txt"))) {
 
-            reader.readLine(); // skip header
+            reader.readLine();
 
             String line;
 
@@ -36,27 +36,35 @@ public class CustomerFeedback extends javax.swing.JFrame {
 
                 String[] parts = line.split(",");
 
+                if (parts.length < 6) {
+                    continue;
+                }
+
                 String appointmentId = parts[0];
                 String customerId = parts[1];
                 String serviceId = parts[2];
                 String status = parts[5];
 
-                // 🔥 filter current user
-                if (customerId.equals(userId)) {
-
-                    String[] feedback = getFeedbackByAppointment(appointmentId);
-
-                    String serviceName = getServiceNameById(serviceId);
-
-                    list.add(new String[]{
-                        appointmentId,
-                        serviceName,
-                        status,
-                        feedback[0], // rating
-                        feedback[1] // comment
-                    });
+                // 🔥 ONLY COMPLETED
+                if (!status.equalsIgnoreCase("Completed")) {
+                    continue;
                 }
-                
+
+                // 🔥 only current user
+                if (!customerId.equals(userId)) {
+                    continue;
+                }
+
+                String[] feedback = getFeedbackByAppointment(appointmentId);
+                String serviceName = getServiceNameById(serviceId);
+
+                list.add(new String[]{
+                    appointmentId,
+                    serviceName,
+                    status,
+                    feedback[0], // rating
+                    feedback[1] // comment
+                });
             }
 
         } catch (Exception e) {
@@ -163,6 +171,8 @@ public class CustomerFeedback extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
         backButton = new javax.swing.JButton();
+        jLabel9 = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -186,25 +196,45 @@ public class CustomerFeedback extends javax.swing.JFrame {
             }
         });
 
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel9.setText("SERVICE FEEDBACK");
+
+        jButton1.setText("Refresh");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(15, 15, 15)
-                        .addComponent(backButton))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(37, 37, 37)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 769, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(37, 37, 37)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 769, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(41, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addComponent(backButton)
+                .addGap(258, 258, 258)
+                .addComponent(jLabel9)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jButton1)
+                .addGap(63, 63, 63))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addComponent(backButton)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(12, 12, 12)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(backButton)
+                            .addComponent(jLabel9)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jButton1)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 473, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(45, Short.MAX_VALUE))
@@ -217,6 +247,10 @@ public class CustomerFeedback extends javax.swing.JFrame {
        new CustomerHomePage(userEmail).setVisible(true);
        this.dispose();
     }//GEN-LAST:event_backButtonActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        loadCustomerFeedback(userEmail);
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -250,6 +284,8 @@ public class CustomerFeedback extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton backButton;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
     // End of variables declaration//GEN-END:variables

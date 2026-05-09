@@ -15,194 +15,158 @@ import javax.swing.JOptionPane;
  * @author User
  */
 public class CustomerComment extends javax.swing.JFrame {
-    
+
     private String userEmail;
     private String currentUserId;
 
     public CustomerComment(String email) {
-
         this.userEmail = email;
         initComponents();
-
         currentUserId = getUserIdByEmail(email);
-
         jComboBox2.removeAllItems();
         jComboBox2.addItem("Staff");
         jComboBox2.addItem("Technician");
-
         loadAppointments();
         loadFeedbackTable();
     }
-    
+
     private String getUserIdByEmail(String email) {
-
-        try (BufferedReader reader
-                = new BufferedReader(
-                        new FileReader("src/TextFiles/users.txt"))) {
-
+        try (BufferedReader reader = new BufferedReader(new FileReader("src/TextFiles/users.txt"))) {
             String line;
-
             reader.readLine();
-
             while ((line = reader.readLine()) != null) {
-
                 String[] parts = line.split(",");
-
                 if (parts[3].equalsIgnoreCase(email)) {
                     return parts[0];
                 }
             }
-
         } catch (Exception e) {
-
             System.out.println("Error finding user ID.");
         }
-
         return null;
     }
-    
+
     private String generateFeedbackId() {
-
         int count = 1;
-
-        try (BufferedReader reader
-                = new BufferedReader(
-                        new FileReader(
-                                "src/TextFiles/StaffTechnicianFeedback.txt"))) {
-
+        try (BufferedReader reader = new BufferedReader(new FileReader("src/TextFiles/StaffTechnicianFeedback.txt"))) {
             while (reader.readLine() != null) {
                 count++;
             }
-
         } catch (Exception e) {
-
         }
-
         return String.format("F%03d", count);
     }
-    
-    private boolean saveFeedback(
-            String appointmentId,
-            String targetRole,
-            String targetId,
-            String rating,
-            String comment) {
 
-        try (PrintWriter out
-                = new PrintWriter(new FileWriter(
-                        "src/TextFiles/StaffTechnicianFeedback.txt", true))) {
-
+    private boolean saveFeedback(String appointmentId, String targetRole, String targetId, String rating, String comment) {
+        try (PrintWriter out = new PrintWriter(new FileWriter("src/TextFiles/StaffTechnicianFeedback.txt", true))) {
             String feedbackId = generateFeedbackId();
-
-            out.println(
-                    feedbackId + ","
-                    + appointmentId + ","
-                    + targetRole + ","
-                    + targetId + ","
-                    + rating + ","
-                    + comment
-            );
-
+            out.println(feedbackId + "," + appointmentId + "," + targetRole + "," + targetId + "," + rating + "," + comment);
             return true;
-
         } catch (Exception e) {
-
-            JOptionPane.showMessageDialog(this,
-                    "Save failed.");
-
+            JOptionPane.showMessageDialog(this, "Save failed.");
             return false;
         }
     }
-    
-    private void loadAppointments() {
 
+    private void loadAppointments() {
         jComboBox1.removeAllItems();
+        try (BufferedReader reader = new BufferedReader(new FileReader("src/TextFiles/appointments.txt"))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split(",");
+                String appointmentId = parts[0];
+                String customerId = parts[1];
+                String status = parts[5];
+                if (customerId.equals(currentUserId) && status.equalsIgnoreCase("Completed")) {
+                    jComboBox1.addItem(appointmentId);
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Error loading appointments.");
+        }
+    }
+
+    private void loadFeedbackTable() {
+        String[] columns = {"Feedback ID", "Appointment ID", "Role", "Target ID", "Rating", "Comment"};
+        javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel(columns, 0);
+        try (BufferedReader reader = new BufferedReader(new FileReader("src/TextFiles/StaffTechnicianFeedback.txt"))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split(",");
+                model.addRow(parts);
+            }
+        } catch (Exception e) {
+            System.out.println("Error loading feedback table.");
+        }
+        jTable1.setModel(model);
+    }
+
+    private String getEmailByUserId(String userId) {
+        try (BufferedReader reader = new BufferedReader(new FileReader("src/TextFiles/users.txt"))) {
+            String line;
+            reader.readLine();
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split(",");
+                if (parts[0].equals(userId)) {
+                    return parts[3];
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Error getting email");
+        }
+        return null;
+    }
+    
+    private String getServiceNameById(String serviceId) {
 
         try (BufferedReader reader
-                = new BufferedReader(
-                        new FileReader("src/TextFiles/appointments.txt"))) {
+                = new BufferedReader(new FileReader("src/TextFiles/services.txt"))) {
 
             String line;
+            reader.readLine(); // skip header
 
             while ((line = reader.readLine()) != null) {
 
                 String[] parts = line.split(",");
 
-                String appointmentId = parts[0];
-                String customerId = parts[1];
-                String status = parts[5];
-
-                if (customerId.equals(currentUserId)
-                        && status.equalsIgnoreCase("Completed")) {
-
-                    jComboBox1.addItem(appointmentId);
+                if (parts[0].equals(serviceId)) {
+                    return parts[1]; // service name
                 }
             }
 
         } catch (Exception e) {
-
-            System.out.println("Error loading appointments.");
-        }
-    }
-    
-    private void loadFeedbackTable() {
-
-        String[] columns = {
-            "Feedback ID",
-            "Appointment ID",
-            "Role",
-            "Target ID",
-            "Rating",
-            "Comment"
-        };
-
-        javax.swing.table.DefaultTableModel model
-                = new javax.swing.table.DefaultTableModel(columns, 0);
-
-        try (BufferedReader reader
-                = new BufferedReader(
-                        new FileReader(
-                                "src/TextFiles/StaffTechnicianFeedback.txt"))) {
-
-            String line;
-
-            while ((line = reader.readLine()) != null) {
-
-                String[] parts = line.split(",");
-
-                model.addRow(parts);
-            }
-
-        } catch (Exception e) {
-
-            System.out.println("Error loading feedback table.");
+            System.out.println("Error finding service name.");
         }
 
-        jTable1.setModel(model);
+        return serviceId; // fallback
     }
     
-    private String getEmailByUserId(String userId) {
+    private String getUsernameByUserId(String userId) {
+
+        if (userId == null || userId.equals("null") || userId.equals("EMPTY")) {
+            return "-";
+        }
 
         try (BufferedReader reader
                 = new BufferedReader(new FileReader("src/TextFiles/users.txt"))) {
 
             String line;
-            reader.readLine();
+            reader.readLine(); // skip header
 
             while ((line = reader.readLine()) != null) {
 
                 String[] parts = line.split(",");
 
                 if (parts[0].equals(userId)) {
-                    return parts[3];
+                    return parts[2]; // username
                 }
             }
 
         } catch (Exception e) {
-            System.out.println("Error getting email");
+            System.out.println("Error finding username.");
         }
 
-        return null;
+        return "Unknown";
     }
 
 
@@ -223,6 +187,7 @@ public class CustomerComment extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -261,10 +226,19 @@ public class CustomerComment extends javax.swing.JFrame {
         });
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jComboBox1ActionPerformed(evt);
+            }
+        });
 
         jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        jTextField1.setText("jTextField1");
+        jTextField1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField1ActionPerformed(evt);
+            }
+        });
 
         jTextArea1.setColumns(20);
         jTextArea1.setRows(5);
@@ -278,6 +252,9 @@ public class CustomerComment extends javax.swing.JFrame {
 
         jLabel4.setText("Comments:");
 
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel9.setText("COMMENT");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -285,7 +262,9 @@ public class CustomerComment extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(15, 15, 15)
                 .addComponent(backButton)
-                .addContainerGap(1105, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel9)
+                .addGap(274, 274, 274))
             .addGroup(layout.createSequentialGroup()
                 .addGap(64, 64, 64)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -294,7 +273,7 @@ public class CustomerComment extends javax.swing.JFrame {
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                         .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 59, Short.MAX_VALUE)
                         .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 85, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                         .addGroup(layout.createSequentialGroup()
@@ -310,22 +289,27 @@ public class CustomerComment extends javax.swing.JFrame {
                                     .addGap(1, 1, 1))))
                         .addComponent(jComboBox1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jComboBox2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(88, 88, 88)
+                .addGap(94, 94, 94)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 576, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(64, 64, 64))
+                .addGap(58, 58, 58))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addComponent(backButton)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(16, 16, 16)
+                        .addComponent(backButton))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, 34, Short.MAX_VALUE)))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(55, 55, 55)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel1))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 46, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 45, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel2)
                             .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -343,7 +327,7 @@ public class CustomerComment extends javax.swing.JFrame {
                             .addComponent(clearButton2))
                         .addGap(175, 175, 175))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(5, 5, 5)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 473, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
@@ -357,17 +341,11 @@ public class CustomerComment extends javax.swing.JFrame {
     }//GEN-LAST:event_backButtonActionPerformed
 
     private void addButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addButton1ActionPerformed
-
-
-        String appointmentId
-                = jComboBox1.getSelectedItem().toString();
-
-        String targetRole
-                = jComboBox2.getSelectedItem().toString();
-
+    
+        String appointmentId = jComboBox1.getSelectedItem().toString();
+        String targetRole = jComboBox2.getSelectedItem().toString();
         String targetId = "";
 
-        // Example target IDs
         if (targetRole.equals("Staff")) {
             targetId = "S001";
         } else {
@@ -378,28 +356,21 @@ public class CustomerComment extends javax.swing.JFrame {
         String comment = jTextArea1.getText().trim();
 
         if (rating.isEmpty() || comment.isEmpty()) {
-
-            JOptionPane.showMessageDialog(this,
-                    "Please fill all fields.");
-
+            JOptionPane.showMessageDialog(this, "Please fill all fields.");
             return;
         }
 
         boolean success = saveFeedback(
                 appointmentId,
                 targetRole,
-                targetId,
+                targetId, 
                 rating,
                 comment
         );
 
         if (success) {
-
-            JOptionPane.showMessageDialog(this,
-                    "Feedback added successfully.");
-
+            JOptionPane.showMessageDialog(this, "Feedback added successfully.");
             loadFeedbackTable();
-
             jTextField1.setText("");
             jTextArea1.setText("");
         }
@@ -407,7 +378,7 @@ public class CustomerComment extends javax.swing.JFrame {
         Notification.NotificationService service = new Notification.NotificationService();
         
         String targetEmail = getEmailByUserId(targetId);
-        
+
         service.sendToUser(
                 targetEmail,
                 targetRole.toUpperCase(),
@@ -423,6 +394,14 @@ public class CustomerComment extends javax.swing.JFrame {
         jTextArea1.setText("");
     }//GEN-LAST:event_clearButton2ActionPerformed
 
+    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+        jTextField1.setText("");
+    }//GEN-LAST:event_jTextField1ActionPerformed
+
+    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jComboBox1ActionPerformed
+
     public static void main(String args[]) {
 
     }
@@ -437,6 +416,7 @@ public class CustomerComment extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTable1;

@@ -96,13 +96,64 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
         return null;
     }
     
+    private String getServiceNameById(String serviceId) {
+
+        try (BufferedReader reader = new BufferedReader(
+                new FileReader("src/TextFiles/services.txt"))) {
+
+            String line;
+            reader.readLine();
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] parts = line.split(",");
+
+                if (parts[0].equals(serviceId)) {
+                    return parts[1];
+                }
+            }
+
+        } catch (Exception e) {
+            System.out.println("Error loading service name.");
+        }
+
+        return "Unknown";
+    }
+    
+    private String getUsernameByUserId(String userId) {
+
+        if (userId == null || userId.equals("EMPTY")) {
+            return "-";
+        }
+
+        try (BufferedReader reader = new BufferedReader(
+                new FileReader("src/TextFiles/users.txt"))) {
+
+            String line;
+            reader.readLine();
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] parts = line.split(",");
+
+                if (parts[0].equals(userId)) {
+                    return parts[2]; // username
+                }
+            }
+
+        } catch (Exception e) {
+            System.out.println("Error getting username.");
+        }
+
+        return "Unknown";
+    }
+    
     private String generateAppointmentId() {
 
         int max = 0;
 
-        try (BufferedReader reader
-                = new BufferedReader(
-                        new FileReader("src/TextFiles/appointments.txt"))) {
+        try (BufferedReader reader = new BufferedReader(
+                new FileReader("src/TextFiles/appointments.txt"))) {
 
             String line;
 
@@ -110,11 +161,13 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
 
                 String[] parts = line.split(",");
 
+                if (parts.length < 1) {
+                    continue;
+                }
+
                 if (parts[0].startsWith("A")) {
 
-                    int num
-                            = Integer.parseInt(
-                                    parts[0].substring(1));
+                    int num = Integer.parseInt(parts[0].substring(1));
 
                     if (num > max) {
                         max = num;
@@ -123,24 +176,18 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
             }
 
         } catch (Exception e) {
-
+            System.out.println("ID generation error");
         }
 
         return String.format("A%03d", max + 1);
     }
     
-    private String saveAppointment(
-            String serviceId,
-            String dateTime) {
+    private String saveAppointment(String serviceId, String dateTime) {
 
-        try (PrintWriter out
-                = new PrintWriter(
-                        new FileWriter(
-                                "src/TextFiles/appointments.txt",
-                                true))) {
+        String appointmentId = generateAppointmentId();
 
-            String appointmentId
-                    = generateAppointmentId();
+        try (PrintWriter out = new PrintWriter(
+                new FileWriter("src/TextFiles/appointments.txt", true))) {
 
             out.println(
                     appointmentId + ","
@@ -149,6 +196,7 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
                     + "EMPTY" + ","
                     + dateTime + ","
                     + "Pending" + ","
+                    + java.time.LocalDateTime.now() + ","
                     + java.time.LocalDateTime.now()
             );
 
@@ -156,9 +204,7 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
 
         } catch (Exception e) {
 
-            JOptionPane.showMessageDialog(this,
-                    "Save failed.");
-
+            JOptionPane.showMessageDialog(this, "Save failed.");
             return null;
         }
     }
@@ -174,13 +220,10 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
         };
 
         javax.swing.table.DefaultTableModel model
-                = new javax.swing.table.DefaultTableModel(
-                        columns, 0);
+                = new javax.swing.table.DefaultTableModel(columns, 0);
 
-        try (BufferedReader reader
-                = new BufferedReader(
-                        new FileReader(
-                                "src/TextFiles/appointments.txt"))) {
+        try (BufferedReader reader = new BufferedReader(
+                new FileReader("src/TextFiles/appointments.txt"))) {
 
             String line;
 
@@ -188,20 +231,33 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
 
                 String[] parts = line.split(",");
 
-                if (parts[1].equals(currentUserId)) {
-
-                    model.addRow(new Object[]{
-                        parts[0], // ID
-                        parts[2], // Service
-                        parts[3], // Technician (EMPTY 也显示)
-                        parts[4], // DateTime
-                        parts[5] // Status
-                    });
+                if (parts.length < 6) {
+                    continue;
                 }
+
+                if (!parts[1].equals(currentUserId)) {
+                    continue;
+                }
+
+                String serviceId = parts[2];
+                String technicianId = parts[3];
+
+                String serviceDisplay
+                        = serviceId + " - " + getServiceNameById(serviceId);
+
+                String technicianDisplay
+                        = getUsernameByUserId(technicianId);
+
+                model.addRow(new Object[]{
+                    parts[0], // ID
+                    serviceDisplay, // Service (ID + Name)
+                    technicianDisplay, // Technician (username)
+                    parts[4], // DateTime
+                    parts[5] // Status
+                });
             }
 
         } catch (Exception e) {
-
             System.out.println("Error loading appointments.");
         }
 
@@ -243,6 +299,10 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
             while ((line = reader.readLine()) != null) {
 
                 String[] parts = line.split(",");
+
+                if (parts.length < 5) {
+                    continue;
+                }
 
                 String existingCustomer = parts[1];
                 String existingService = parts[2];
@@ -291,6 +351,8 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
         jComboBox4 = new javax.swing.JComboBox<>();
         jLabel8 = new javax.swing.JLabel();
         jComboBox5 = new javax.swing.JComboBox<>();
+        jLabel9 = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
 
         backButton.setText("Back");
         backButton.addActionListener(new java.awt.event.ActionListener() {
@@ -385,6 +447,16 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
 
         jComboBox5.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel9.setText("Appoinment");
+
+        jButton1.setText("Refresh");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -392,20 +464,27 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(15, 15, 15)
                 .addComponent(backButton1)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel9)
+                .addGap(310, 310, 310))
             .addGroup(layout.createSequentialGroup()
                 .addGap(64, 64, 64)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel8)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 59, Short.MAX_VALUE)
-                        .addComponent(jLabel6, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 171, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jComboBox4, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jComboBox3, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jComboBox5, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(addButton2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel8)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 59, Short.MAX_VALUE)
+                                .addComponent(jLabel6, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 171, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jComboBox4, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jComboBox3, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jComboBox5, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jButton1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 158, Short.MAX_VALUE)
+                        .addComponent(addButton2)))
                 .addGap(85, 85, 85)
                 .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 576, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(67, 67, 67))
@@ -413,8 +492,10 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addComponent(backButton1)
+                .addGap(7, 7, 7)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(backButton1)
+                    .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(65, 65, 65)
@@ -429,12 +510,14 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel6)
                             .addComponent(jComboBox5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(163, 163, 163)
-                        .addComponent(addButton2))
+                        .addGap(57, 57, 57)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jButton1)
+                            .addComponent(addButton2)))
                     .addGroup(layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 473, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(57, Short.MAX_VALUE))
+                .addContainerGap(54, Short.MAX_VALUE))
         );
 
         pack();
@@ -498,6 +581,10 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
         
     }//GEN-LAST:event_addButton2ActionPerformed
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        loadAppointments();
+    }//GEN-LAST:event_jButton1ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -511,6 +598,7 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
     private javax.swing.JButton backButton;
     private javax.swing.JButton backButton1;
     private javax.swing.JButton clearButton2;
+    private javax.swing.JButton jButton1;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JComboBox<String> jComboBox2;
     private javax.swing.JComboBox<String> jComboBox3;
@@ -523,6 +611,7 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
