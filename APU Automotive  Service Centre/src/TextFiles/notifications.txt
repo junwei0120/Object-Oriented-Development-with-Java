@@ -18,3 +18,4 @@ N017|null|COUNTER||New appointment booking request created: A013|Unread|2026-05-
 N018|test1@gmail.com|TECHNICIAN|A011|You have been assigned to appointment A011|Unread|2026-05-09T11:07:07.874084400|ASSIGNMENT
 N019|test1@gmail.com|TECHNICIAN|A010|You have been assigned to appointment A010|Read|2026-05-09T11:07:27.280927100|ASSIGNMENT
 N020|mysteriousnks@gmail.com|CUSTOMER|A008|Your appointment A008 has been completed.|Unread|2026-05-09T12:22:50.033216100|Appointment
+N021|shyean123456789@gmail.com|CUSTOMER|A002|Your appointment A002 has been completed.|Unread|2026-05-09T12:54:51.221170200|Appointment

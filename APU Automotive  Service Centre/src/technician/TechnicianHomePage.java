@@ -60,9 +60,9 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
 
         notificationButton = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        editProfile = new javax.swing.JButton();
+        checkAppointments = new javax.swing.JButton();
+        viewFeedback = new javax.swing.JButton();
         logoutButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -76,21 +76,26 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
 
         jLabel1.setText("Technician Home Page");
 
-        jButton1.setText("Edit Profile");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        editProfile.setText("Edit Profile");
+        editProfile.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                editProfileActionPerformed(evt);
             }
         });
 
-        jButton2.setText("Check Appointments");
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
+        checkAppointments.setText("Check Appointments");
+        checkAppointments.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
+                checkAppointmentsActionPerformed(evt);
             }
         });
 
-        jButton3.setText("View Feedbacks");
+        viewFeedback.setText("View Feedbacks");
+        viewFeedback.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                viewFeedbackActionPerformed(evt);
+            }
+        });
 
         logoutButton.setText("Logout");
         logoutButton.addActionListener(new java.awt.event.ActionListener() {
@@ -110,9 +115,9 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
                 .addGap(169, 169, 169)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1)
-                    .addComponent(jButton2)
-                    .addComponent(jButton3)
+                    .addComponent(editProfile)
+                    .addComponent(checkAppointments)
+                    .addComponent(viewFeedback)
                     .addComponent(logoutButton))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
@@ -123,11 +128,11 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
                 .addGap(50, 50, 50)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jButton1)
+                .addComponent(editProfile)
                 .addGap(18, 18, 18)
-                .addComponent(jButton2)
+                .addComponent(checkAppointments)
                 .addGap(18, 18, 18)
-                .addComponent(jButton3)
+                .addComponent(viewFeedback)
                 .addGap(18, 18, 18)
                 .addComponent(logoutButton)
                 .addGap(0, 93, Short.MAX_VALUE))
@@ -140,17 +145,17 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
         new Notification.NotificationFrame(userEmail, "TECHNICIAN", null).setVisible(true);
     }//GEN-LAST:event_notificationButtonActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void editProfileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editProfileActionPerformed
         new TechnicianProfile(userEmail).setVisible(true);
     this.dispose();
          
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_editProfileActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void checkAppointmentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkAppointmentsActionPerformed
           new TechnicianAppointments(userEmail).setVisible(true);
     this.dispose(); 
 
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_checkAppointmentsActionPerformed
 
     private void logoutButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logoutButtonActionPerformed
         int confirm = javax.swing.JOptionPane.showConfirmDialog(
@@ -169,12 +174,13 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
             login.setVisible(true);
         }
     }//GEN-LAST:event_logoutButtonActionPerformed
+
+    private void viewFeedbackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewFeedbackActionPerformed
+        new TechnicianFeedback(userEmail).setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_viewFeedbackActionPerformed
      
-private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {                                         
-        // TODO add your handling code here
-    }                                        
-
-
+              
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
@@ -183,14 +189,13 @@ private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {
         });
     }
 
-     
-
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
+    private javax.swing.JButton checkAppointments;
+    private javax.swing.JButton editProfile;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JButton logoutButton;
     private javax.swing.JButton notificationButton;
+    private javax.swing.JButton viewFeedback;
     // End of variables declaration//GEN-END:variables
 }
