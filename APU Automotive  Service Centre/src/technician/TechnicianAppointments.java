@@ -303,7 +303,7 @@ private void updateAppointmentStatus(
 
             String[] parts = line.split(",");
 
-            if (parts.length < 6) {
+            if (parts.length <6) {
                 continue;
             }
 
@@ -318,9 +318,15 @@ private void updateAppointmentStatus(
                     .ofPattern("yyyy-MM-dd HH:mm")
                 );
 
-    parts[6] = feedback;
-    
     parts[7] = completedDateTime;
+
+    line = String.join(",", parts);
+
+    saveFeedback(
+            appointmentId,
+            technicianId,
+            feedback,
+            completedDateTime);
         
     line = String.join(",", parts);
 
@@ -357,7 +363,38 @@ private void updateAppointmentStatus(
     inputFile.delete();
     tempFile.renameTo(inputFile);
 }
-    
+    private void saveFeedback(
+        String appointmentId,
+        String technicianId,
+        String feedback,
+        String completedDateTime) {
+
+    String feedbackFile =
+            "src/TextFiles/appointment_feedback.txt";
+
+    try (
+        java.io.BufferedWriter writer =
+                new java.io.BufferedWriter(
+                        new java.io.FileWriter(
+                                feedbackFile,
+                                true))
+    ) {
+
+        writer.write(
+                appointmentId + "," +
+                technicianId + "," +
+                feedback + "," +
+                completedDateTime);
+
+        writer.newLine();
+
+    } catch (Exception e) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Error saving feedback.");
+    }
+}
     
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(new Runnable() {

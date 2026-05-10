@@ -183,15 +183,15 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
     }//GEN-LAST:event_logoutButtonActionPerformed
 
     private void completedAppointmentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_completedAppointmentsActionPerformed
-        new TechnicianCompletedAppointments(userEmail).setVisible(true);
-        this.dispose();
+//        new TechnicianCompletedAppointments(userEmail).setVisible(true);
+//        this.dispose();
     }//GEN-LAST:event_completedAppointmentsActionPerformed
 
     private void viewCustomerCommentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewCustomerCommentsActionPerformed
-        new TechnicianCustomerComments(userEmail)
-            .setVisible(true);
-
-    this.dispose();
+//        new TechnicianCustomerComments(userEmail)
+//            .setVisible(true);
+//
+//    this.dispose();
     }//GEN-LAST:event_viewCustomerCommentsActionPerformed
      
               
