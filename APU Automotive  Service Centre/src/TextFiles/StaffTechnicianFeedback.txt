@@ -1,3 +1,4 @@
 F001,A003,Staff,S001,7,good service
 F002,A003,Staff,S001,8,good
 F003,A009,Staff,S001,5,will come again
+F004,A012,Technician,T001,11,nice
