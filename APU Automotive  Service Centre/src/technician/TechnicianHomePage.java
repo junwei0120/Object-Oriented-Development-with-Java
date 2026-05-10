@@ -59,8 +59,9 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
         jLabel1 = new javax.swing.JLabel();
         editProfile = new javax.swing.JButton();
         checkAppointments = new javax.swing.JButton();
-        viewFeedback = new javax.swing.JButton();
+        completedAppointments = new javax.swing.JButton();
         logoutButton = new javax.swing.JButton();
+        viewCustomerComments = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -87,10 +88,10 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
             }
         });
 
-        viewFeedback.setText("View Feedbacks");
-        viewFeedback.addActionListener(new java.awt.event.ActionListener() {
+        completedAppointments.setText("Completed Appointments");
+        completedAppointments.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                viewFeedbackActionPerformed(evt);
+                completedAppointmentsActionPerformed(evt);
             }
         });
 
@@ -98,6 +99,13 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
         logoutButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 logoutButtonActionPerformed(evt);
+            }
+        });
+
+        viewCustomerComments.setText("View Customer Comments");
+        viewCustomerComments.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                viewCustomerCommentsActionPerformed(evt);
             }
         });
 
@@ -114,8 +122,9 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(editProfile)
                     .addComponent(checkAppointments)
-                    .addComponent(viewFeedback)
-                    .addComponent(logoutButton))
+                    .addComponent(completedAppointments)
+                    .addComponent(logoutButton)
+                    .addComponent(viewCustomerComments))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -129,10 +138,12 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
                 .addGap(18, 18, 18)
                 .addComponent(checkAppointments)
                 .addGap(18, 18, 18)
-                .addComponent(viewFeedback)
+                .addComponent(completedAppointments)
+                .addGap(18, 18, 18)
+                .addComponent(viewCustomerComments)
                 .addGap(18, 18, 18)
                 .addComponent(logoutButton)
-                .addGap(0, 93, Short.MAX_VALUE))
+                .addGap(0, 52, Short.MAX_VALUE))
         );
 
         pack();
@@ -163,19 +174,25 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
     );
 
     if (confirm == JOptionPane.YES_OPTION) {
-            // Close current dashboard
+
             this.dispose();
 
-            // Open new login window
             LogIn login = new LogIn();
             login.setVisible(true);
         }
     }//GEN-LAST:event_logoutButtonActionPerformed
 
-    private void viewFeedbackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewFeedbackActionPerformed
-        new TechnicianFeedback(userEmail).setVisible(true);
+    private void completedAppointmentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_completedAppointmentsActionPerformed
+        new TechnicianCompletedAppointments(userEmail).setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_viewFeedbackActionPerformed
+    }//GEN-LAST:event_completedAppointmentsActionPerformed
+
+    private void viewCustomerCommentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewCustomerCommentsActionPerformed
+        new TechnicianCustomerComments(userEmail)
+            .setVisible(true);
+
+    this.dispose();
+    }//GEN-LAST:event_viewCustomerCommentsActionPerformed
      
               
     public static void main(String args[]) {
@@ -189,10 +206,11 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton checkAppointments;
+    private javax.swing.JButton completedAppointments;
     private javax.swing.JButton editProfile;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JButton logoutButton;
     private javax.swing.JButton notificationButton;
-    private javax.swing.JButton viewFeedback;
+    private javax.swing.JButton viewCustomerComments;
     // End of variables declaration//GEN-END:variables
 }

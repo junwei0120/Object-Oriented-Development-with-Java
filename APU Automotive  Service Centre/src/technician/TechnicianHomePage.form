@@ -33,8 +33,9 @@
                   <Component id="jLabel1" alignment="2" min="-2" pref="131" max="-2" attributes="0"/>
                   <Component id="editProfile" alignment="2" min="-2" max="-2" attributes="0"/>
                   <Component id="checkAppointments" alignment="2" min="-2" max="-2" attributes="0"/>
-                  <Component id="viewFeedback" alignment="2" min="-2" max="-2" attributes="0"/>
+                  <Component id="completedAppointments" alignment="2" min="-2" max="-2" attributes="0"/>
                   <Component id="logoutButton" alignment="2" min="-2" max="-2" attributes="0"/>
+                  <Component id="viewCustomerComments" alignment="2" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
           </Group>
@@ -51,10 +52,12 @@
               <EmptySpace type="separate" max="-2" attributes="0"/>
               <Component id="checkAppointments" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="separate" max="-2" attributes="0"/>
-              <Component id="viewFeedback" min="-2" max="-2" attributes="0"/>
+              <Component id="completedAppointments" min="-2" max="-2" attributes="0"/>
+              <EmptySpace type="separate" max="-2" attributes="0"/>
+              <Component id="viewCustomerComments" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="separate" max="-2" attributes="0"/>
               <Component id="logoutButton" min="-2" max="-2" attributes="0"/>
-              <EmptySpace min="0" pref="93" max="32767" attributes="0"/>
+              <EmptySpace min="0" pref="52" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -89,12 +92,12 @@
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="checkAppointmentsActionPerformed"/>
       </Events>
     </Component>
-    <Component class="javax.swing.JButton" name="viewFeedback">
+    <Component class="javax.swing.JButton" name="completedAppointments">
       <Properties>
-        <Property name="text" type="java.lang.String" value="View Feedbacks"/>
+        <Property name="text" type="java.lang.String" value="Completed Appointments"/>
       </Properties>
       <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="viewFeedbackActionPerformed"/>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="completedAppointmentsActionPerformed"/>
       </Events>
     </Component>
     <Component class="javax.swing.JButton" name="logoutButton">
@@ -103,6 +106,14 @@
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="logoutButtonActionPerformed"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="viewCustomerComments">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="View Customer Comments"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="viewCustomerCommentsActionPerformed"/>
       </Events>
     </Component>
   </SubComponents>

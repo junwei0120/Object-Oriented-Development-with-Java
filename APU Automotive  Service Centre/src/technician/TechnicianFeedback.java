@@ -17,7 +17,7 @@ public class TechnicianFeedback extends javax.swing.JFrame {
             "src/TextFiles/appointments.txt";
 
     private final String FEEDBACK_FILE =
-            "src/TextFiles/service_feedback.txt";
+            "src/TextFiles/StaffTechnicianFeedback.txt";
 
     private final String USERS_FILE =
             "src/TextFiles/users.txt";

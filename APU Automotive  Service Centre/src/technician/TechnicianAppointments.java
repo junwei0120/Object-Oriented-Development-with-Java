@@ -60,6 +60,10 @@ public class TechnicianAppointments extends javax.swing.JFrame {
                 if (!assignedTechnicianId.equals(technicianId)) {
                     continue;
                 }
+                
+                if (parts[5].equalsIgnoreCase("Completed")) {
+                    continue;
+                }
 
                 Object[] row = {
                     parts[0],
@@ -251,7 +255,19 @@ public class TechnicianAppointments extends javax.swing.JFrame {
 
     if (confirm == JOptionPane.YES_OPTION) {
 
-        updateAppointmentStatus(appointmentId);
+        String feedback = JOptionPane.showInputDialog(
+        this,
+        "Enter feedback for customer:");
+
+if (feedback == null || feedback.trim().isEmpty()) {
+
+    JOptionPane.showMessageDialog(this,
+            "Feedback cannot be empty.");
+
+    return;
+}
+
+        updateAppointmentStatus(appointmentId, feedback);
 
         JOptionPane.showMessageDialog(this,
                 "Appointment updated successfully.");
@@ -261,7 +277,9 @@ public class TechnicianAppointments extends javax.swing.JFrame {
 
     }//GEN-LAST:event_updateStatusButtonActionPerformed
 
-private void updateAppointmentStatus(String appointmentId) {
+private void updateAppointmentStatus(
+        String appointmentId,
+        String feedback) {
 
     java.io.File inputFile =
             new java.io.File(APPOINTMENTS_FILE);
@@ -293,6 +311,17 @@ private void updateAppointmentStatus(String appointmentId) {
 
     parts[5] = "Completed";
 
+        String completedDateTime =
+                java.time.LocalDateTime.now()
+                .format(
+                    java.time.format.DateTimeFormatter
+                    .ofPattern("yyyy-MM-dd HH:mm")
+                );
+
+    parts[6] = feedback;
+    
+    parts[7] = completedDateTime;
+        
     line = String.join(",", parts);
 
     String customerId = parts[1];

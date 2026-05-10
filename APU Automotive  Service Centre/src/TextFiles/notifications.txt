@@ -47,3 +47,4 @@ N046|technician2@gmail.com|TECHNICIAN|A010|You have been assigned to appointment
 N047|mysteriousnks@gmail.com|CUSTOMER|A010|Your appointment A010 has been assigned to a technician.|Unread|2026-05-10T01:36:08.750077600|APPOINTMENT
 N048|techinician7@gmail.com|TECHNICIAN|A011|You have been assigned to appointment A011|Unread|2026-05-10T01:36:29.155522600|ASSIGNMENT
 N049|mysteriousnks@gmail.com|CUSTOMER|A011|Your appointment A011 has been assigned to a technician.|Unread|2026-05-10T01:36:29.165522200|APPOINTMENT
+N050|null|COUNTER||New appointment booking request created: A012|Unread|2026-05-10T13:18:07.291819900|APPOINTMENT
