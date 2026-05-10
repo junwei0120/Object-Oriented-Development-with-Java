@@ -24,7 +24,7 @@ public class CustomerComment extends javax.swing.JFrame {
         initComponents();
         currentUserId = getUserIdByEmail(email);
         jComboBox2.removeAllItems();
-        jComboBox2.addItem("Staff");
+        jComboBox2.addItem("Counter");
         jComboBox2.addItem("Technician");
         loadAppointments();
         loadFeedbackTable();
@@ -69,35 +69,89 @@ public class CustomerComment extends javax.swing.JFrame {
     }
 
     private void loadAppointments() {
+
         jComboBox1.removeAllItems();
-        try (BufferedReader reader = new BufferedReader(new FileReader("src/TextFiles/appointments.txt"))) {
+
+        try (BufferedReader reader
+                = new BufferedReader(new FileReader("src/TextFiles/appointments.txt"))) {
+
             String line;
+
             while ((line = reader.readLine()) != null) {
+
                 String[] parts = line.split(",");
+
                 String appointmentId = parts[0];
                 String customerId = parts[1];
-                String status = parts[5];
-                if (customerId.equals(currentUserId) && status.equalsIgnoreCase("Completed")) {
-                    jComboBox1.addItem(appointmentId);
+                String serviceId = parts[2];
+                String status = parts[6];
+
+                if (customerId.equals(currentUserId)
+                        && status.equalsIgnoreCase("Completed")) {
+
+                    String serviceName = getServiceNameById(serviceId);
+
+                    jComboBox1.addItem(
+                            appointmentId + " - " + serviceName
+                    );
                 }
             }
+
         } catch (Exception e) {
             System.out.println("Error loading appointments.");
         }
     }
 
     private void loadFeedbackTable() {
-        String[] columns = {"Feedback ID", "Appointment ID", "Role", "Target ID", "Rating", "Comment"};
-        javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel(columns, 0);
-        try (BufferedReader reader = new BufferedReader(new FileReader("src/TextFiles/StaffTechnicianFeedback.txt"))) {
+
+        String[] columns = {
+            "Feedback ID",
+            "Appointment",
+            "Role",
+            "Target",
+            "Rating",
+            "Comment"
+        };
+
+        javax.swing.table.DefaultTableModel model
+                = new javax.swing.table.DefaultTableModel(columns, 0);
+
+        try (BufferedReader reader
+                = new BufferedReader(new FileReader("src/TextFiles/StaffTechnicianFeedback.txt"))) {
+
             String line;
+
             while ((line = reader.readLine()) != null) {
+
                 String[] parts = line.split(",");
-                model.addRow(parts);
+
+                String feedbackId = parts[0];
+                String appointmentId = parts[1];
+                String role = parts[2];
+                String targetId = parts[3];
+                String rating = parts[4];
+                String comment = parts[5];
+
+                // 1. get service name
+                String serviceName = getServiceNameFromAppointment(appointmentId);
+
+                // 2. get username
+                String username = getUsernameByUserId(targetId);
+
+                model.addRow(new Object[]{
+                    feedbackId,
+                    appointmentId + " - " + serviceName,
+                    role,
+                    username,
+                    rating,
+                    comment
+                });
             }
+
         } catch (Exception e) {
             System.out.println("Error loading feedback table.");
         }
+
         jTable1.setModel(model);
     }
 
@@ -115,6 +169,108 @@ public class CustomerComment extends javax.swing.JFrame {
             System.out.println("Error getting email");
         }
         return null;
+    }
+    
+    private String getServiceNameById(String serviceId) {
+
+        try (BufferedReader reader
+                = new BufferedReader(new FileReader("src/TextFiles/services.txt"))) {
+
+            String line;
+            reader.readLine();
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] parts = line.split(",");
+
+                if (parts[0].equals(serviceId)) {
+                    return parts[1]; // service name
+                }
+            }
+
+        } catch (Exception e) {
+            System.out.println("Error loading service name");
+        }
+
+        return "Unknown";
+    }
+    
+    private String getUsernameByUserId(String userId) {
+
+    try (BufferedReader reader =
+         new BufferedReader(new FileReader("src/TextFiles/users.txt"))) {
+
+        String line;
+        reader.readLine();
+
+        while ((line = reader.readLine()) != null) {
+
+            String[] parts = line.split(",");
+
+            if (parts[0].equals(userId)) {
+                return parts[2]; // assume username column
+            }
+        }
+
+    } catch (Exception e) {
+        System.out.println("Error getting username");
+    }
+
+    return "Unknown";
+}
+    
+    private String getServiceNameFromAppointment(String appointmentId) {
+
+        try (BufferedReader reader
+                = new BufferedReader(new FileReader("src/TextFiles/appointments.txt"))) {
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] parts = line.split(",");
+
+                if (parts[0].equals(appointmentId)) {
+
+                    String serviceId = parts[2];
+                    return getServiceNameById(serviceId);
+                }
+            }
+
+        } catch (Exception e) {
+            System.out.println("Error getting service from appointment");
+        }
+
+        return "Unknown";
+    }
+    
+    private boolean alreadyCommented(String appointmentId, String targetRole, String targetId) {
+
+        try (BufferedReader reader
+                = new BufferedReader(new FileReader("src/TextFiles/StaffTechnicianFeedback.txt"))) {
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] parts = line.split(",");
+
+                String aId = parts[1];
+                String role = parts[2];
+                String tId = parts[3];
+
+                if (aId.equals(appointmentId)
+                        && role.equalsIgnoreCase(targetRole)
+                        && tId.equals(targetId)) {
+                    return true;
+                }
+            }
+
+        } catch (Exception e) {
+            System.out.println("Error checking duplicate feedback");
+        }
+
+        return false;
     }
     
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -289,50 +445,103 @@ public class CustomerComment extends javax.swing.JFrame {
 
     private void addButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addButton1ActionPerformed
     
-        String appointmentId = jComboBox1.getSelectedItem().toString();
+        String appointmentDisplay = jComboBox1.getSelectedItem().toString();
+        String appointmentId = appointmentDisplay.split(" - ")[0];
+        
         String targetRole = jComboBox2.getSelectedItem().toString();
-        String targetId = "";
-
-        if (targetRole.equals("Staff")) {
-            targetId = "S001";
-        } else {
-            targetId = "T001";
-        }
 
         String rating = jTextField1.getText().trim();
         String comment = jTextArea1.getText().trim();
 
+        String technicianId = null;
+        String counterId = null;
+
+// 1. get real data from appointment
+        try (BufferedReader reader
+                = new BufferedReader(new FileReader("src/TextFiles/appointments.txt"))) {
+
+            String line;
+            while ((line = reader.readLine()) != null) {
+
+                String[] parts = line.split(",");
+
+                if (parts[0].equals(appointmentId)) {
+                    technicianId = parts[3];
+                    counterId = parts[4];
+                    break;
+                }
+            }
+
+        } catch (Exception e) {
+            System.out.println("Error reading appointment");
+        }
+
+// 2. resolve targetId correctly
+        String targetId;
+
+        if (targetRole.equalsIgnoreCase("Technician")) {
+            targetId = technicianId;
+        } else {
+            targetId = counterId;
+        }
+        
         if (rating.isEmpty() || comment.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please fill all fields.");
             return;
         }
+        
+        int ratingValue;
 
+        try {
+            ratingValue = Integer.parseInt(rating);
+
+            if (ratingValue < 1 || ratingValue > 10) {
+                JOptionPane.showMessageDialog(this,
+                        "Rating must be between 1 and 10.");
+                return;
+            }
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Rating must be a number (1–10).");
+            return;
+        }
+        
+        if (alreadyCommented(appointmentId, targetRole, targetId)) {
+
+            JOptionPane.showMessageDialog(this,
+                    "You already submitted feedback for this " + targetRole + ".");
+
+            return;
+        }
+
+// 3. save feedback
         boolean success = saveFeedback(
                 appointmentId,
                 targetRole,
-                targetId, 
+                targetId,
                 rating,
                 comment
         );
 
+// 4. notify
         if (success) {
+
+            String targetEmail = getEmailByUserId(targetId);
+
+            Notification.NotificationService service = new Notification.NotificationService();
+
+            service.sendToUser(
+                    targetEmail,
+                    targetRole.toUpperCase(),
+                    appointmentId,
+                    "You received new customer feedback.",
+                    "FEEDBACK"
+            );
+
             JOptionPane.showMessageDialog(this, "Feedback added successfully.");
             loadFeedbackTable();
-            jTextField1.setText("");
-            jTextArea1.setText("");
         }
-        
-        Notification.NotificationService service = new Notification.NotificationService();
-        
-        String targetEmail = getEmailByUserId(targetId);
-
-        service.sendToUser(
-                targetEmail,
-                targetRole.toUpperCase(),
-                appointmentId,
-                "You received new customer feedback.",
-                "FEEDBACK"
-        );
         
     }//GEN-LAST:event_addButton1ActionPerformed
 

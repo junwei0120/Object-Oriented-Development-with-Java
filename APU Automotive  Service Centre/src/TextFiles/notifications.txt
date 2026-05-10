@@ -48,3 +48,53 @@ N047|mysteriousnks@gmail.com|CUSTOMER|A010|Your appointment A010 has been assign
 N048|techinician7@gmail.com|TECHNICIAN|A011|You have been assigned to appointment A011|Unread|2026-05-10T01:36:29.155522600|ASSIGNMENT
 N049|mysteriousnks@gmail.com|CUSTOMER|A011|Your appointment A011 has been assigned to a technician.|Unread|2026-05-10T01:36:29.165522200|APPOINTMENT
 N050|null|COUNTER||New appointment booking request created: A012|Unread|2026-05-10T13:18:07.291819900|APPOINTMENT
+N051|null|COUNTER||New appointment booking request created: A012|Unread|2026-05-11T06:09:09.300054700|APPOINTMENT
+N052|null|COUNTER||New appointment booking request created: A013|Unread|2026-05-11T06:09:43.078823500|APPOINTMENT
+N053|null|COUNTER||New appointment booking request created: A014|Unread|2026-05-11T06:10:14.496523200|APPOINTMENT
+N054|null|COUNTER||New appointment booking request created: A015|Unread|2026-05-11T06:18:22.937037|APPOINTMENT
+N055|null|COUNTER||New appointment booking request created: A016|Unread|2026-05-11T06:24:00.443551500|APPOINTMENT
+N056|null|COUNTER||New appointment booking request created: A017|Unread|2026-05-11T06:25:55.810929400|APPOINTMENT
+N057|technician2@gmail.com|TECHNICIAN|A012|You have been assigned to appointment A012|Unread|2026-05-11T06:27:25.340960700|ASSIGNMENT
+N058|mysteriousnks@gmail.com|CUSTOMER|A012|Your appointment A012 has been assigned to a technician.|Unread|2026-05-11T06:27:25.352960200|APPOINTMENT
+N059|technician2@gmail.com|TECHNICIAN|A013|You have been assigned to appointment A013|Unread|2026-05-11T06:28:15.345730100|ASSIGNMENT
+N060|mysteriousnks@gmail.com|CUSTOMER|A013|Your appointment A013 has been assigned to a technician.|Unread|2026-05-11T06:28:15.353606|APPOINTMENT
+N061|technician4@gmail.com|TECHNICIAN|A014|You have been assigned to appointment A014|Unread|2026-05-11T06:30:03.614783900|ASSIGNMENT
+N062|mysteriousnks@gmail.com|CUSTOMER|A014|Your appointment A014 has been assigned to a technician.|Unread|2026-05-11T06:30:03.623848600|APPOINTMENT
+N063|null|COUNTER||New appointment booking request created: A012|Unread|2026-05-11T06:30:54.958384800|APPOINTMENT
+N064|technician2@gmail.com|TECHNICIAN|A012|You have been assigned to appointment A012|Unread|2026-05-11T06:34:50.765482200|ASSIGNMENT
+N065|mysteriousnks@gmail.com|CUSTOMER|A012|Your appointment A012 has been assigned to a technician.|Unread|2026-05-11T06:34:50.776530200|APPOINTMENT
+N066|technician2@gmail.com|TECHNICIAN|A012|You have been assigned to appointment A012|Unread|2026-05-11T06:35:58.911588|ASSIGNMENT
+N067|mysteriousnks@gmail.com|CUSTOMER|A012|Your appointment A012 has been assigned to a technician.|Unread|2026-05-11T06:35:58.934594800|APPOINTMENT
+N068|techinician7@gmail.com|TECHNICIAN|A012|You have been assigned to appointment A012|Unread|2026-05-11T06:36:12.038918700|ASSIGNMENT
+N069|mysteriousnks@gmail.com|CUSTOMER|A012|Your appointment A012 has been assigned to a technician.|Unread|2026-05-11T06:36:12.048917200|APPOINTMENT
+N070|null|COUNTER||New appointment booking request created: A013|Unread|2026-05-11T06:38:15.739749700|APPOINTMENT
+N071|technician3@gmail.com|TECHNICIAN|A013|You have been assigned to appointment A013|Unread|2026-05-11T06:38:23.820825900|ASSIGNMENT
+N072|mysteriousnks@gmail.com|CUSTOMER|A013|Your appointment A013 has been assigned to a technician.|Unread|2026-05-11T06:38:23.829830700|APPOINTMENT
+N073|null|COUNTER||New appointment booking request created: A014|Unread|2026-05-11T06:39:09.461437700|APPOINTMENT
+N074|techinician7@gmail.com|TECHNICIAN|A014|You have been assigned to appointment A014|Unread|2026-05-11T06:39:17.147348600|ASSIGNMENT
+N075|mysteriousnks@gmail.com|CUSTOMER|A014|Your appointment A014 has been assigned to a technician.|Unread|2026-05-11T06:39:17.161347400|APPOINTMENT
+N076|technician6@gmail.com|TECHNICIAN|A014|You have been assigned to appointment A014|Unread|2026-05-11T06:48:45.809685700|ASSIGNMENT
+N077|mysteriousnks@gmail.com|CUSTOMER|A014|Your appointment A014 has been assigned to a technician.|Unread|2026-05-11T06:48:45.817685100|APPOINTMENT
+N078|technician6@gmail.com|TECHNICIAN|A014|You have been assigned to appointment A014|Unread|2026-05-11T06:51:13.552515700|ASSIGNMENT
+N079|mysteriousnks@gmail.com|CUSTOMER|A014|Your appointment A014 has been assigned to a technician.|Unread|2026-05-11T06:51:13.561515800|APPOINTMENT
+N080|null|COUNTER||New appointment booking request created: A015|Unread|2026-05-11T06:53:04.109001300|APPOINTMENT
+N081|techinician7@gmail.com|TECHNICIAN|A015|You have been assigned to appointment A015|Unread|2026-05-11T06:53:10.365406200|ASSIGNMENT
+N082|mysteriousnks@gmail.com|CUSTOMER|A015|Your appointment A015 has been assigned to a technician.|Unread|2026-05-11T06:53:10.378486600|APPOINTMENT
+N083|technician6@gmail.com|TECHNICIAN|A015|You have been assigned to appointment A015|Unread|2026-05-11T06:55:40.315921600|ASSIGNMENT
+N084|mysteriousnks@gmail.com|CUSTOMER|A015|Your appointment A015 has been assigned to a technician.|Unread|2026-05-11T06:55:40.324921900|APPOINTMENT
+N085|test1@gmail.com|TECHNICIAN|A015|You have been assigned to appointment A015|Unread|2026-05-11T06:55:57.469877500|ASSIGNMENT
+N086|mysteriousnks@gmail.com|CUSTOMER|A015|Your appointment A015 has been assigned to a technician.|Unread|2026-05-11T06:55:57.479878200|APPOINTMENT
+N087|test1@gmail.com|TECHNICIAN|A012|You have been assigned to appointment A012|Unread|2026-05-11T06:58:21.194759900|ASSIGNMENT
+N088|mysteriousnks@gmail.com|CUSTOMER|A012|Your appointment A012 has been assigned to a technician.|Unread|2026-05-11T06:58:21.207760600|APPOINTMENT
+N089|test1@gmail.com|TECHNICIAN|A013|You have been assigned to appointment A013|Unread|2026-05-11T06:58:24.256463500|ASSIGNMENT
+N090|mysteriousnks@gmail.com|CUSTOMER|A013|Your appointment A013 has been assigned to a technician.|Unread|2026-05-11T06:58:24.268460800|APPOINTMENT
+N091|test1@gmail.com|TECHNICIAN|A014|You have been assigned to appointment A014|Unread|2026-05-11T06:58:26.914217600|ASSIGNMENT
+N092|mysteriousnks@gmail.com|CUSTOMER|A014|Your appointment A014 has been assigned to a technician.|Unread|2026-05-11T06:58:26.925215|APPOINTMENT
+N093|test1@gmail.com|TECHNICIAN|A015|You have been assigned to appointment A015|Unread|2026-05-11T06:58:28.520407|ASSIGNMENT
+N094|mysteriousnks@gmail.com|CUSTOMER|A015|Your appointment A015 has been assigned to a technician.|Unread|2026-05-11T06:58:28.533426600|APPOINTMENT
+N095|test1@gmail.com|TECHNICIAN|A015|You have been assigned to appointment A015|Unread|2026-05-11T06:59:13.451991|ASSIGNMENT
+N096|mysteriousnks@gmail.com|CUSTOMER|A015|Your appointment A015 has been assigned to a technician.|Unread|2026-05-11T06:59:13.464016800|APPOINTMENT
+N097|ngkinshum@gmail.com|COUNTER|A003|You received new customer feedback.|Unread|2026-05-11T07:05:00.645407600|FEEDBACK
+N098|ngkinshum@gmail.com|COUNTER|A003|You received new customer feedback.|Unread|2026-05-11T07:08:41.808547300|FEEDBACK
+N099|technician2@gmail.com|TECHNICIAN|A003|You received new customer feedback.|Unread|2026-05-11T07:13:31.945181200|FEEDBACK
+N100|technician2@gmail.com|TECHNICIAN|A003|You received new customer feedback.|Unread|2026-05-11T07:24:59.057949700|FEEDBACK

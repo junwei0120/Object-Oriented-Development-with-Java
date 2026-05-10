@@ -317,7 +317,7 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
             }
 
         } catch (Exception e) {
-            System.out.println("Error checking duplicate booking.");
+            System.out.println("This slot is already taken.");
         }
 
         return false;

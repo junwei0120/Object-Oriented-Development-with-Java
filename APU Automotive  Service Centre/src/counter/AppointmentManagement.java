@@ -12,17 +12,19 @@ public class AppointmentManagement extends javax.swing.JFrame {
     private final String FILE_PATH = "src/TextFiles/appointments.txt";
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AppointmentManagement.class.getName());
     private String userEmail;
+    private String currentCounterUserId;
     public AppointmentManagement(String email) {
         this.userEmail = email;
         initComponents();
         loadTable();
         loadTechnicians();
+        currentCounterUserId = getTechnicianIdByEmail(email);
     }
 
    private void loadTable() {
 
         String[] columnNames = {
-            "ID", "Customer", "Service", "Technician", "Date", "Status"
+            "ID", "Customer", "Service", "Technician","Counter", "Date", "Status"
         };
 
         javax.swing.table.DefaultTableModel model =
@@ -46,9 +48,10 @@ public class AppointmentManagement extends javax.swing.JFrame {
                     parts[0], // ID
                     parts[1], // Customer
                     parts[2], // Service
-                    parts[3].equals("null") ? "-" : parts[3], // nicer display
-                    parts[4], // Date
-                    parts[5]  // Status
+                    parts[3].equals("EMPTY") ? "-" : parts[3], // nicer display
+                    parts[4].equals("EMPTY") ? "-" : parts[4],
+                    parts[5], // Date
+                    parts[6]  // Status
                 };
 
                 model.addRow(row);
@@ -304,8 +307,9 @@ public class AppointmentManagement extends javax.swing.JFrame {
             if (parts[0].equals(appointmentId)) {
 
                 parts[3] = getTechnicianIdByEmail(technicianEmail);
-                parts[5] = "Assigned";
-                parts[7] = java.time.LocalDateTime.now().toString();
+                parts[4] = currentCounterUserId; 
+                parts[6] = "Assigned";
+                parts[8] = java.time.LocalDateTime.now().toString();
 
                 line = String.join(",", parts);
             }
