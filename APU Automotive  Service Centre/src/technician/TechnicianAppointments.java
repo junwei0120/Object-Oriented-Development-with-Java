@@ -309,46 +309,53 @@ private void updateAppointmentStatus(
 
             if (parts[0].equals(appointmentId)) {
 
-    parts[5] = "Completed";
+            String completedDateTime =
+                    java.time.LocalDateTime.now()
+                    .format(
+                        java.time.format.DateTimeFormatter
+                        .ofPattern("yyyy-MM-dd HH:mm")
+                    );
 
-        String completedDateTime =
-                java.time.LocalDateTime.now()
-                .format(
-                    java.time.format.DateTimeFormatter
-                    .ofPattern("yyyy-MM-dd HH:mm")
-                );
+            String createdAt = "";
 
-    parts[7] = completedDateTime;
+            if (parts.length >= 7) {
+                createdAt = parts[6];
+            }
 
-    line = String.join(",", parts);
+            line =
+                    parts[0] + "," +
+                    parts[1] + "," +
+                    parts[2] + "," +
+                    parts[3] + "," +
+                    parts[4] + "," +
+                    "Completed" + "," +
+                    createdAt + "," +
+                    completedDateTime;
 
-    saveFeedback(
-            appointmentId,
-            technicianId,
-            feedback,
-            completedDateTime);
-        
-    line = String.join(",", parts);
+            saveFeedback(
+                    appointmentId,
+                    technicianId,
+                    feedback,
+                    completedDateTime);
 
-    String customerId = parts[1];
+            String customerId = parts[1];
 
-    String customerEmail =
-            getUserEmailById(customerId);
+            String customerEmail =
+                    getUserEmailById(customerId);
 
-        Notification.NotificationService notificationService =
-            new Notification.NotificationService();
+            Notification.NotificationService notificationService =
+                    new Notification.NotificationService();
 
-    notificationService.sendToUser(
-            customerEmail,
-            "CUSTOMER",
-            appointmentId,
-            "Your appointment "
-                    + appointmentId
-                    + " has been completed.",
-            "Appointment"
-    );
-   
-}
+            notificationService.sendToUser(
+                    customerEmail,
+                    "CUSTOMER",
+                    appointmentId,
+                    "Your appointment "
+                            + appointmentId
+                            + " has been completed.",
+                    "Appointment"
+            );
+        }
 
             writer.write(line);
             writer.newLine();

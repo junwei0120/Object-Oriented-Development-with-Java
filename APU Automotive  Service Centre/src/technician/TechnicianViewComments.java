@@ -11,7 +11,7 @@ import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import java.io.FileNotFoundException;
 
-public class TechnicianFeedback extends javax.swing.JFrame {
+public class TechnicianViewComments extends javax.swing.JFrame {
     
     private final String APPOINTMENT_FILE =
             "src/TextFiles/appointments.txt";
@@ -28,7 +28,7 @@ public class TechnicianFeedback extends javax.swing.JFrame {
     private String userEmail;
     private String technicianId;
 
-    public TechnicianFeedback(String email) {
+    public TechnicianViewComments(String email) {
 
         this.userEmail = email;
 
@@ -383,7 +383,7 @@ public class TechnicianFeedback extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(feedbackTable);
 
-        titleLabel.setText("Technician Feedback");
+        titleLabel.setText("View Customer Comments");
 
         replyButton.setText("Reply Feedback");
         replyButton.addActionListener(this::replyButtonActionPerformed);
@@ -399,14 +399,8 @@ public class TechnicianFeedback extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 666, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(283, 283, 283)
-                        .addComponent(titleLabel)
-                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 666, Short.MAX_VALUE)
                 .addContainerGap())
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -416,13 +410,17 @@ public class TechnicianFeedback extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(backButton)
                 .addGap(44, 44, 44))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(270, 270, 270)
+                .addComponent(titleLabel)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap()
                 .addComponent(titleLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, Short.MAX_VALUE)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 338, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -516,12 +514,11 @@ public class TechnicianFeedback extends javax.swing.JFrame {
 
    public static void main(String args[]) {
 
-    java.awt.EventQueue.invokeLater(
-        new Runnable() {
+    java.awt.EventQueue.invokeLater(new Runnable() {
 
             public void run() {
 
-                new TechnicianFeedback(
+                new TechnicianViewComments(
                         "test1@gmail.com")
                         .setVisible(true);
             }
