@@ -72,6 +72,7 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
             }
         });
 
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel1.setText("Technician Home Page");
 
         editProfile.setText("Edit Profile");
@@ -117,23 +118,23 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
                 .addContainerGap(372, Short.MAX_VALUE)
                 .addComponent(notificationButton))
             .addGroup(layout.createSequentialGroup()
-                .addGap(169, 169, 169)
+                .addGap(149, 149, 149)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(viewCustomerComments)
+                    .addComponent(jLabel1)
                     .addComponent(editProfile)
                     .addComponent(checkAppointments)
                     .addComponent(completedAppointments)
-                    .addComponent(logoutButton)
-                    .addComponent(viewCustomerComments))
+                    .addComponent(logoutButton))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(notificationButton)
-                .addGap(50, 50, 50)
+                .addGap(38, 38, 38)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(29, 29, 29)
                 .addComponent(editProfile)
                 .addGap(18, 18, 18)
                 .addComponent(checkAppointments)
@@ -143,7 +144,7 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
                 .addComponent(viewCustomerComments)
                 .addGap(18, 18, 18)
                 .addComponent(logoutButton)
-                .addGap(0, 52, Short.MAX_VALUE))
+                .addGap(0, 53, Short.MAX_VALUE))
         );
 
         pack();
