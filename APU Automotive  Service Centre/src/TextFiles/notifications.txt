@@ -130,3 +130,11 @@ N127|calisehuanqing@hotmail.com|CUSTOMER|A015|Your appointment A015 has been com
 N128|calisehuanqing@hotmail.com|CUSTOMER|A014|Your appointment A014 has been completed.|Unread|2026-05-11T13:09:35.322357400|Appointment
 N129|calisehuanqing@hotmail.com|CUSTOMER|A015|Your appointment A015 has been completed.|Unread|2026-05-11T13:09:54.259259300|Appointment
 N130|calisehuanqing@hotmail.com|CUSTOMER|A014|Your appointment A014 has been completed.|Unread|2026-05-11T13:16:21.942388300|Appointment
+N131|null|COUNTER||New appointment booking request created: A017|Unread|2026-05-11T16:16:04.292877200|APPOINTMENT
+N132|techinician7@gmail.com|TECHNICIAN|A017|You have been assigned to appointment A017|Unread|2026-05-11T16:16:16.732972500|ASSIGNMENT
+N133|shyean123456789@gmail.com|CUSTOMER|A017|Your appointment A017 has been assigned to a technician.|Unread|2026-05-11T16:16:16.764959700|APPOINTMENT
+N134|shyean123456789@gmail.com|CUSTOMER|A017|Your appointment A017 has been completed.|Unread|2026-05-11T16:16:58.874610400|Appointment
+N135|techinician7@gmail.com|TECHNICIAN|A017|You received new customer feedback.|Unread|2026-05-11T16:23:54.413246300|FEEDBACK
+N136|ngkinshum@gmail.com|COUNTER|A017|You received new customer feedback.|Unread|2026-05-11T16:24:42.547464500|FEEDBACK
+N137|ngkinshum@gmail.com|COUNTER|A003|You received new customer feedback.|Unread|2026-05-11T17:21:55.269428700|FEEDBACK
+N138|technician2@gmail.com|TECHNICIAN|A003|You received new customer feedback.|Unread|2026-05-11T17:21:59.919768600|FEEDBACK
