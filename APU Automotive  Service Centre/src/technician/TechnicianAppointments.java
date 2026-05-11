@@ -61,7 +61,7 @@ public class TechnicianAppointments extends javax.swing.JFrame {
                     continue;
                 }
                 
-                if (parts[5].equalsIgnoreCase("Completed")) {
+                if (parts[6].equalsIgnoreCase("Completed")) {
                     continue;
                 }
 
@@ -323,14 +323,15 @@ private void updateAppointmentStatus(
             }
 
             line =
-                    parts[0] + "," +
-                    parts[1] + "," +
-                    parts[2] + "," +
-                    parts[3] + "," +
-                    parts[4] + "," +
-                    "Completed" + "," +
-                    createdAt + "," +
-                    completedDateTime;
+                parts[0] + "," +   // appointmentId
+                parts[1] + "," +   // customerId
+                parts[2] + "," +   // serviceId
+                parts[3] + "," +   // technicianId (KEEP ORIGINAL)
+                parts[4] + "," +   // other staff field (KEEP ORIGINAL)
+                parts[5] + "," +   // serviceDate
+                "Completed" + "," +// status FIXED
+                parts[7] + "," +   // createdAt
+                completedDateTime; // updatedAt
 
             saveFeedback(
                     appointmentId,

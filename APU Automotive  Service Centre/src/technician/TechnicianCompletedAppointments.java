@@ -1,14 +1,183 @@
 
 package technician;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import javax.swing.table.DefaultTableModel;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TechnicianCompletedAppointments extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TechnicianCompletedAppointments.class.getName());
 
-    
-    public TechnicianCompletedAppointments() {
+    private final String APPOINTMENT_FILE =
+            "src/TextFiles/appointments.txt";
+
+    private final String USERS_FILE =
+            "src/TextFiles/users.txt";
+
+    private String userEmail;
+    private String technicianId;
+
+    public TechnicianCompletedAppointments(String email) {
+
+        this.userEmail = email;
+
         initComponents();
+
+        technicianId = getTechnicianIdByEmail(userEmail);
+
+        loadCompletedAppointments();
+    }
+
+    // LOAD COMPLETED APPOINTMENTS
+
+    private void loadCompletedAppointments() {
+
+        String[] columns = {
+            "Appointment ID",
+            "Customer ID",
+            "Service ID",
+            "Service Date",
+            "Status",
+            "Last Updated",
+            "Feedback"
+        };
+
+        DefaultTableModel model =
+                new DefaultTableModel(columns, 0) {
+
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        try (BufferedReader reader =
+                new BufferedReader(
+                        new FileReader(APPOINTMENT_FILE))) {
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] parts = line.split(",");
+
+                if (parts.length < 9) {
+                    continue;
+                }
+
+                String appointmentId = parts[0];
+                String customerId = parts[1];
+                String serviceId = parts[2];
+
+                // parts[3] = staff id
+                String assignedTechnician = parts[3];
+
+                String serviceDate = parts[5];
+                String status = parts[6];
+
+                // parts[7] = created_at
+                String updatedAt = parts[8];
+
+                // FILTER:
+                // technician own appointments
+                // completed only
+
+                if (assignedTechnician.equals(technicianId)
+                        && status.equalsIgnoreCase("Completed")) {
+
+                    String feedback = getFeedbackByAppointmentId(
+                            appointmentId);
+
+                    Object[] row = {
+                        appointmentId,
+                        customerId,
+                        serviceId,
+                        serviceDate,
+                        status,
+                        updatedAt,
+                        feedback
+                    };
+
+                    model.addRow(row);
+                }
+            }
+
+        } catch (Exception e) {
+
+            System.out.println(
+                    "Error loading completed appointments: "
+                    + e.getMessage());
+        }
+
+        completedTable.setModel(model);
+    }
+
+//    GET FEEDBACK
+        private String getFeedbackByAppointmentId(
+            String appointmentId) {
+
+        try (BufferedReader reader =
+                new BufferedReader(
+                        new FileReader(
+                                "src/TextFiles/StaffTechnicianFeedback.txt"))) {
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] parts = line.split(",");
+
+                if (parts.length < 6) {
+                    continue;
+                }
+
+                String feedbackAppointmentId = parts[1];
+                String targetRole = parts[2];
+                String comment = parts[5];
+
+                if (feedbackAppointmentId.equals(appointmentId)
+                        && targetRole.equalsIgnoreCase(
+                                "Technician")) {
+
+                    return comment;
+                }
+            }
+
+        } catch (Exception e) {
+
+            System.out.println(
+                    "Error reading feedback.");
+        }
+
+        return "-";
+    }
+    // GET TECHNICIAN ID
+
+    private String getTechnicianIdByEmail(String email) {
+
+        try (BufferedReader reader =
+                new BufferedReader(
+                        new FileReader(USERS_FILE))) {
+
+            String line = reader.readLine();
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] parts = line.split(",");
+
+                if (parts[3].equalsIgnoreCase(email)) {
+
+                    return parts[0];
+                }
+            }
+
+        } catch (Exception e) {
+
+            System.out.println("Error finding technician ID.");
+        }
+
+        return null;
     }
 
     /**
@@ -20,47 +189,101 @@ public class TechnicianCompletedAppointments extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jScrollPane1 = new javax.swing.JScrollPane();
+        completedTable = new javax.swing.JTable();
+        titleLabel = new javax.swing.JLabel();
+        backButton = new javax.swing.JButton();
+        refreshButton = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        completedTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4", "Title 5", "Title 6", "Title 7"
+            }
+        ));
+        jScrollPane1.setViewportView(completedTable);
+
+        titleLabel.setText("Completed Appointments");
+
+        backButton.setText("Back");
+        backButton.addActionListener(this::backButtonActionPerformed);
+
+        refreshButton.setText("Refresh");
+        refreshButton.addActionListener(this::refreshButtonActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 608, Short.MAX_VALUE)
+                .addContainerGap())
+            .addGroup(layout.createSequentialGroup()
+                .addGap(241, 241, 241)
+                .addComponent(titleLabel)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(refreshButton)
+                .addGap(18, 18, 18)
+                .addComponent(backButton)
+                .addGap(54, 54, 54))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(titleLabel)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 355, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(backButton)
+                    .addComponent(refreshButton))
+                .addContainerGap(7, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+    private void refreshButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_refreshButtonActionPerformed
+        loadCompletedAppointments();
+    }//GEN-LAST:event_refreshButtonActionPerformed
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new TechnicianCompletedAppointments().setVisible(true));
+    private void backButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backButtonActionPerformed
+        new TechnicianHomePage(userEmail)
+                .setVisible(true);
+
+        this.dispose();
+    }//GEN-LAST:event_backButtonActionPerformed
+
+    public static void main(String args[]) {
+
+        java.awt.EventQueue.invokeLater(
+                new Runnable() {
+
+            public void run() {
+
+                new TechnicianCompletedAppointments(
+                        "test1@gmail.com")
+                        .setVisible(true);
+            }
+        });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton backButton;
+    private javax.swing.JTable completedTable;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JButton refreshButton;
+    private javax.swing.JLabel titleLabel;
     // End of variables declaration//GEN-END:variables
 }

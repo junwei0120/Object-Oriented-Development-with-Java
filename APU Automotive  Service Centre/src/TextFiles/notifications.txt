@@ -100,3 +100,6 @@ N097|ngkinshum@gmail.com|COUNTER|A003|You received new customer feedback.|Unread
 N098|ngkinshum@gmail.com|COUNTER|A003|You received new customer feedback.|Unread|2026-05-11T07:08:41.808547300|FEEDBACK
 N099|technician2@gmail.com|TECHNICIAN|A003|You received new customer feedback.|Unread|2026-05-11T07:13:31.945181200|FEEDBACK
 N100|technician2@gmail.com|TECHNICIAN|A003|You received new customer feedback.|Unread|2026-05-11T07:24:59.057949700|FEEDBACK
+N101|mysteriousnks@gmail.com|CUSTOMER|A015|Your appointment A015 has been completed.|Unread|2026-05-11T08:39:07.676536300|Appointment
+N102|mysteriousnks@gmail.com|CUSTOMER|A014|Your appointment A014 has been completed.|Unread|2026-05-11T08:40:14.110401|Appointment
+N103|mysteriousnks@gmail.com|CUSTOMER|A013|Your appointment A013 has been completed.|Unread|2026-05-11T08:52:50.776411600|Appointment
