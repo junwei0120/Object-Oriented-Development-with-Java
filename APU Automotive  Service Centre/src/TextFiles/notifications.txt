@@ -104,3 +104,7 @@ N101|mysteriousnks@gmail.com|CUSTOMER|A015|Your appointment A015 has been comple
 N102|mysteriousnks@gmail.com|CUSTOMER|A014|Your appointment A014 has been completed.|Unread|2026-05-11T08:40:14.110401|Appointment
 N103|mysteriousnks@gmail.com|CUSTOMER|A013|Your appointment A013 has been completed.|Unread|2026-05-11T08:52:50.776411600|Appointment
 N104|null|COUNTER||New appointment booking request created: A014|Unread|2026-05-11T10:47:42.910109900|APPOINTMENT
+N105|test1@gmail.com|TECHNICIAN|A014|You have been assigned to appointment A014|Unread|2026-05-11T10:56:21.341231500|ASSIGNMENT
+N106|calisehuanqing@hotmail.com|CUSTOMER|A014|Your appointment A014 has been assigned to a technician.|Unread|2026-05-11T10:56:21.346221100|APPOINTMENT
+N107|calisehuanqing@hotmail.com|CUSTOMER|A014|Your appointment A014 has been completed.|Unread|2026-05-11T11:01:15.929598900|Appointment
+N108|mysteriousnks@gmail.com|CUSTOMER|A012|Your appointment A012 has been completed.|Unread|2026-05-11T11:01:25.695624300|Appointment
