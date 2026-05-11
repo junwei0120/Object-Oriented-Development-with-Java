@@ -36,14 +36,14 @@ public class CustomerFeedback extends javax.swing.JFrame {
 
                 String[] parts = line.split(",");
 
-                if (parts.length < 6) {
+                if (parts.length < 9) {
                     continue;
                 }
 
                 String appointmentId = parts[0];
                 String customerId = parts[1];
                 String serviceId = parts[2];
-                String status = parts[5];
+                String status = parts[6];
 
                 // 🔥 ONLY COMPLETED
                 if (!status.equalsIgnoreCase("Completed")) {
@@ -62,8 +62,7 @@ public class CustomerFeedback extends javax.swing.JFrame {
                     appointmentId,
                     serviceName,
                     status,
-                    feedback[0], // rating
-                    feedback[1] // comment
+                    feedback[0] // comment
                 });
             }
 
@@ -100,7 +99,7 @@ public class CustomerFeedback extends javax.swing.JFrame {
     
     private void loadCustomerFeedback(String email) {
 
-        String[] columns = {"Appointment ID", "Service", "Status", "Rating", "Comment"};
+        String[] columns = {"Appointment ID", "Service", "Status", "Comment"};
 
         DefaultTableModel model = new DefaultTableModel(columns, 0);
 
@@ -117,18 +116,23 @@ public class CustomerFeedback extends javax.swing.JFrame {
     private String[] getFeedbackByAppointment(String appointmentId) {
 
         try (BufferedReader reader
-                = new BufferedReader(new FileReader("src/TextFiles/service_feedback.txt"))) {
+                = new BufferedReader(new FileReader("src/TextFiles/appointment_feedback.txt"))) {
 
             String line;
 
             while ((line = reader.readLine()) != null) {
 
-                String[] parts = line.split(",");
+                String[] parts = line.split(",",4);
 
-                if (parts[1].equals(appointmentId)) {
+                if (parts.length < 3) {
+                    continue;
+                }
+
+                // ✅ 正确：用 index 0
+                if (parts[0].equals(appointmentId)) {
+
                     return new String[]{
-                        parts[2], // rating
-                        parts[3] // comment
+                        parts[2] // ✅ comment = "good"
                     };
                 }
             }
@@ -137,7 +141,7 @@ public class CustomerFeedback extends javax.swing.JFrame {
             System.out.println("Error reading feedback.");
         }
 
-        return new String[]{"-", "No feedback"};
+        return new String[]{"No feedback"};
     }
     
     private String getServiceNameById(String serviceId) {

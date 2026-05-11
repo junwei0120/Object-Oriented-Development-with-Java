@@ -48,7 +48,7 @@ public class CustomerComment extends javax.swing.JFrame {
 
     private String generateFeedbackId() {
         int count = 1;
-        try (BufferedReader reader = new BufferedReader(new FileReader("src/TextFiles/StaffTechnicianFeedback.txt"))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader("src/TextFiles/customer_comment.txt"))) {
             while (reader.readLine() != null) {
                 count++;
             }
@@ -57,11 +57,20 @@ public class CustomerComment extends javax.swing.JFrame {
         return String.format("F%03d", count);
     }
 
-    private boolean saveFeedback(String appointmentId, String targetRole, String targetId, String rating, String comment) {
-        try (PrintWriter out = new PrintWriter(new FileWriter("src/TextFiles/StaffTechnicianFeedback.txt", true))) {
+    private boolean saveFeedback(String appointmentId, String targetRole,
+            String targetId, String rating, String comment) {
+
+        try (PrintWriter out = new PrintWriter(
+                new FileWriter("src/TextFiles/customer_comment.txt", true))) {
+
             String feedbackId = generateFeedbackId();
-            out.println(feedbackId + "," + appointmentId + "," + targetRole + "," + targetId + "," + rating + "," + comment);
+
+            // 🔥 加 currentUserId
+            out.println(feedbackId + "," + appointmentId + "," + targetRole + ","
+                    + targetId + "," + rating + "," + comment + "," + currentUserId);
+
             return true;
+
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Save failed.");
             return false;
@@ -117,7 +126,7 @@ public class CustomerComment extends javax.swing.JFrame {
                 = new javax.swing.table.DefaultTableModel(columns, 0);
 
         try (BufferedReader reader
-                = new BufferedReader(new FileReader("src/TextFiles/StaffTechnicianFeedback.txt"))) {
+                = new BufferedReader(new FileReader("src/TextFiles/customer_comment.txt"))) {
 
             String line;
 
@@ -131,11 +140,14 @@ public class CustomerComment extends javax.swing.JFrame {
                 String targetId = parts[3];
                 String rating = parts[4];
                 String comment = parts[5];
+                String customerId = parts[6]; // 🔥 新增
 
-                // 1. get service name
+                // ✅ 只显示当前用户的 feedback
+                if (!customerId.equals(currentUserId)) {
+                    continue;
+                }
+
                 String serviceName = getServiceNameFromAppointment(appointmentId);
-
-                // 2. get username
                 String username = getUsernameByUserId(targetId);
 
                 model.addRow(new Object[]{
@@ -247,7 +259,7 @@ public class CustomerComment extends javax.swing.JFrame {
     private boolean alreadyCommented(String appointmentId, String targetRole, String targetId) {
 
         try (BufferedReader reader
-                = new BufferedReader(new FileReader("src/TextFiles/StaffTechnicianFeedback.txt"))) {
+                = new BufferedReader(new FileReader("src/TextFiles/customer_comment.txt"))) {
 
             String line;
 
@@ -444,52 +456,44 @@ public class CustomerComment extends javax.swing.JFrame {
     }//GEN-LAST:event_backButtonActionPerformed
 
     private void addButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addButton1ActionPerformed
-    
-        String appointmentDisplay = jComboBox1.getSelectedItem().toString();
-        String appointmentId = appointmentDisplay.split(" - ")[0];
         
-        String targetRole = jComboBox2.getSelectedItem().toString();
+        // 1️⃣ Appointment validation
+        Object selectedItem = jComboBox1.getSelectedItem();
 
+        if (selectedItem == null) {
+            JOptionPane.showMessageDialog(this, "Please select an appointment.");
+            return;
+        }
+
+        String appointmentDisplay = selectedItem.toString();
+
+        if (!appointmentDisplay.contains(" - ")) {
+            JOptionPane.showMessageDialog(this, "Invalid appointment format.");
+            return;
+        }
+
+        String appointmentId = appointmentDisplay.split(" - ")[0];
+
+// 2️⃣ Target role validation
+        Object roleItem = jComboBox2.getSelectedItem();
+
+        if (roleItem == null) {
+            JOptionPane.showMessageDialog(this, "Please select target role.");
+            return;
+        }
+
+        String targetRole = roleItem.toString();
+
+// 3️⃣ Empty field validation
         String rating = jTextField1.getText().trim();
         String comment = jTextArea1.getText().trim();
 
-        String technicianId = null;
-        String counterId = null;
-
-// 1. get real data from appointment
-        try (BufferedReader reader
-                = new BufferedReader(new FileReader("src/TextFiles/appointments.txt"))) {
-
-            String line;
-            while ((line = reader.readLine()) != null) {
-
-                String[] parts = line.split(",");
-
-                if (parts[0].equals(appointmentId)) {
-                    technicianId = parts[3];
-                    counterId = parts[4];
-                    break;
-                }
-            }
-
-        } catch (Exception e) {
-            System.out.println("Error reading appointment");
-        }
-
-// 2. resolve targetId correctly
-        String targetId;
-
-        if (targetRole.equalsIgnoreCase("Technician")) {
-            targetId = technicianId;
-        } else {
-            targetId = counterId;
-        }
-        
         if (rating.isEmpty() || comment.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please fill all fields.");
             return;
         }
-        
+
+// 4️⃣ Rating validation
         int ratingValue;
 
         try {
@@ -506,7 +510,46 @@ public class CustomerComment extends javax.swing.JFrame {
                     "Rating must be a number (1–10).");
             return;
         }
+
+// 5️⃣ 再去读 appointment（⚠️放后面）
+        String technicianId = null;
+        String counterId = null;
+
+        try (BufferedReader reader
+                = new BufferedReader(new FileReader("src/TextFiles/appointments.txt"))) {
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] parts = line.split(",");
+
+                if (parts[0].equals(appointmentId)) {
+                    technicianId = parts[3];
+                    counterId = parts[4];
+                    break;
+                }
+            }
+
+        } catch (Exception e) {
+            System.out.println("Error reading appointment");
+        }
+
+// 6️⃣ resolve targetId
+        String targetId;
+
+        if (targetRole.equalsIgnoreCase("Technician")) {
+            targetId = technicianId;
+        } else {
+            targetId = counterId;
+        }
         
+        if (technicianId == null || counterId == null) {
+            JOptionPane.showMessageDialog(this, "Invalid appointment data.");
+            return;
+        }
+
+// 7️⃣ duplicate validation（你写得对 👍）
         if (alreadyCommented(appointmentId, targetRole, targetId)) {
 
             JOptionPane.showMessageDialog(this,
@@ -515,7 +558,7 @@ public class CustomerComment extends javax.swing.JFrame {
             return;
         }
 
-// 3. save feedback
+// 8️⃣ save
         boolean success = saveFeedback(
                 appointmentId,
                 targetRole,
@@ -524,7 +567,7 @@ public class CustomerComment extends javax.swing.JFrame {
                 comment
         );
 
-// 4. notify
+// 9️⃣ notify
         if (success) {
 
             String targetEmail = getEmailByUserId(targetId);

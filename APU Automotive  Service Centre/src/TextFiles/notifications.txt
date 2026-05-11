@@ -119,3 +119,14 @@ N116|null|COUNTER||New appointment booking request created: A016|Unread|2026-05-
 N117|null|COUNTER||New appointment booking request created: A016|Unread|2026-05-11T12:13:14.842140300|APPOINTMENT
 N118|techinician7@gmail.com|TECHNICIAN|A016|You have been assigned to appointment A016|Unread|2026-05-11T12:13:40.200246400|ASSIGNMENT
 N119|mysteriousnks@gmail.com|CUSTOMER|A016|Your appointment A016 has been assigned to a technician.|Unread|2026-05-11T12:13:40.217193200|APPOINTMENT
+N120|calisehuanqing@hotmail.com|CUSTOMER|A014|Your appointment A014 has been completed.|Unread|2026-05-11T12:32:39.558438300|Appointment
+N121|calisehuanqing@hotmail.com|CUSTOMER|A015|Your appointment A015 has been completed.|Unread|2026-05-11T12:33:55.407087900|Appointment
+N122|calisehuanqing@hotmail.com|CUSTOMER|A014|Your appointment A014 has been completed.|Unread|2026-05-11T12:43:07.477768400|Appointment
+N123|calisehuanqing@hotmail.com|CUSTOMER|A014|Your appointment A014 has been completed.|Unread|2026-05-11T12:43:54.709757600|Appointment
+N124|calisehuanqing@hotmail.com|CUSTOMER|A014|Your appointment A014 has been completed.|Unread|2026-05-11T12:47:42.256208600|Appointment
+N125|calisehuanqing@hotmail.com|CUSTOMER|A014|Your appointment A014 has been completed.|Unread|2026-05-11T12:50:25.010784200|Appointment
+N126|calisehuanqing@hotmail.com|CUSTOMER|A015|Your appointment A015 has been completed.|Unread|2026-05-11T13:06:51.361862500|Appointment
+N127|calisehuanqing@hotmail.com|CUSTOMER|A015|Your appointment A015 has been completed.|Unread|2026-05-11T13:07:53.476684800|Appointment
+N128|calisehuanqing@hotmail.com|CUSTOMER|A014|Your appointment A014 has been completed.|Unread|2026-05-11T13:09:35.322357400|Appointment
+N129|calisehuanqing@hotmail.com|CUSTOMER|A015|Your appointment A015 has been completed.|Unread|2026-05-11T13:09:54.259259300|Appointment
+N130|calisehuanqing@hotmail.com|CUSTOMER|A014|Your appointment A014 has been completed.|Unread|2026-05-11T13:16:21.942388300|Appointment
