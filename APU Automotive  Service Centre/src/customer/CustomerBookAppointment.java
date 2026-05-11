@@ -194,6 +194,7 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
                     + currentUserId + ","
                     + serviceId + ","
                     + "EMPTY" + ","
+                    + "EMPTY" + ","
                     + dateTime + ","
                     + "Pending" + ","
                     + java.time.LocalDateTime.now() + ","
@@ -252,8 +253,8 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
                     parts[0], // ID
                     serviceDisplay, // Service (ID + Name)
                     technicianDisplay, // Technician (username)
-                    parts[4], // DateTime
-                    parts[5] // Status
+                    parts[5], // DateTime
+                    parts[6] // Status
                 });
             }
 
@@ -306,7 +307,7 @@ public class CustomerBookAppointment extends javax.swing.JFrame {
 
                 String existingCustomer = parts[1];
                 String existingService = parts[2];
-                String existingDateTime = parts[4];
+                String existingDateTime = parts[5];
 
                 if (existingCustomer.equals(customerId)
                         && existingService.equals(serviceId)
