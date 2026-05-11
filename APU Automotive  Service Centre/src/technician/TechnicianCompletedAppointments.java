@@ -114,13 +114,11 @@ public class TechnicianCompletedAppointments extends javax.swing.JFrame {
     }
 
 //    GET FEEDBACK
-        private String getFeedbackByAppointmentId(
-            String appointmentId) {
+            private String getFeedbackByAppointmentId(String appointmentId) {
 
         try (BufferedReader reader =
                 new BufferedReader(
-                        new FileReader(
-                                "src/TextFiles/StaffTechnicianFeedback.txt"))) {
+                        new FileReader("src/TextFiles/appointment_feedback.txt"))) {
 
             String line;
 
@@ -128,30 +126,25 @@ public class TechnicianCompletedAppointments extends javax.swing.JFrame {
 
                 String[] parts = line.split(",");
 
-                if (parts.length < 6) {
+                if (parts.length < 4) {
                     continue;
                 }
 
-                String feedbackAppointmentId = parts[1];
-                String targetRole = parts[2];
-                String comment = parts[5];
+                String feedbackAppointmentId = parts[0]; // ✅ FIXED
+                String comment = parts[2];              // feedback text
 
-                if (feedbackAppointmentId.equals(appointmentId)
-                        && targetRole.equalsIgnoreCase(
-                                "Technician")) {
-
+                if (feedbackAppointmentId.equals(appointmentId)) {
                     return comment;
                 }
             }
 
         } catch (Exception e) {
-
-            System.out.println(
-                    "Error reading feedback.");
+            System.out.println("Error reading feedback.");
         }
 
         return "-";
     }
+        
     // GET TECHNICIAN ID
 
     private String getTechnicianIdByEmail(String email) {
