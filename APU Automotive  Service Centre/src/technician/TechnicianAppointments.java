@@ -329,11 +329,10 @@ private void updateAppointmentStatus(
                 parts[0] + "," +   // appointmentId
                 parts[1] + "," +   // customerId
                 parts[2] + "," +   // serviceId
-                parts[3] + "," +   // technicianId (KEEP ORIGINAL)
-                parts[4] + "," +   // other staff field (KEEP ORIGINAL)
-                parts[5] + "," +   // serviceDate
-                "Completed" + "," +// status FIXED
-                parts[7] + "," +   // createdAt
+                parts[3] + "," +   // technicianId
+                parts[4] + "," +   // serviceDate
+                "Completed" + "," +// NEW status replaces old status
+                parts[6] + "," +   // createdAt
                 completedDateTime; // updatedAt
 
             saveFeedback(
