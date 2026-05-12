@@ -138,3 +138,5 @@ N135|techinician7@gmail.com|TECHNICIAN|A017|You received new customer feedback.|
 N136|ngkinshum@gmail.com|COUNTER|A017|You received new customer feedback.|Unread|2026-05-11T16:24:42.547464500|FEEDBACK
 N137|ngkinshum@gmail.com|COUNTER|A003|You received new customer feedback.|Unread|2026-05-11T17:21:55.269428700|FEEDBACK
 N138|technician2@gmail.com|TECHNICIAN|A003|You received new customer feedback.|Unread|2026-05-11T17:21:59.919768600|FEEDBACK
+N139|null|COUNTER||New appointment booking request created: A018|Unread|2026-05-13T04:16:21.143085700|APPOINTMENT
+N140|null|COUNTER||New appointment booking request created: A019|Unread|2026-05-13T04:44:21.776700600|APPOINTMENT

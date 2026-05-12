@@ -40,30 +40,6 @@ public class CustomerHistory extends javax.swing.JFrame {
 
         return null;
     }
-    
-    // 🔥 appointment → customerId
-    private String getCustomerIdByAppointment(String appointmentId) {
-
-        try (BufferedReader reader
-                = new BufferedReader(new FileReader("src/TextFiles/appointments.txt"))) {
-
-            String line;
-
-            while ((line = reader.readLine()) != null) {
-
-                String[] parts = line.split(",");
-
-                if (parts[0].equals(appointmentId)) {
-                    return parts[1]; // customerId
-                }
-            }
-
-        } catch (Exception e) {
-            System.out.println("Error finding customer ID.");
-        }
-
-        return null;
-    }
 
     // 🔥 MAIN FILTER LOGIC (FIXED)
     public List<String[]> getCustomerPayments(String email) {
@@ -78,19 +54,27 @@ public class CustomerHistory extends javax.swing.JFrame {
 
             while ((line = reader.readLine()) != null) {
 
-                String[] parts = line.split(",");
-                String appointmentId = parts[1];
+                if (line.trim().isEmpty()) {
+                    continue;
+                }
 
-                String appointmentCustomerId = getCustomerIdByAppointment(appointmentId);
+                String[] parts = line.split(",", -1);
 
-                if (currentUserId != null && currentUserId.equals(appointmentCustomerId)) {
+                if (parts.length < 6) {
+                    continue;
+                }
+
+                String customerId = parts[2].trim();
+
+                // 🔥 直接比对（不用再查 appointment）
+                if (currentUserId != null && currentUserId.trim().equals(customerId)) {
 
                     list.add(new String[]{
-                        parts[0],
-                        appointmentId,
-                        parts[2],
-                        parts[4],
-                        parts[5]
+                        parts[0], // paymentId
+                        parts[1], // appointmentId
+                        parts[4], // amount
+                        parts[5], // date
+                        parts[3] // status
                     });
                 }
             }
