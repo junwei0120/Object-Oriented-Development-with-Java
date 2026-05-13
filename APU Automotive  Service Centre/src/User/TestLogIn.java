@@ -26,6 +26,8 @@ enum LoginStatus {
 
 public class TestLogIn extends javax.swing.JFrame {
     private ButtonGroup roleButtonGroup = new ButtonGroup();
+    private int mouseX, mouseY;
+
     
     // Constants for better maintainability
     private static final String USERS_FILE_PATH = "src/TextFiles/users.txt";
@@ -38,6 +40,27 @@ public class TestLogIn extends javax.swing.JFrame {
         initComponents();
         initializeRoleButtons();
         setupPasswordToggleVisibility();
+        enableDragging();
+    }
+    
+    /**
+    * Make the frame draggable by clicking and dragging anywhere on it
+    */
+   private void enableDragging() {
+       // Add mouse listener to the main content pane
+       addMouseListener(new java.awt.event.MouseAdapter() {
+           public void mousePressed(java.awt.event.MouseEvent evt) {
+               mouseX = evt.getX();
+               mouseY = evt.getY();
+           }
+       });
+
+       addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
+           public void mouseDragged(java.awt.event.MouseEvent evt) {
+               // Set new location based on mouse movement
+               setLocation(evt.getXOnScreen() - mouseX, evt.getYOnScreen() - mouseY);
+           }
+       });
     }
 
 

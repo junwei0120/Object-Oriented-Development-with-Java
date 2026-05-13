@@ -16,7 +16,7 @@ public class ManagerMainPage extends javax.swing.JFrame {
     private String userEmail; // Store email
     private String userName; // Store username
     private String userFullName; // Store full name
-    
+    private int mouseX, mouseY;
     // Constants
     private static final String USERS_FILE_PATH = "src/TextFiles/users.txt";
     
@@ -26,6 +26,27 @@ public class ManagerMainPage extends javax.swing.JFrame {
     public ManagerMainPage(String email) {
         this.userEmail = email;
         initComponents();
+        enableDragging();
+    }
+    
+        /**
+    * Make the frame draggable by clicking and dragging anywhere on it
+    */
+   private void enableDragging() {
+       // Add mouse listener to the main content pane
+       addMouseListener(new java.awt.event.MouseAdapter() {
+           public void mousePressed(java.awt.event.MouseEvent evt) {
+               mouseX = evt.getX();
+               mouseY = evt.getY();
+           }
+       });
+
+       addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
+           public void mouseDragged(java.awt.event.MouseEvent evt) {
+               // Set new location based on mouse movement
+               setLocation(evt.getXOnScreen() - mouseX, evt.getYOnScreen() - mouseY);
+           }
+       });
     }
 
     /**

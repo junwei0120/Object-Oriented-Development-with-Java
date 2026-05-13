@@ -15,7 +15,7 @@ public class EditPersonal extends javax.swing.JFrame {
    private String userEmail; // Store the email of the user being edited
     private static final String USERS_FILE_PATH = "src/TextFiles/users.txt";
     private static final String FILE_HEADER = "ID,FULLNAME,USERNAME,EMAIL,PASSWORD,PHONE,STATUS,ROLE,CREATED_DATE";
-    
+    private int mouseX, mouseY;
     /**
      * Creates new form EditPersonal
      * @param email The email of the user to edit
@@ -25,6 +25,7 @@ public class EditPersonal extends javax.swing.JFrame {
         initComponents();
         initializeForm();
         loadUserData();
+        enableDragging();
     }
     
     /**
@@ -41,51 +42,73 @@ public class EditPersonal extends javax.swing.JFrame {
     }
     
     /**
+    * Make the frame draggable by clicking and dragging anywhere on it
+    */
+   private void enableDragging() {
+       // Add mouse listener to the main content pane
+       addMouseListener(new java.awt.event.MouseAdapter() {
+           public void mousePressed(java.awt.event.MouseEvent evt) {
+               mouseX = evt.getX();
+               mouseY = evt.getY();
+           }
+       });
+
+       addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
+           public void mouseDragged(java.awt.event.MouseEvent evt) {
+               // Set new location based on mouse movement
+               setLocation(evt.getXOnScreen() - mouseX, evt.getYOnScreen() - mouseY);
+           }
+       });
+    }
+   
+    
+    /**
      * Load user data from file and display in form
      */
-private void loadUserData() {
-    System.out.println("Searching for user with email: " + userEmail);
-    
-    File file = new File(USERS_FILE_PATH);
-    
-    try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-        String line;
-        reader.readLine(); // Skip header
-        boolean found = false;
-        
-        while ((line = reader.readLine()) != null) {
-            if (line.trim().isEmpty()) continue;
-            
-            String[] data = line.split(",\\s*");
-            if (data.length >= 9) {
-                String storedEmail = data[3].trim();
-                System.out.println("Comparing: " + storedEmail + " with " + userEmail);
-                
-                if (storedEmail.equalsIgnoreCase(userEmail)) {
-                    System.out.println("MATCH FOUND! Loading data...");
-                    found = true;
-                    // Populate fields
-                    jTextField1.setText(storedEmail);
-                    jTextField3.setText(data[1].trim());
-                    jTextField2.setText(data[2].trim());
-                    jComboBox1.setSelectedItem(data[6].trim());
-                    break;
+    private void loadUserData() {
+        System.out.println("Searching for user with email: " + userEmail);
+
+        File file = new File(USERS_FILE_PATH);
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            reader.readLine(); // Skip header
+            boolean found = false;
+
+            while ((line = reader.readLine()) != null) {
+                if (line.trim().isEmpty()) continue;
+
+                String[] data = line.split(",\\s*");
+                if (data.length >= 9) {
+                    String storedEmail = data[3].trim();
+                    System.out.println("Comparing: " + storedEmail + " with " + userEmail);
+
+                    if (storedEmail.equalsIgnoreCase(userEmail)) {
+                        System.out.println("MATCH FOUND! Loading data...");
+                        found = true;
+                        // Populate fields
+                        jTextField1.setText(storedEmail);
+                        jTextField3.setText(data[1].trim());
+                        jTextField2.setText(data[2].trim());
+                        jComboBox1.setSelectedItem(data[6].trim());
+                        break;
+                    }
                 }
             }
+
+            if (!found) {
+                System.out.println("No user found with email: " + userEmail);
+                JOptionPane.showMessageDialog(this, 
+                    "User not found!", 
+                    "Error", 
+                    JOptionPane.ERROR_MESSAGE);
+            }
+
+        } catch (IOException e) {
+            System.err.println("Error loading user data: " + e.getMessage());
         }
-        
-        if (!found) {
-            System.out.println("No user found with email: " + userEmail);
-            JOptionPane.showMessageDialog(this, 
-                "User not found!", 
-                "Error", 
-                JOptionPane.ERROR_MESSAGE);
-        }
-        
-    } catch (IOException e) {
-        System.err.println("Error loading user data: " + e.getMessage());
     }
-}
+    
     /**
      * Validate input fields
      */
@@ -310,6 +333,7 @@ private void loadUserData() {
         jButton3 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setUndecorated(true);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setBackground(new java.awt.Color(204, 204, 204));

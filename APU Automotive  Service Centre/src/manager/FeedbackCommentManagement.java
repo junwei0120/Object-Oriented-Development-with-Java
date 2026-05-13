@@ -201,11 +201,33 @@ public class FeedbackCommentManagement extends javax.swing.JFrame {
     private JTabbedPane tabbedPane;
     private FeedbackManager feedbackManager;
     private CommentManager commentManager;
+    private int mouseX, mouseY;
     
     public FeedbackCommentManagement(String email) {
         this.userEmail = email;
         initComponents();
         setupFeedbackCommentSystem();
+        enableDragging();
+    }
+    
+    /**
+    * Make the frame draggable by clicking and dragging anywhere on it
+    */
+   private void enableDragging() {
+       // Add mouse listener to the main content pane
+       addMouseListener(new java.awt.event.MouseAdapter() {
+           public void mousePressed(java.awt.event.MouseEvent evt) {
+               mouseX = evt.getX();
+               mouseY = evt.getY();
+           }
+       });
+
+       addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
+           public void mouseDragged(java.awt.event.MouseEvent evt) {
+               // Set new location based on mouse movement
+               setLocation(evt.getXOnScreen() - mouseX, evt.getYOnScreen() - mouseY);
+           }
+       });
     }
     
     private void setupFeedbackCommentSystem() {

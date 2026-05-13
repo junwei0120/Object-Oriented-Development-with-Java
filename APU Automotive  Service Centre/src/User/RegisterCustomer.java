@@ -29,12 +29,36 @@ public class RegisterCustomer extends javax.swing.JFrame {
     // Date formatters
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd-MM-yyyy");
     private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+    
+    private int mouseX, mouseY;
 
     public RegisterCustomer() {
         initComponents();
         initializeForm();
         setupPasswordToggleVisibility();
+        enableDragging();
     }
+    
+    /**
+    * Make the frame draggable by clicking and dragging anywhere on it
+    */
+    private void enableDragging() {
+       // Add mouse listener to the main content pane
+       addMouseListener(new java.awt.event.MouseAdapter() {
+           public void mousePressed(java.awt.event.MouseEvent evt) {
+               mouseX = evt.getX();
+               mouseY = evt.getY();
+           }
+       });
+
+       addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
+           public void mouseDragged(java.awt.event.MouseEvent evt) {
+               // Set new location based on mouse movement
+               setLocation(evt.getXOnScreen() - mouseX, evt.getYOnScreen() - mouseY);
+           }
+       });
+    }
+    
     /**
      * Setup initial visibility for password toggle icons
      */

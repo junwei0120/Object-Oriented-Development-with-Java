@@ -24,6 +24,7 @@ class Payment {
     private double amount;
     private String date;
     
+    
     public Payment(String paymentId, String appointmentId, String userId, String status, double amount, String date) {
         this.paymentId = paymentId;
         this.appointmentId = appointmentId;
@@ -31,6 +32,7 @@ class Payment {
         this.status = status;
         this.amount = amount;
         this.date = date;
+        
     }
     
     public String getPaymentId() { return paymentId; }
@@ -441,6 +443,7 @@ public class ReportsAnalytics extends JFrame {
     private ReportManager reportManager;
     private JTabbedPane tabbedPane;
     private JPanel topPanel;
+    private int mouseX, mouseY;
     
     public ReportsAnalytics(String email) {
         this.userEmail = email;
@@ -450,6 +453,8 @@ public class ReportsAnalytics extends JFrame {
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setSize(1200, 700);
         setLocationRelativeTo(null);
+        setUndecorated(true);  // Remove window decorations for custom draggable title bar
+
         
         // Create main layout
         setLayout(new BorderLayout());
@@ -485,8 +490,27 @@ public class ReportsAnalytics extends JFrame {
         
         // Setup report tabs
         setupReportsTabs();
+        enableDragging();
     }
     
+    /**
+     * Make the frame draggable by clicking and dragging anywhere on the top panel
+     */
+    private void enableDragging() {
+        // Make the top panel draggable
+        topPanel.addMouseListener(new MouseAdapter() {
+            public void mousePressed(MouseEvent evt) {
+                mouseX = evt.getX();
+                mouseY = evt.getY();
+            }
+        });
+
+        topPanel.addMouseMotionListener(new MouseMotionAdapter() {
+            public void mouseDragged(MouseEvent evt) {
+                setLocation(evt.getXOnScreen() - mouseX, evt.getYOnScreen() - mouseY);
+            }
+        });
+    }
     private void setupReportsTabs() {
         tabbedPane = new JTabbedPane();
         

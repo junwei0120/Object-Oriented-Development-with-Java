@@ -16,6 +16,7 @@ public class ServiceManagement extends JFrame {
     private JTable serviceTable;
     private DefaultTableModel tableModel;
     private JTextField searchField;
+    private int mouseX, mouseY;
     
     public ServiceManagement(String email) {
         this.loggedInEmail = email;
@@ -27,6 +28,27 @@ public class ServiceManagement extends JFrame {
         
         initComponents();
         loadServiceData();
+        enableDragging();
+    }
+    
+    /**
+    * Make the frame draggable by clicking and dragging anywhere on it
+    */
+   private void enableDragging() {
+       // Add mouse listener to the main content pane
+       addMouseListener(new java.awt.event.MouseAdapter() {
+           public void mousePressed(java.awt.event.MouseEvent evt) {
+               mouseX = evt.getX();
+               mouseY = evt.getY();
+           }
+       });
+
+       addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
+           public void mouseDragged(java.awt.event.MouseEvent evt) {
+               // Set new location based on mouse movement
+               setLocation(evt.getXOnScreen() - mouseX, evt.getYOnScreen() - mouseY);
+           }
+       });
     }
     
     private void initComponents() {
