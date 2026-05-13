@@ -1,7 +1,7 @@
 
 package technician;
 
-import User.LogIn;
+import User.TestLogIn;
 import counter.CounterProfile;
 import java.io.*;
 import javax.swing.JOptionPane;
@@ -178,7 +178,7 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
 
             this.dispose();
 
-            LogIn login = new LogIn();
+            TestLogIn login = new TestLogIn();
             login.setVisible(true);
         }
     }//GEN-LAST:event_logoutButtonActionPerformed

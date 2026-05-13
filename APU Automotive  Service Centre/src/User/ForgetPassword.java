@@ -263,7 +263,7 @@ public class ForgetPassword extends javax.swing.JFrame {
                     "Password reset successfully!\nPlease login with your new password.",
                     "Success", JOptionPane.INFORMATION_MESSAGE);
 
-            LogIn login = new LogIn();
+            TestLogIn login = new TestLogIn();
             login.setVisible(true);
             this.dispose();
         } else {
@@ -404,7 +404,7 @@ public class ForgetPassword extends javax.swing.JFrame {
     }
 
     private void goBack() {
-        LogIn login = new LogIn();
+        TestLogIn login = new TestLogIn();
         login.setVisible(true);
         this.dispose();
     }
@@ -417,7 +417,7 @@ public class ForgetPassword extends javax.swing.JFrame {
                 JOptionPane.QUESTION_MESSAGE);
 
         if (confirm == JOptionPane.YES_OPTION) {
-            LogIn login = new LogIn();
+            TestLogIn login = new TestLogIn();
             login.setVisible(true);
             this.dispose();
         }

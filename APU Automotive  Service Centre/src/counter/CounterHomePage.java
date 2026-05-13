@@ -188,7 +188,7 @@ public class CounterHomePage extends javax.swing.JFrame implements Notification.
     );
 
     if (confirm == javax.swing.JOptionPane.YES_OPTION) {
-        new User.LogIn().setVisible(true);
+        new User.TestLogIn().setVisible(true);
         this.dispose();
     }
     }//GEN-LAST:event_logoutButtonActionPerformed

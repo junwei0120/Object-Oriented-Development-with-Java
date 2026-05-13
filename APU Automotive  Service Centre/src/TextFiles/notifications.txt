@@ -140,4 +140,19 @@ N137|ngkinshum@gmail.com|COUNTER|A003|You received new customer feedback.|Unread
 N138|technician2@gmail.com|TECHNICIAN|A003|You received new customer feedback.|Unread|2026-05-11T17:21:59.919768600|FEEDBACK
 N139|null|COUNTER||New appointment booking request created: A018|Unread|2026-05-13T04:16:21.143085700|APPOINTMENT
 N140|null|COUNTER||New appointment booking request created: A019|Unread|2026-05-13T04:44:21.776700600|APPOINTMENT
-
+N141|null|COUNTER||New appointment booking request created: A018|Unread|2026-05-13T20:04:52.370366500|APPOINTMENT
+N142|null|COUNTER||New appointment booking request created: A019|Unread|2026-05-13T20:04:59.502653|APPOINTMENT
+N143|null|COUNTER||New appointment booking request created: A020|Unread|2026-05-13T20:08:14.767306700|APPOINTMENT
+N144|test1@gmail.com|TECHNICIAN|A019|You have been assigned to appointment A019|Unread|2026-05-13T20:15:25.559562600|ASSIGNMENT
+N146|test1@gmail.com|TECHNICIAN|A020|You have been assigned to appointment A020|Unread|2026-05-13T20:15:33.087920200|ASSIGNMENT
+N148|test1@gmail.com|TECHNICIAN|A018|You have been assigned to appointment A018|Unread|2026-05-13T20:15:39.615533300|ASSIGNMENT
+N150|calisehuanqing@hotmail.com|CUSTOMER|A014|Your appointment A014 has been completed.|Unread|2026-05-13T20:16:40.689491800|Appointment
+N151|test1@gmail.com|TECHNICIAN|A018|You have been assigned to appointment A018|Unread|2026-05-13T20:19:52.664522100|ASSIGNMENT
+N153|null|COUNTER||New appointment booking request created: A021|Unread|2026-05-13T20:21:01.097613700|APPOINTMENT
+N154|test1@gmail.com|TECHNICIAN|A021|You have been assigned to appointment A021|Unread|2026-05-13T20:22:13.154604200|ASSIGNMENT
+N155|customer2@gmail.com|CUSTOMER|A021|Your appointment A021 has been assigned to a technician.|Unread|2026-05-13T20:22:13.171666700|APPOINTMENT
+N156|customer2@gmail.com|CUSTOMER|A021|Your appointment A021 has been completed.|Unread|2026-05-13T20:23:51.129144100|Appointment
+N157|null|COUNTER|A021|You received new customer feedback.|Unread|2026-05-13T20:30:49.156390300|FEEDBACK
+N158|test1@gmail.com|TECHNICIAN|A021|You received new customer feedback.|Unread|2026-05-13T21:39:24.718465100|FEEDBACK
+N159|test1@gmail.com|TECHNICIAN|A021|You have been assigned to appointment A021|Unread|2026-05-13T21:40:19.716046100|ASSIGNMENT
+N160|customer2@gmail.com|CUSTOMER|A021|Your appointment A021 has been assigned to a technician.|Unread|2026-05-13T21:40:19.726370500|APPOINTMENT

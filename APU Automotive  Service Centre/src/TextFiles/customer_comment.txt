@@ -4,4 +4,5 @@ F004,A003,Counter,U22,8,good
 F005,A003,Counter,U22,7,good
 F005,A003,Technician,U10,9,good
 F006,A003,Technician,U10,9,good
-
+F008,A021,Counter,EMPTY,6,Good product
+F008,A021,Technician,U04,8,Goods

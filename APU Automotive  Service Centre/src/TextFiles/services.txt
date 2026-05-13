@@ -3,3 +3,19 @@ S001,Oil Change,Major Service,30,80.00,ACTIVE
 S002,Engine Tuning,Normal Service,60,150.00,ACTIVE
 S003,Car Maintenance,Major Service,120,120.10,ACTIVE
 S004,Car Maintenance,Normal Service,30,130.00,INACTIVE
+S005,Tire Rotation,Normal Service,30,45.00,ACTIVE
+S006,Battery Replacement,Normal Service,20,120.00,ACTIVE
+S007,Air Conditioning Service,Major Service,90,200.00,ACTIVE
+S008,Transmission Service,Major Service,120,250.00,ACTIVE
+S009,Wheel Alignment,Normal Service,45,60.00,ACTIVE
+S010,Engine Diagnostic,Normal Service,60,180.00,ACTIVE
+S011,Fluid Check,Normal Service,15,30.00,ACTIVE
+S012,Brake Pad Replacement,Normal Service,60,150.00,ACTIVE
+S013,Timing Belt Replacement,Major Service,180,350.00,ACTIVE
+S014,Suspension Service,Major Service,120,280.00,ACTIVE
+S015,Exhaust System Repair,Normal Service,90,220.00,ACTIVE
+S016,Radiator Flush,Normal Service,45,85.00,ACTIVE
+S017,Spark Plug Replacement,Normal Service,30,70.00,ACTIVE
+S018,Fuel System Cleaning,Major Service,90,190.00,ACTIVE
+S019,Clutch Replacement,Major Service,180,450.00,INACTIVE
+S020,Electrical System Check,Normal Service,60,110.00,ACTIVE

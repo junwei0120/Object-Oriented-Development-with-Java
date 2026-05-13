@@ -677,8 +677,4 @@ public class UserManagement extends JFrame {
             return "Actions";
         }
     }
-    
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new UserManagement("limjunwei0120@gmail.com").setVisible(true));
-    }
 }

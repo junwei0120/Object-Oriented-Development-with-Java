@@ -24,7 +24,7 @@ enum LoginStatus {
     FILE_ERROR
 }
 
-public class LogIn extends javax.swing.JFrame {
+public class TestLogIn extends javax.swing.JFrame {
     private ButtonGroup roleButtonGroup = new ButtonGroup();
     
     // Constants for better maintainability
@@ -34,7 +34,7 @@ public class LogIn extends javax.swing.JFrame {
     /**
      * Creates new form LogIn
      */
-    public LogIn() {
+    public TestLogIn() {
         initComponents();
         initializeRoleButtons();
         setupPasswordToggleVisibility();
@@ -388,7 +388,7 @@ public class LogIn extends javax.swing.JFrame {
                         if (get()) {
                             // Store the new verification code
                             EmailVerification.storeVerificationCode(email, newVerificationCode);
-                            JOptionPane.showMessageDialog(LogIn.this, 
+                            JOptionPane.showMessageDialog(TestLogIn.this, 
                                 "A new verification email has been sent to:\n" + email + 
                                 "\n\nPlease check your inbox and enter the verification code.",
                                 "Email Sent",
@@ -396,25 +396,25 @@ public class LogIn extends javax.swing.JFrame {
                             
                             // Show verification dialog to enter the code
                             EmailVerificationDialog verifyDialog = new EmailVerificationDialog(
-                                LogIn.this, email, newVerificationCode);
+                                TestLogIn.this, email, newVerificationCode);
                             verifyDialog.setVisible(true);
                             
                             // After verification, check if account is now ACTIVE
                             if (isAccountActive(email)) {
-                                JOptionPane.showMessageDialog(LogIn.this,
+                                JOptionPane.showMessageDialog(TestLogIn.this,
                                     "Your account has been verified successfully!\nPlease login again.",
                                     "Verification Successful",
                                     JOptionPane.INFORMATION_MESSAGE);
                                 jPasswordField1.setText("");
                             }
                         } else {
-                            JOptionPane.showMessageDialog(LogIn.this,
+                            JOptionPane.showMessageDialog(TestLogIn.this,
                                 "Failed to send verification email. Please try again later.",
                                 "Error",
                                 JOptionPane.ERROR_MESSAGE);
                         }
                     } catch (Exception ex) {
-                        JOptionPane.showMessageDialog(LogIn.this,
+                        JOptionPane.showMessageDialog(TestLogIn.this,
                             "Error sending email: " + ex.getMessage(),
                             "Error",
                             JOptionPane.ERROR_MESSAGE);
@@ -786,20 +786,21 @@ public class LogIn extends javax.swing.JFrame {
                 }
             }
         } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(LogIn.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(TestLogIn.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(LogIn.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(TestLogIn.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(LogIn.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(TestLogIn.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(LogIn.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(TestLogIn.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
+        //</editor-fold>
         //</editor-fold>
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new LogIn().setVisible(true);
+                new TestLogIn().setVisible(true);
             }
         });
     }

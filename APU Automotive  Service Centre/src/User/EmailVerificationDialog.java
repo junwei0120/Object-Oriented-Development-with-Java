@@ -109,7 +109,7 @@ public class EmailVerificationDialog extends JDialog {
                 
                 // Return to login page
                 SwingUtilities.invokeLater(() -> {
-                    new LogIn().setVisible(true);
+                    new TestLogIn().setVisible(true);
                 });
             } else {
                 JOptionPane.showMessageDialog(this, 
