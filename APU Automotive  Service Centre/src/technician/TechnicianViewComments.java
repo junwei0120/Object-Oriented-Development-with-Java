@@ -17,7 +17,7 @@ public class TechnicianViewComments extends javax.swing.JFrame {
             "src/TextFiles/appointments.txt";
 
     private final String COMMENT_FILE =
-            "src/TextFiles/StaffTechnicianFeedback.txt";
+            "src/TextFiles/customer_comment.txt";
 
     private final String USERS_FILE =
             "src/TextFiles/users.txt";
@@ -26,190 +26,132 @@ public class TechnicianViewComments extends javax.swing.JFrame {
     private String userEmail;
     private String technicianId;
 
-    public TechnicianViewComments(String email) {
+        public TechnicianViewComments(String email) {
+            this.userEmail = email;
+            initComponents();
 
-        this.userEmail = email;
+            technicianId = getTechnicianIdByEmail(userEmail);
 
-        initComponents();
+          
 
-        technicianId = getTechnicianIdByEmail(userEmail);
-
-        loadCommentTable();
-    }
-
-    // LOAD TABLE
-
-    private void loadCommentTable() {
-
-    String[] columns = {
-        "Comment ID",
-        "Appointment ID",
-        "Customer ID",
-        "Rating",
-        "Comment",
-        "Created At"
-    };
-
-    DefaultTableModel model =
-            new DefaultTableModel(columns, 0) {
-
-        @Override
-        public boolean isCellEditable(int row, int column) {
-            return false;
+            loadCommentTable();
         }
-    };
 
-    List<String> technicianAppointments =
-            getTechnicianAppointmentIds();
+        private void loadCommentTable() {
 
-    try (BufferedReader reader =
-            new BufferedReader(
-                    new FileReader(COMMENT_FILE))) {
-
-        String line;
-
-        while ((line = reader.readLine()) != null) {
-
-            String[] parts = line.split(",");
-
-            if (parts.length < 6) {
-                continue;
-            }
-
-            String commentId = parts[0];
-            String appointmentId = parts[1];
-            String rating = parts[4];
-            String comment = parts[5];
-
-            // only show technician's appointments
-            if (!technicianAppointments.contains(appointmentId)) {
-                continue;
-            }
-
-            // get customer id from appointment file
-            String customerId =
-                    getCustomerIdByAppointmentId(
-                            appointmentId);
-
-            // customer module does not save created_at
-            String createdAt = "-";
-
-            Object[] row = {
-                commentId,
-                appointmentId,
-                customerId,
-                rating,
-                comment,
-                createdAt
+            String[] columns = {
+                "Comment ID",
+                "Appointment ID",
+                "Customer ID",
+                "Rating",
+                "Comment"
             };
 
-            model.addRow(row);
-        }
+            DefaultTableModel model = new DefaultTableModel(columns, 0) {
+                @Override
+                public boolean isCellEditable(int row, int column) {
+                    return false;
+                }
+            };
 
-    } catch (Exception e) {
+            try (BufferedReader reader = new BufferedReader(new FileReader(COMMENT_FILE))) {
 
-        System.out.println(
-                "Error loading comments: "
-                + e.getMessage());
-    }
+                String line;
 
-    commentTable.setModel(model);
-}
+                while ((line = reader.readLine()) != null) {
 
-    // GET TECHNICIAN APPOINTMENTS
+                    String[] parts = line.split(",");
 
-    private List<String> getTechnicianAppointmentIds() {
+                
+                    if (parts.length != 6) {
+                        continue;
+                    }
 
-        List<String> list = new ArrayList<>();
+                    String commentId = parts[0].trim();
+                    String appointmentId = parts[1].trim();
+                    String role = parts[2].trim();
+                    String reviewedUserId = parts[3].trim();
+                    String rating = parts[4].trim();
+                    String comment = parts[5].trim();
 
-        try (BufferedReader reader =
-                new BufferedReader(
-                        new FileReader(APPOINTMENT_FILE))) {
+                    
 
-            String line;
+                    // only technician feedback
+                    if (!role.equalsIgnoreCase("Technician")) {
+                        continue;
+                    }
 
-            while ((line = reader.readLine()) != null) {
+                    // match logged-in technician
+                    if (technicianId == null || !reviewedUserId.equalsIgnoreCase(technicianId.trim())) {
+                        continue;
+                    }
 
-                String[] parts = line.split(",");
+                    String customerId = getCustomerIdByAppointmentId(appointmentId);
 
-                if (parts.length < 6) {
-                    continue;
+                    model.addRow(new Object[]{
+                        commentId,
+                        appointmentId,
+                        customerId,
+                        rating,
+                        comment
+                    });
                 }
 
-                String appointmentId = parts[0];
-                String assignedTechnician = parts[3];
-
-                if (assignedTechnician.equals(technicianId)) {
-
-                    list.add(appointmentId);
-                }
-            }
-        } catch (Exception e) {
-
-            System.out.println("Error reading appointments.");
-        }
-        return list;
-    }
-
-//    GET CUSTOMER ID
-        private String getCustomerIdByAppointmentId(
-            String appointmentId) {
-
-        try (BufferedReader reader =
-                new BufferedReader(
-                        new FileReader(APPOINTMENT_FILE))) {
-
-            String line;
-
-            while ((line = reader.readLine()) != null) {
-
-                String[] parts = line.split(",");
-
-                if (parts.length < 2) {
-                    continue;
-                }
-
-                if (parts[0].equals(appointmentId)) {
-
-                    return parts[1];
-                }
+            } catch (Exception e) {
+                System.out.println("Error loading comments: " + e.getMessage());
             }
 
-        } catch (Exception e) {
-
-            System.out.println(
-                    "Error finding customer ID.");
+            commentTable.setModel(model);
         }
 
-        return "-";
-    }
+        private String getCustomerIdByAppointmentId(String appointmentId) {
 
-    // GET TECHNICIAN ID
+            try (BufferedReader reader = new BufferedReader(new FileReader(APPOINTMENT_FILE))) {
 
-    private String getTechnicianIdByEmail(String email) {
+                String line;
 
-        try (BufferedReader reader =
-                new BufferedReader(
-                        new FileReader(USERS_FILE))) {
+                while ((line = reader.readLine()) != null) {
 
-            String line = reader.readLine();
+                    String[] parts = line.split(",");
 
-            while ((line = reader.readLine()) != null) {
+                    if (parts.length < 2) continue;
 
-                String[] parts = line.split(",");
-
-                if (parts[3].equalsIgnoreCase(email)) {
-
-                    return parts[0];
+                    if (parts[0].trim().equals(appointmentId)) {
+                        return parts[1].trim();
+                    }
                 }
+
+            } catch (Exception e) {
+                System.out.println("Error finding customer ID.");
             }
 
-        } catch (Exception e) {
-
-            System.out.println("Error finding technician ID.");
+            return "-";
         }
-        return null;
-    }
+
+        private String getTechnicianIdByEmail(String email) {
+
+            try (BufferedReader reader = new BufferedReader(new FileReader(USERS_FILE))) {
+
+                String line;
+
+                while ((line = reader.readLine()) != null) {
+
+                    String[] parts = line.split(",");
+
+                    if (parts.length >= 4) {
+
+                        if (parts[3].trim().equalsIgnoreCase(email)) {
+                            return parts[0].trim();
+                        }
+                    }
+                }
+
+            } catch (Exception e) {
+                System.out.println("Error finding technician ID.");
+            }
+
+            return null;
+        }
 
     
 
