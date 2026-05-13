@@ -49,28 +49,35 @@ public class TechnicianAppointments extends javax.swing.JFrame {
             String line;
 
             while ((line = reader.readLine()) != null) {
+
                 String[] parts = line.split(",");
 
-                if (parts.length < 6) {
+                // check FIRST
+                if (parts.length < 9) {
                     continue;
                 }
+
 
                 String assignedTechnicianId = parts[3];
 
                 if (!assignedTechnicianId.equals(technicianId)) {
                     continue;
                 }
-                
+
                 if (parts[6].equalsIgnoreCase("Completed")) {
                     continue;
                 }
 
+                String serviceDisplay =
+                        parts[2] + " - "
+                        + getServiceNameById(parts[2]);
+
                 Object[] row = {
-                    parts[0],
-                    parts[1],
-                    parts[2],
-                    parts[4],
-                    parts[5]
+                    parts[0],        // Appointment ID
+                    parts[1],        // Customer ID
+                    serviceDisplay,  // Service ID + Name
+                    parts[5],        // Date
+                    parts[6]         // Status
                 };
 
                 model.addRow(row);
@@ -82,6 +89,33 @@ public class TechnicianAppointments extends javax.swing.JFrame {
         appointmentTable.setModel(model);
     }
 
+        private String getServiceNameById(String serviceId) {
+
+        try (BufferedReader reader = new BufferedReader(
+                new FileReader("src/TextFiles/services.txt"))) {
+
+            String line;
+
+            reader.readLine(); // skip header
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] parts = line.split(",");
+
+                if (parts[0].equals(serviceId)) {
+
+                    return parts[1];
+                }
+            }
+
+        } catch (Exception e) {
+
+            System.out.println("Error loading service name.");
+        }
+
+        return "Unknown";
+    }
+    
     private String getTechnicianIdByEmail(String email) {
         try (BufferedReader reader = new BufferedReader(new FileReader(USERS_FILE))) {
             String line = reader.readLine(); 
@@ -306,7 +340,7 @@ private void updateAppointmentStatus(
 
             String[] parts = line.split(",");
 
-            if (parts.length <6) {
+            if (parts.length <7) {
                 continue;
             }
 
@@ -319,20 +353,17 @@ private void updateAppointmentStatus(
                         .ofPattern("yyyy-MM-dd HH:mm")
                     );
 
-            String createdAt = "";
-
-            if (parts.length >= 7) {
-                createdAt = parts[6];
-            }
+           
 
             line =
                 parts[0] + "," +   // appointmentId
                 parts[1] + "," +   // customerId
                 parts[2] + "," +   // serviceId
-                parts[3] + "," +   // technicianId
-                parts[4] + "," +   // serviceDate
-                "Completed" + "," +// NEW status replaces old status
-                parts[6] + "," +   // createdAt
+                parts[3] + "," +   // technicianID
+                parts[4] + "," +   // counterID
+                parts[5] + "," +   // serviceDate
+                "Completed" + "," +// status
+                parts[7] + "," +   // createdAt
                 completedDateTime; // updatedAt
 
             saveFeedback(

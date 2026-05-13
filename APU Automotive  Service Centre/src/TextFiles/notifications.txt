@@ -140,3 +140,4 @@ N137|ngkinshum@gmail.com|COUNTER|A003|You received new customer feedback.|Unread
 N138|technician2@gmail.com|TECHNICIAN|A003|You received new customer feedback.|Unread|2026-05-11T17:21:59.919768600|FEEDBACK
 N139|null|COUNTER||New appointment booking request created: A018|Unread|2026-05-13T04:16:21.143085700|APPOINTMENT
 N140|null|COUNTER||New appointment booking request created: A019|Unread|2026-05-13T04:44:21.776700600|APPOINTMENT
+N141|mysteriousnks@gmail.com|CUSTOMER|A019|Your appointment A019 has been completed.|Unread|2026-05-13T11:52:50.153799400|Appointment
