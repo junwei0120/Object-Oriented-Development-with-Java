@@ -53,7 +53,7 @@ public class CustomerPayment extends javax.swing.JFrame {
             String appointmentStatus = parts[6]; // ✅ 正确
 
             // 🔥 only completed appointment
-            if (!"Unpaid".equalsIgnoreCase(appointmentStatus.trim())) {
+            if (!"Completed".equalsIgnoreCase(appointmentStatus.trim())) {
                 continue;
             }
 
@@ -205,7 +205,7 @@ public class CustomerPayment extends javax.swing.JFrame {
                 if (parts.length >= 9 && parts[0].equals(appointmentId)) {
 
                     // 🔥 改 status
-                    parts[6] = "Pending";
+                    parts[6] = "Payment Pending";
 
                     // 🔥 更新 updatedAt（可选）
                     parts[8] = java.time.LocalDateTime.now()
@@ -338,7 +338,7 @@ public class CustomerPayment extends javax.swing.JFrame {
         String status = jTable1.getValueAt(selectedRow, 3).toString();
 
         // 🔥 防重复
-        if (!"Unpaid".equalsIgnoreCase(status)) {
+        if (!"Completed".equalsIgnoreCase(status)) {
             JOptionPane.showMessageDialog(this, "Already paid or pending.");
             return;
         }

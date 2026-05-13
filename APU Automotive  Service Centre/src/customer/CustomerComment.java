@@ -67,7 +67,7 @@ public class CustomerComment extends javax.swing.JFrame {
 
             // 🔥 加 currentUserId
             out.println(feedbackId + "," + appointmentId + "," + targetRole + ","
-                    + targetId + "," + rating + "," + comment + "," + currentUserId);
+                    + targetId + "," + rating + "," + comment);
 
             return true;
 
@@ -132,7 +132,11 @@ public class CustomerComment extends javax.swing.JFrame {
 
             while ((line = reader.readLine()) != null) {
 
-                String[] parts = line.split(",");
+                String[] parts = line.split(",", 6);
+
+                if (parts.length < 6) {
+                    continue;
+                }
 
                 String feedbackId = parts[0];
                 String appointmentId = parts[1];
@@ -140,10 +144,11 @@ public class CustomerComment extends javax.swing.JFrame {
                 String targetId = parts[3];
                 String rating = parts[4];
                 String comment = parts[5];
-                String customerId = parts[6]; // 🔥 新增
 
-                // ✅ 只显示当前用户的 feedback
-                if (!customerId.equals(currentUserId)) {
+                // 🔥 用 appointment 查 customer
+                String appointmentCustomerId = getCustomerIdByAppointment(appointmentId);
+
+                if (!appointmentCustomerId.equals(currentUserId)) {
                     continue;
                 }
 
@@ -283,6 +288,38 @@ public class CustomerComment extends javax.swing.JFrame {
         }
 
         return false;
+    }
+    
+    private String getCustomerIdByAppointment(String appointmentId) {
+
+        try (BufferedReader reader
+                = new BufferedReader(new FileReader("src/TextFiles/appointments.txt"))) {
+
+            String line;
+
+            // 如果你有 header → 开这行
+            reader.readLine();
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] parts = line.split(",", -1);
+
+                // 🔥 防止数据不完整 crash
+                if (parts.length < 2) {
+                    continue;
+                }
+
+                // 🔥 appointmentId match
+                if (parts[0].trim().equals(appointmentId.trim())) {
+                    return parts[1].trim(); // customerId
+                }
+            }
+
+        } catch (Exception e) {
+            System.out.println("Error finding customer ID from appointment.");
+        }
+
+        return null;
     }
     
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
