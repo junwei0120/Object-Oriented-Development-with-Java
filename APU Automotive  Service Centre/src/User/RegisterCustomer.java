@@ -363,10 +363,12 @@ public class RegisterCustomer extends javax.swing.JFrame {
     private void togglePasswordVisibility(boolean show) {
         if (show) {
             jPasswordField1.setEchoChar((char) 0); // Show plain text
+            jPasswordField2.setEchoChar((char) 0); // Show plain text
             jLabel10.setVisible(false);
             jLabel11.setVisible(true);
         } else {
             jPasswordField1.setEchoChar('*'); // Hide password
+            jPasswordField2.setEchoChar('*'); // Hide password
             jLabel10.setVisible(true);
             jLabel11.setVisible(false);
         }

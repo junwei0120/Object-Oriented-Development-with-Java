@@ -4,67 +4,39 @@ import java.util.Properties;
 import java.util.UUID;
 import javax.mail.*;
 import javax.mail.internet.*;
-import java.util.Properties;
-
 
 /**
- * EmailService handles sending verification emails
+ * Email Configuration - separate config object
  */
-public class EmailService {
+class EmailConfig {
+    private final String smtpHost;
+    private final String smtpPort;
+    private final String fromEmail;
+    private final String fromPassword;
     
-    // Email configuration - Update with your email settings
-    private static final String SMTP_HOST = "smtp.gmail.com";
-    private static final String SMTP_PORT = "587";
-    private static final String FROM_EMAIL = "limjunwei0120@gmail.com"; // 
-    private static final String FROM_PASSWORD = "zsgz oyjt dmem cbnq"; // (use App Password for Gmail)
-    
-    /**
-     * Send verification email with activation link
-     * @param toEmail Recipient email address
-     * @param username User's name
-     * @param verificationCode Unique verification code
-     * @return true if email sent successfully
-     */
-    public static boolean sendVerificationEmail(String toEmail, String username, String verificationCode) {
-        
-        Properties props = new Properties();
-        props.put("mail.smtp.auth", "true");
-        props.put("mail.smtp.starttls.enable", "true");
-        props.put("mail.smtp.host", SMTP_HOST);
-        props.put("mail.smtp.port", SMTP_PORT);
-        props.put("mail.smtp.ssl.trust", SMTP_HOST);
-        
-        Session session = Session.getInstance(props, new Authenticator() {
-            @Override
-            protected PasswordAuthentication getPasswordAuthentication() {
-                return new PasswordAuthentication(FROM_EMAIL, FROM_PASSWORD);
-            }
-        });
-        
-        try {
-            Message message = new MimeMessage(session);
-            message.setFrom(new InternetAddress(FROM_EMAIL));
-            message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail));
-            message.setSubject("Verify Your Account - APU Automotive Service Center");
-            
-            // HTML email content
-            String htmlContent = generateVerificationEmailContent(username, verificationCode);
-            message.setContent(htmlContent, "text/html; charset=utf-8");
-            
-            Transport.send(message);
-            return true;
-            
-        } catch (MessagingException e) {
-            System.err.println("Failed to send email: " + e.getMessage());
-            e.printStackTrace();
-            return false;
-        }
+    public EmailConfig(String smtpHost, String smtpPort, String fromEmail, String fromPassword) {
+        this.smtpHost = smtpHost;
+        this.smtpPort = smtpPort;
+        this.fromEmail = fromEmail;
+        this.fromPassword = fromPassword;
     }
     
-    /**
-     * Generate HTML content for verification email
-     */
-    private static String generateVerificationEmailContent(String username, String verificationCode) {
+    public String getSmtpHost() { return smtpHost; }
+    public String getSmtpPort() { return smtpPort; }
+    public String getFromEmail() { return fromEmail; }
+    public String getFromPassword() { return fromPassword; }
+    
+    public static EmailConfig defaultGmailConfig(String email, String password) {
+        return new EmailConfig("smtp.gmail.com", "587", email, password);
+    }
+}
+
+/**
+ * Email Content Generator - separate content generation
+ */
+class EmailContentGenerator {
+    
+    public String generateVerificationEmail(String username, String verificationCode) {
         return String.format(
             "<!DOCTYPE html>" +
             "<html>" +
@@ -74,11 +46,9 @@ public class EmailService {
             ".container { max-width: 600px; margin: 0 auto; padding: 20px; }" +
             ".header { background-color: #2c3e50; color: white; padding: 20px; text-align: center; }" +
             ".content { padding: 20px; background-color: #f9f9f9; }" +
-            ".button { display: inline-block; padding: 12px 24px; background-color: #3498db; " +
-            "color: white; text-decoration: none; border-radius: 5px; margin: 20px 0; }" +
-            ".footer { font-size: 12px; text-align: center; color: #777; margin-top: 20px; }" +
             ".code { font-size: 24px; font-weight: bold; color: #2c3e50; text-align: center; " +
             "padding: 15px; background-color: #ecf0f1; border-radius: 5px; letter-spacing: 5px; }" +
+            ".footer { font-size: 12px; text-align: center; color: #777; margin-top: 20px; }" +
             "</style>" +
             "</head>" +
             "<body>" +
@@ -101,14 +71,130 @@ public class EmailService {
             "</div>" +
             "</body>" +
             "</html>",
-            username, verificationCode, verificationCode
+            username, verificationCode
         );
+    }
+}
+
+/**
+ * Email Session Factory - separate session creation
+ */
+class EmailSessionFactory {
+    private final EmailConfig config;
+    
+    public EmailSessionFactory(EmailConfig config) {
+        this.config = config;
+    }
+    
+    public Session createSession() {
+        Properties props = new Properties();
+        props.put("mail.smtp.auth", "true");
+        props.put("mail.smtp.starttls.enable", "true");
+        props.put("mail.smtp.host", config.getSmtpHost());
+        props.put("mail.smtp.port", config.getSmtpPort());
+        props.put("mail.smtp.ssl.trust", config.getSmtpHost());
+        
+        return Session.getInstance(props, new Authenticator() {
+            @Override
+            protected PasswordAuthentication getPasswordAuthentication() {
+                return new PasswordAuthentication(config.getFromEmail(), config.getFromPassword());
+            }
+        });
+    }
+}
+
+/**
+ * Email Sender - handles actual sending
+ */
+class EmailSender {
+    private final EmailConfig config;
+    private final EmailSessionFactory sessionFactory;
+    private final EmailContentGenerator contentGenerator;
+    
+    public EmailSender(EmailConfig config, EmailSessionFactory sessionFactory, 
+                       EmailContentGenerator contentGenerator) {
+        this.config = config;
+        this.sessionFactory = sessionFactory;
+        this.contentGenerator = contentGenerator;
+    }
+    
+    public boolean sendEmail(String toEmail, String subject, String content) {
+        try {
+            Session session = sessionFactory.createSession();
+            Message message = new MimeMessage(session);
+            message.setFrom(new InternetAddress(config.getFromEmail()));
+            message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail));
+            message.setSubject(subject);
+            message.setContent(content, "text/html; charset=utf-8");
+            
+            Transport.send(message);
+            return true;
+        } catch (MessagingException e) {
+            System.err.println("Failed to send email: " + e.getMessage());
+            e.printStackTrace();
+            return false;
+        }
+    }
+}
+
+/**
+ * Verification Code Generator
+ */
+class VerificationCodeGenerator {
+    public String generateCode() {
+        return UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+    }
+}
+
+/**
+ * Main EmailService - maintains SAME public interface for backward compatibility
+ * Uses aggregation internally
+ */
+public class EmailService {
+    // Static instance for backward compatibility (singleton pattern)
+    private static EmailService instance;
+    
+    private final EmailSender emailSender;
+    private final VerificationCodeGenerator codeGenerator;
+    private final EmailContentGenerator contentGenerator;
+    
+    // Private constructor for singleton
+    private EmailService(EmailSender emailSender, VerificationCodeGenerator codeGenerator, 
+                        EmailContentGenerator contentGenerator) {
+        this.emailSender = emailSender;
+        this.codeGenerator = codeGenerator;
+        this.contentGenerator = contentGenerator;
+    }
+    
+    // Initialize default instance
+    static {
+        // Your Gmail credentials
+        EmailConfig config = EmailConfig.defaultGmailConfig(
+            "limjunwei0120@gmail.com", 
+            "zsgz oyjt dmem cbnq"
+        );
+        EmailSessionFactory sessionFactory = new EmailSessionFactory(config);
+        EmailContentGenerator contentGenerator = new EmailContentGenerator();
+        EmailSender emailSender = new EmailSender(config, sessionFactory, contentGenerator);
+        VerificationCodeGenerator codeGenerator = new VerificationCodeGenerator();
+        
+        instance = new EmailService(emailSender, codeGenerator, contentGenerator);
     }
     
     /**
-     * Generate unique verification code
+     * Send verification email - SAME method signature as your original code
+     * This ensures ALL your existing code continues to work!
+     */
+    public static boolean sendVerificationEmail(String toEmail, String username, String verificationCode) {
+        String emailContent = instance.contentGenerator.generateVerificationEmail(username, verificationCode);
+        String subject = "Verify Your Account - APU Automotive Service Center";
+        return instance.emailSender.sendEmail(toEmail, subject, emailContent);
+    }
+    
+    /**
+     * Generate unique verification code - SAME method signature
      */
     public static String generateVerificationCode() {
-        return UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+        return instance.codeGenerator.generateCode();
     }
 }
