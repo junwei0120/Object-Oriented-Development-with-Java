@@ -1,0 +1,16 @@
+========== RECEIPT ==========
+
+Receipt ID: R002
+Payment ID: P005
+Appointment ID: A003
+
+Customer ID: U21
+Customer Name: NKS
+Service: Oil Change
+Amount Paid: RM80.0
+
+Processed By: ngkinshum@gmail.com
+Payment Date: 2026-05-14 23:43
+Status: Completed
+
+=============================

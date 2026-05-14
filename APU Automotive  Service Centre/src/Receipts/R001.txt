@@ -1,0 +1,16 @@
+========== RECEIPT ==========
+
+Receipt ID: R001
+Payment ID: P008
+Appointment ID: A023
+
+Customer ID: U29
+Customer Name: CUSTOMER
+Service: Electrical System Check
+Amount Paid: RM110.0
+
+Processed By: counter@gmail.com
+Payment Date: 2026-05-14 23:41
+Status: Completed
+
+=============================

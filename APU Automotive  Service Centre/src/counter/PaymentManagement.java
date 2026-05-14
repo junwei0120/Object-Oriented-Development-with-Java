@@ -23,13 +23,18 @@ public class PaymentManagement extends javax.swing.JFrame {
     }
     
     private void loadTable() {
-
         String[] columnNames = {
-            "Payment ID", "Appointment", "Amount", "Date", "Status"
+            "Payment ID",
+            "Appointment ID",
+            "Customer ID",
+            "Status",
+            "Amount",
+            "Payment Date"
         };
 
         javax.swing.table.DefaultTableModel model =
             new javax.swing.table.DefaultTableModel(columnNames, 0) {
+
                 @Override
                 public boolean isCellEditable(int row, int column) {
                     return false;
@@ -37,20 +42,30 @@ public class PaymentManagement extends javax.swing.JFrame {
             };
 
         try (java.io.BufferedReader reader =
-                new java.io.BufferedReader(new java.io.FileReader(FILE_PATH))) {
+                new java.io.BufferedReader(
+                        new java.io.FileReader(FILE_PATH))) {
 
             String line;
 
             while ((line = reader.readLine()) != null) {
 
+                if (line.trim().isEmpty()) {
+                    continue;
+                }
+
                 String[] parts = line.split(",");
 
+                if (parts.length < 6) {
+                    continue;
+                }
+
                 Object[] row = {
-                    parts[0],
-                    parts[1],
-                    parts[2],
-                    parts[4],
-                    parts[5]
+                    parts[0], // Payment ID
+                    parts[1], // Appointment ID
+                    parts[2], // Customer ID
+                    parts[3], // Status
+                    parts[4], // Amount
+                    parts[5]  // Payment Date
                 };
 
                 model.addRow(row);
@@ -62,6 +77,7 @@ public class PaymentManagement extends javax.swing.JFrame {
 
         paymentTable.setModel(model);
     }
+        
     
     private int getSelectedRow() {
 
@@ -73,7 +89,236 @@ public class PaymentManagement extends javax.swing.JFrame {
 
             return row;
         }
-        private String getCustomerEmailByAppointment(String appointmentId) {
+    
+    private String generateReceiptId() {
+
+        java.io.File folder =
+                new java.io.File("src/Receipts");
+
+        int max = 0;
+
+        java.io.File[] files = folder.listFiles();
+
+        if (files != null) {
+
+            for (java.io.File file : files) {
+
+                String name = file.getName();
+
+                if (name.startsWith("R")
+                        && name.endsWith(".txt")) {
+
+                    try {
+
+                        int num =
+                                Integer.parseInt(
+                                        name.substring(1, 4)
+                                );
+
+                        if (num > max) {
+                            max = num;
+                        }
+
+                    } catch (Exception e) {
+                    }
+                }
+            }
+        }
+
+        return String.format("R%03d", max + 1);
+    }
+    
+    private String getCustomerName(String customerId) {
+
+        try (java.io.BufferedReader reader =
+                new java.io.BufferedReader(
+                        new java.io.FileReader(
+                                "src/TextFiles/users.txt"))) {
+
+            String line;
+
+            reader.readLine();
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] parts = line.split(",");
+
+                if (parts.length < 8) {
+                    continue;
+                }
+
+                if (parts[0].equals(customerId)) {
+
+                    return parts[1];
+                }
+            }
+
+        } catch (Exception e) {
+
+            System.out.println("Error finding customer.");
+        }
+
+        return customerId;
+    }
+    
+    private String getServiceNameByAppointment(String appointmentId) {
+
+        String serviceId = "";
+
+        // Get service ID from appointment
+        try (java.io.BufferedReader reader =
+                new java.io.BufferedReader(
+                        new java.io.FileReader(
+                                "src/TextFiles/appointments.txt"))) {
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] parts = line.split(",");
+
+                if (parts.length < 9) {
+                    continue;
+                }
+
+                if (parts[0].equals(appointmentId)) {
+
+                    serviceId = parts[2];
+                    break;
+                }
+            }
+
+        } catch (Exception e) {
+
+            System.out.println("Error finding service ID.");
+        }
+
+        // Convert service ID into service name
+        try (java.io.BufferedReader reader =
+                new java.io.BufferedReader(
+                        new java.io.FileReader(
+                                "src/TextFiles/services.txt"))) {
+
+            String line;
+
+            reader.readLine();
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] parts = line.split(",");
+
+                if (parts.length < 2) {
+                    continue;
+                }
+
+                if (parts[0].equals(serviceId)) {
+
+                    return parts[1];
+                }
+            }
+
+        } catch (Exception e) {
+
+            System.out.println("Error finding service.");
+        }
+
+        return serviceId;
+    }
+    
+    private void generateReceipt(
+            String paymentId,
+            String appointmentId,
+            String customerId,
+            String amount,
+            String paymentDate) {
+
+        String receiptId = generateReceiptId();
+
+        String customerName =
+                getCustomerName(customerId);
+
+        String serviceName =
+                getServiceNameByAppointment(
+                        appointmentId
+                );
+
+        String filePath =
+                "src/Receipts/"
+                + receiptId
+                + ".txt";
+
+        try (java.io.BufferedWriter writer =
+                new java.io.BufferedWriter(
+                        new java.io.FileWriter(filePath))) {
+
+            writer.write(
+                    "========== RECEIPT =========="
+            );
+            writer.newLine();
+            writer.newLine();
+
+            writer.write("Receipt ID: " + receiptId);
+            writer.newLine();
+
+            writer.write("Payment ID: " + paymentId);
+            writer.newLine();
+
+            writer.write(
+                    "Appointment ID: " + appointmentId
+            );
+            writer.newLine();
+            writer.newLine();
+
+            writer.write(
+                    "Customer ID: " + customerId
+            );
+            writer.newLine();
+
+            writer.write(
+                    "Customer Name: " + customerName
+            );
+            writer.newLine();
+
+            writer.write(
+                    "Service: " + serviceName
+            );
+            writer.newLine();
+
+            writer.write(
+                    "Amount Paid: RM" + amount
+            );
+            writer.newLine();
+            writer.newLine();
+
+            writer.write(
+                    "Processed By: " + userEmail
+            );
+            writer.newLine();
+
+            writer.write(
+                    "Payment Date: " + paymentDate
+            );
+            writer.newLine();
+
+            writer.write(
+                    "Status: Completed"
+            );
+            writer.newLine();
+            writer.newLine();
+
+            writer.write(
+                    "============================="
+            );
+
+        } catch (Exception e) {
+
+            System.out.println(
+                    "Error generating receipt."
+            );
+        }
+    }
+    
+    private String getCustomerEmailByAppointment(String appointmentId) {
 
         try (java.io.BufferedReader reader =
                 new java.io.BufferedReader(new java.io.FileReader("src/TextFiles/appointments.txt"))) {
@@ -215,7 +460,9 @@ public class PaymentManagement extends javax.swing.JFrame {
 
     String paymentId = paymentTable.getValueAt(row, 0).toString();
     String appointmentId = paymentTable.getValueAt(row, 1).toString();
-    String status = paymentTable.getValueAt(row, 4).toString();
+    String customerId = paymentTable.getValueAt(row, 2).toString();
+    String status = paymentTable.getValueAt(row, 3).toString();
+    String amount = paymentTable.getValueAt(row, 4).toString();
 
     // ❌ already completed
     if (status.equalsIgnoreCase("Completed")) {
@@ -237,8 +484,9 @@ public class PaymentManagement extends javax.swing.JFrame {
 
             if (parts[0].equals(paymentId)) {
 
-                parts[5] = "Completed";
-                parts[4] = java.time.LocalDateTime.now().toString();
+                parts[3] = "Completed";
+
+                parts[5] = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
 
                 line = String.join(",", parts);
             }
@@ -263,10 +511,10 @@ public class PaymentManagement extends javax.swing.JFrame {
         System.out.println("Error saving payment.");
     }
 
-    // 🔥 GET CUSTOMER EMAIL FROM APPOINTMENT
+    //  GET CUSTOMER EMAIL FROM APPOINTMENT
     String customerEmail = getCustomerEmailByAppointment(appointmentId);
 
-    // 🔥 SEND PAYMENT NOTIFICATION
+    //  SEND PAYMENT NOTIFICATION
     Notification.NotificationService service = new Notification.NotificationService();
 
     service.sendToUser(
@@ -275,6 +523,18 @@ public class PaymentManagement extends javax.swing.JFrame {
             appointmentId,
             "Your payment for appointment " + appointmentId + " has been completed.",
             "PAYMENT"
+    );
+    
+    generateReceipt(
+            paymentId,
+            appointmentId,
+            customerId,
+            amount,
+            java.time.LocalDateTime.now()
+            .format(
+                java.time.format.DateTimeFormatter
+                .ofPattern("yyyy-MM-dd HH:mm")
+            )
     );
 
     javax.swing.JOptionPane.showMessageDialog(this, "Payment processed.");

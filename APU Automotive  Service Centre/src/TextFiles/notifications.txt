@@ -195,3 +195,7 @@ N196|junweilim0120@gmail.com|CUSTOMER|A029|A new appointment A029 has been creat
 N197|technician3@gmail.com|TECHNICIAN|A029|You have been assigned to appointment A029|Unread|2026-05-14T23:05:55.653274900|ASSIGNMENT
 N198|junweilim0120@gmail.com|CUSTOMER|A029|Your appointment A029 has been assigned to a technician.|Unread|2026-05-14T23:05:55.656275700|APPOINTMENT
 N199|mysteriousnks@gmail.com|CUSTOMER|A030|A new appointment A030 has been created.|Unread|2026-05-14T23:06:08.939952100|APPOINTMENT
+N200|customer4@gmail.com|CUSTOMER|A025|Your payment for appointment A025 has been completed.|Unread|2026-05-14T23:23:29.863852900|PAYMENT
+N201|customer4@gmail.com|CUSTOMER|A024|Your payment for appointment A024 has been completed.|Unread|2026-05-14T23:23:41.183410300|PAYMENT
+N202|customer4@gmail.com|CUSTOMER|A023|Your payment for appointment A023 has been completed.|Unread|2026-05-14T23:41:46.561469400|PAYMENT
+N203|mysteriousnks@gmail.com|CUSTOMER|A003|Your payment for appointment A003 has been completed.|Unread|2026-05-14T23:43:20.625777500|PAYMENT

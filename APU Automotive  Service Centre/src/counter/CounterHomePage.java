@@ -190,7 +190,7 @@ public class CounterHomePage extends javax.swing.JFrame implements Notification.
     // =========================
     public static void main(String args[]) {
     java.awt.EventQueue.invokeLater(() -> {
-        new CounterHomePage("counter@gmail.com").setVisible(true);
+        new CounterHomePage("ngkinshum@gmail.com").setVisible(true);
     });
 }
 

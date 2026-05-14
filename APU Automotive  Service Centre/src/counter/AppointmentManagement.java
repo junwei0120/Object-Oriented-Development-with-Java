@@ -29,6 +29,9 @@ public class AppointmentManagement extends javax.swing.JFrame {
         ((javax.swing.JSpinner.DefaultEditor) dateSpinner.getEditor())
             .getTextField()
             .setEditable(false);
+        dateSpinner.setPreferredSize(
+                    new java.awt.Dimension(160, 30)
+            );
         loadTable();
         loadTechnicians();
         loadCustomers();
