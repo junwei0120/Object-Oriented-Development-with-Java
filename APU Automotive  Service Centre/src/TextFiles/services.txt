@@ -19,3 +19,4 @@ S017,Spark Plug Replacement,Normal Service,30,70.00,ACTIVE
 S018,Fuel System Cleaning,Major Service,90,190.00,ACTIVE
 S019,Clutch Replacement,Major Service,180,450.00,INACTIVE
 S020,Electrical System Check,Normal Service,60,110.00,ACTIVE
+S021,Oil Change2,Normal Service,40,150,INACTIVE

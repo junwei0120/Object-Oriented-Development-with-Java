@@ -156,3 +156,20 @@ N157|null|COUNTER|A021|You received new customer feedback.|Unread|2026-05-13T20:
 N158|test1@gmail.com|TECHNICIAN|A021|You received new customer feedback.|Unread|2026-05-13T21:39:24.718465100|FEEDBACK
 N159|test1@gmail.com|TECHNICIAN|A021|You have been assigned to appointment A021|Unread|2026-05-13T21:40:19.716046100|ASSIGNMENT
 N160|customer2@gmail.com|CUSTOMER|A021|Your appointment A021 has been assigned to a technician.|Unread|2026-05-13T21:40:19.726370500|APPOINTMENT
+N161|null|COUNTER||New appointment booking request created: A022|Unread|2026-05-14T17:49:38.485534300|APPOINTMENT
+N162|null|COUNTER||New appointment booking request created: A023|Unread|2026-05-14T17:57:21.633517800|APPOINTMENT
+N163|null|COUNTER||New appointment booking request created: A024|Unread|2026-05-14T17:57:30.120307500|APPOINTMENT
+N164|null|COUNTER||New appointment booking request created: A025|Unread|2026-05-14T17:57:36.233067900|APPOINTMENT
+N165|null|COUNTER||New appointment booking request created: A026|Unread|2026-05-14T17:57:44.953381100|APPOINTMENT
+N166|technician2@gmail.com|TECHNICIAN|A023|You have been assigned to appointment A023|Unread|2026-05-14T17:59:16.153886900|ASSIGNMENT
+N167|customer4@gmail.com|CUSTOMER|A023|Your appointment A023 has been assigned to a technician.|Unread|2026-05-14T17:59:16.163916400|APPOINTMENT
+N168|technician2@gmail.com|TECHNICIAN|A024|You have been assigned to appointment A024|Unread|2026-05-14T17:59:32.080586200|ASSIGNMENT
+N169|customer4@gmail.com|CUSTOMER|A024|Your appointment A024 has been assigned to a technician.|Unread|2026-05-14T17:59:32.088230300|APPOINTMENT
+N170|technician2@gmail.com|TECHNICIAN|A025|You have been assigned to appointment A025|Unread|2026-05-14T17:59:35.208335700|ASSIGNMENT
+N171|customer4@gmail.com|CUSTOMER|A025|Your appointment A025 has been assigned to a technician.|Unread|2026-05-14T17:59:35.216321500|APPOINTMENT
+N172|technician2@gmail.com|TECHNICIAN|A026|You have been assigned to appointment A026|Unread|2026-05-14T17:59:37.377014800|ASSIGNMENT
+N173|customer4@gmail.com|CUSTOMER|A026|Your appointment A026 has been assigned to a technician.|Unread|2026-05-14T17:59:37.384336900|APPOINTMENT
+N174|customer4@gmail.com|CUSTOMER|A023|Your appointment A023 has been completed.|Unread|2026-05-14T18:01:48.300404200|Appointment
+N175|customer4@gmail.com|CUSTOMER|A024|Your appointment A024 has been completed.|Unread|2026-05-14T18:01:57.306353300|Appointment
+N176|customer4@gmail.com|CUSTOMER|A025|Your appointment A025 has been completed.|Unread|2026-05-14T18:02:10.435216500|Appointment
+N177|customer4@gmail.com|CUSTOMER|A026|Your appointment A026 has been completed.|Unread|2026-05-14T18:02:17.018077|Appointment

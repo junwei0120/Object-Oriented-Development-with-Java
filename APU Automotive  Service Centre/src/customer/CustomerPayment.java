@@ -27,10 +27,13 @@ public class CustomerPayment extends javax.swing.JFrame {
         loadCompletedAppointments();
     }
     
-    private List<String[]> getCustomerCompletedAppointments(String email) {
+private List<String[]> getCustomerCompletedAppointments(String email) {
 
     List<String[]> list = new ArrayList<>();
     String userId = getUserIdByEmail(email);
+    
+    // Get all paid appointment IDs from payment file
+    List<String> paidAppointmentIds = getPaidAppointmentIds();
 
     try (BufferedReader reader =
             new BufferedReader(new FileReader("src/TextFiles/appointments.txt"))) {
@@ -56,6 +59,11 @@ public class CustomerPayment extends javax.swing.JFrame {
             if (!"Completed".equalsIgnoreCase(appointmentStatus.trim())) {
                 continue;
             }
+            
+            // 🔥 Skip if already paid (exists in payment file)
+            if (paidAppointmentIds.contains(appointmentId)) {
+                continue;
+            }
 
             // 🔥 only current user
             if (!customerId.equals(userId.trim())) {
@@ -78,7 +86,37 @@ public class CustomerPayment extends javax.swing.JFrame {
 
     return list;
 }
+
+// Add this helper method to get all paid appointment IDs
+private List<String> getPaidAppointmentIds() {
+    List<String> paidIds = new ArrayList<>();
     
+    try (BufferedReader reader = 
+            new BufferedReader(new FileReader("src/TextFiles/payments.txt"))) {
+        
+        String line;
+        
+        while ((line = reader.readLine()) != null) {
+            
+            if (line.trim().isEmpty()) {
+                continue;
+            }
+            
+            String[] parts = line.split(",");
+            
+            if (parts.length >= 2) {
+                String appointmentId = parts[1].trim();
+                paidIds.add(appointmentId);
+            }
+        }
+        
+    } catch (Exception e) {
+        System.out.println("Error reading payments file.");
+    }
+    
+    return paidIds;
+}
+
     private String getServiceNameById(String serviceId) {
 
     try (BufferedReader reader =
@@ -189,52 +227,6 @@ public class CustomerPayment extends javax.swing.JFrame {
         return 0.0;
     }
     
-    private void updateAppointmentStatus(String appointmentId) {
-
-        String filePath = "src/TextFiles/appointments.txt";
-        List<String> lines = new ArrayList<>();
-
-        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
-
-            String line;
-
-            while ((line = reader.readLine()) != null) {
-
-                String[] parts = line.split(",", -1);
-
-                if (parts.length >= 9 && parts[0].equals(appointmentId)) {
-
-                    // 🔥 改 status
-                    parts[6] = "Payment Pending";
-
-                    // 🔥 更新 updatedAt（可选）
-                    parts[8] = java.time.LocalDateTime.now()
-                            .format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
-
-                    line = String.join(",", parts);
-                }
-
-                lines.add(line);
-            }
-
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Read error.");
-            return;
-        }
-
-        // 🔥 覆盖写回
-        try (java.io.BufferedWriter writer
-                = new java.io.BufferedWriter(new java.io.FileWriter(filePath))) {
-
-            for (String l : lines) {
-                writer.write(l);
-                writer.newLine();
-            }
-
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Write error.");
-        }
-    }
 
     
     /**
@@ -358,8 +350,6 @@ public class CustomerPayment extends javax.swing.JFrame {
         double price = Double.parseDouble(jTable1.getValueAt(selectedRow, 2).toString());
         savePayment(appointmentId, price);
 
-        // 🔥 更新 status
-        updateAppointmentStatus(appointmentId);
 
         JOptionPane.showMessageDialog(this, "Payment submitted!");
 
