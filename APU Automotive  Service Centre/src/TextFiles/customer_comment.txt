@@ -6,3 +6,4 @@ F005,A003,Technician,U10,9,good
 F006,A003,Technician,U10,9,good
 F008,A021,Counter,EMPTY,6,Good product
 F008,A021,Technician,U04,8,Goods
+F009,A023,Counter,U06,4,asdf

@@ -125,35 +125,48 @@ public class CustomerComment extends javax.swing.JFrame {
         javax.swing.table.DefaultTableModel model
                 = new javax.swing.table.DefaultTableModel(columns, 0);
 
-        try (BufferedReader reader
-                = new BufferedReader(new FileReader("src/TextFiles/customer_comment.txt"))) {
+        try (BufferedReader reader =
+                new BufferedReader(
+                        new FileReader("src/TextFiles/customer_comment.txt"))) {
 
             String line;
 
             while ((line = reader.readLine()) != null) {
 
+                // skip empty lines
+                if (line.trim().isEmpty()) {
+                    continue;
+                }
+
                 String[] parts = line.split(",", 6);
 
+                // prevent crash
                 if (parts.length < 6) {
+                    System.out.println("Invalid line: " + line);
                     continue;
                 }
 
-                String feedbackId = parts[0];
-                String appointmentId = parts[1];
-                String role = parts[2];
-                String targetId = parts[3];
-                String rating = parts[4];
-                String comment = parts[5];
+                String feedbackId = parts[0].trim();
+                String appointmentId = parts[1].trim();
+                String role = parts[2].trim();
+                String targetId = parts[3].trim();
+                String rating = parts[4].trim();
+                String comment = parts[5].trim();
 
-                // 🔥 用 appointment 查 customer
-                String appointmentCustomerId = getCustomerIdByAppointment(appointmentId);
+                String appointmentCustomerId =
+                        getCustomerIdByAppointment(appointmentId);
 
-                if (!appointmentCustomerId.equals(currentUserId)) {
+                // null safety
+                if (appointmentCustomerId == null
+                        || !appointmentCustomerId.equals(currentUserId)) {
                     continue;
                 }
 
-                String serviceName = getServiceNameFromAppointment(appointmentId);
-                String username = getUsernameByUserId(targetId);
+                String serviceName =
+                        getServiceNameFromAppointment(appointmentId);
+
+                String username =
+                        getUsernameByUserId(targetId);
 
                 model.addRow(new Object[]{
                     feedbackId,
@@ -165,13 +178,13 @@ public class CustomerComment extends javax.swing.JFrame {
                 });
             }
 
+            jTable1.setModel(model);
+
         } catch (Exception e) {
-            System.out.println("Error loading feedback table.");
+            e.printStackTrace();
         }
-
-        jTable1.setModel(model);
     }
-
+    
     private String getEmailByUserId(String userId) {
         try (BufferedReader reader = new BufferedReader(new FileReader("src/TextFiles/users.txt"))) {
             String line;
@@ -293,35 +306,30 @@ public class CustomerComment extends javax.swing.JFrame {
     private String getCustomerIdByAppointment(String appointmentId) {
 
         try (BufferedReader reader
-                = new BufferedReader(new FileReader("src/TextFiles/appointments.txt"))) {
+                = new BufferedReader(
+                        new FileReader("src/TextFiles/appointments.txt"))) {
 
             String line;
-
-            // 如果你有 header → 开这行
-            reader.readLine();
 
             while ((line = reader.readLine()) != null) {
 
                 String[] parts = line.split(",", -1);
 
-                // 🔥 防止数据不完整 crash
                 if (parts.length < 2) {
                     continue;
                 }
 
-                // 🔥 appointmentId match
                 if (parts[0].trim().equals(appointmentId.trim())) {
-                    return parts[1].trim(); // customerId
+                    return parts[1].trim();
                 }
             }
 
         } catch (Exception e) {
-            System.out.println("Error finding customer ID from appointment.");
+            System.out.println("Error finding customer ID.");
         }
 
         return null;
-    }
-    
+    }    
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 

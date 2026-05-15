@@ -199,3 +199,4 @@ N200|customer4@gmail.com|CUSTOMER|A025|Your payment for appointment A025 has bee
 N201|customer4@gmail.com|CUSTOMER|A024|Your payment for appointment A024 has been completed.|Unread|2026-05-14T23:23:41.183410300|PAYMENT
 N202|customer4@gmail.com|CUSTOMER|A023|Your payment for appointment A023 has been completed.|Unread|2026-05-14T23:41:46.561469400|PAYMENT
 N203|mysteriousnks@gmail.com|CUSTOMER|A003|Your payment for appointment A003 has been completed.|Unread|2026-05-14T23:43:20.625777500|PAYMENT
+N204|counter2@gmail.com|COUNTER|A023|You received new customer feedback.|Unread|2026-05-15T13:00:31.206009600|FEEDBACK
