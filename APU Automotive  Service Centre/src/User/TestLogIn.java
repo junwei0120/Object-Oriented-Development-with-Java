@@ -12,7 +12,7 @@ import manager.ManagerMainPage;
 import technician.TechnicianHomePage;
 
 // testing
-
+//test
 // Enum for login status - more type-safe than using strings or integers
 enum LoginStatus {
     SUCCESS,
