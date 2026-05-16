@@ -146,6 +146,7 @@ public class CounterHomePage extends javax.swing.JFrame implements Notification.
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void notificationButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_notificationButtonActionPerformed
@@ -185,14 +186,7 @@ public class CounterHomePage extends javax.swing.JFrame implements Notification.
         this.dispose();
     }
     }//GEN-LAST:event_logoutButtonActionPerformed
-    // =========================
-    // TEST MAIN
-    // =========================
-    public static void main(String args[]) {
-    java.awt.EventQueue.invokeLater(() -> {
-        new CounterHomePage("ngkinshum@gmail.com").setVisible(true);
-    });
-}
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton appointmentButton;

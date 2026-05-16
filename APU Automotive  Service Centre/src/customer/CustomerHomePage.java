@@ -237,11 +237,7 @@ public class CustomerHomePage extends javax.swing.JFrame implements Notification
         new CustomerPayment(userEmail).setVisible(true);
         this.dispose();
     }//GEN-LAST:event_payButton1ActionPerformed
-public static void main(String args[]) {
-    java.awt.EventQueue.invokeLater(() -> {
-        new CustomerHomePage("mysteriousnks@gmail.com").setVisible(true);
-    });
-}
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AppointmentButton;

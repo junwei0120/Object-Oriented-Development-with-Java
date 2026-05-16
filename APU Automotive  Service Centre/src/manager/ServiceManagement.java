@@ -666,8 +666,5 @@ public class ServiceManagement extends JFrame {
             return "Actions";
         }
     }
-    
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new ServiceManagement("admin@example.com").setVisible(true));
-    }
+  
 }
