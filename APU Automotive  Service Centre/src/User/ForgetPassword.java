@@ -434,17 +434,10 @@ public class ForgetPassword extends javax.swing.JFrame {
     }
 
     private void cancelReset() {
-        int confirm = JOptionPane.showConfirmDialog(this,
-                "Are you sure you want to cancel password reset?",
-                "Confirm Cancel",
-                JOptionPane.YES_NO_OPTION,
-                JOptionPane.QUESTION_MESSAGE);
+        jTextField1.setText("");
+        jPasswordField1.setText("");
+        jPasswordField2.setText("");
 
-        if (confirm == JOptionPane.YES_OPTION) {
-            TestLogIn login = new TestLogIn();
-            login.setVisible(true);
-            this.dispose();
-        }
     }
 
     /**
