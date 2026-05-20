@@ -27,7 +27,7 @@ public class CounterProfile extends javax.swing.JFrame {
         String username = usernameField.getText().trim();
         String phone = phoneField.getText().trim();
 
-        // ❌ empty check
+        // empty check
         if (name.isEmpty() || username.isEmpty() || phone.isEmpty()) {
             javax.swing.JOptionPane.showMessageDialog(this,
                     "All fields must be filled.");
