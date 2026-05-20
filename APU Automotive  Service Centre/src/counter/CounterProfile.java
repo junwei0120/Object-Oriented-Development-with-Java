@@ -34,7 +34,7 @@ public class CounterProfile extends javax.swing.JFrame {
             return false;
         }
 
-        // ❌ phone format (same as register)
+        // phone format (same as register)
         if (!PHONE_PATTERN.matcher(phone).matches()) {
             javax.swing.JOptionPane.showMessageDialog(this,
                     "Phone must be 10–11 digits only.");
@@ -256,7 +256,7 @@ public class CounterProfile extends javax.swing.JFrame {
 
             String line;
 
-            // 🔥 preserve header
+            //  preserve header
             line = reader.readLine();
             lines.add(line);
 

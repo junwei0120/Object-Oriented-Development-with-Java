@@ -196,13 +196,7 @@ public class TechnicianHomePage extends javax.swing.JFrame implements Notificati
     }//GEN-LAST:event_viewCustomerCommentsActionPerformed
      
               
-    public static void main(String args[]) {
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new TechnicianHomePage("test1@gmail.com").setVisible(true);
-            }
-        });
-    }
+    
 
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
