@@ -34,7 +34,7 @@ public class NotificationFrame extends javax.swing.JFrame {
                     }
                 };
 
-        // ✅ NEW: unified filtering (NO userId, NO manager special case)
+        // unified filtering
         java.util.List<Notification> list =
                 service.getNotifications(userEmail, role);
 
