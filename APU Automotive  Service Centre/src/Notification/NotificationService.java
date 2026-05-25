@@ -31,7 +31,7 @@ public class NotificationService implements NotificationSender {
 
     Notification n = createNotification(email, role, appointmentId, message, type);
     saveNotification(n);
-}
+    }
 
     // =====================
     // CORE LOGIC

@@ -465,7 +465,7 @@ public class PaymentManagement extends javax.swing.JFrame {
     String status = paymentTable.getValueAt(row, 3).toString();
     String amount = paymentTable.getValueAt(row, 4).toString();
 
-    // ❌ already completed
+    // already completed
     if (status.equalsIgnoreCase("Completed")) {
         javax.swing.JOptionPane.showMessageDialog(this,
                 "Payment already completed.");
@@ -525,7 +525,7 @@ public class PaymentManagement extends javax.swing.JFrame {
             "Your payment for appointment " + appointmentId + " has been completed.",
             "PAYMENT"
     );
-    
+    // Generate Receipt
     generateReceipt(
             paymentId,
             appointmentId,

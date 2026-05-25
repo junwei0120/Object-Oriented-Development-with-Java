@@ -216,7 +216,7 @@ public class NotificationFrame extends javax.swing.JFrame {
     //============
     private void backButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backButtonActionPerformed
     if (listener != null) {
-        listener.onNotificationUpdated(); // 🔥 notify homepage
+        listener.onNotificationUpdated(); // notify homepage
     }
 
     this.dispose();
